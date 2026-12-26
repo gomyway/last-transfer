@@ -1,0 +1,3 @@
+# Not needed by the build (aws-amplify skill, references/core-app.md: exclude paths with this file).
+proof/
+tests/

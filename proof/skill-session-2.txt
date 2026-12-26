@@ -1,0 +1,30 @@
+# Second use of the aws-amplify skill: excerpt of the build session (model claude-opus-5-5).
+# Private paths are replaced; cuts are marked. Thinking is left out.
+
+[2026-12-26T05:07:11Z] TOOL CALL Skill
+{
+ "skill": "aws-amplify",
+ "args": "Static Vite single-page app, no backend, for an existing Gen 3 repo with amplify.jsonc: which build settings, headers and caching rules apply to a large JSON data file and a web worker?"
+}
+
+[2026-12-26T05:08:05Z] SKILL CONTENT LOADED
+Base directory for this skill: <work>/.claude/skills/aws-amplify
+
+# AWS Amplify Gen 3 and Gen 2
+
+## Overview
+
+Builds, deploys and operates web apps with AWS Amplify Gen 3 (`aws amplifygen3`, in the AWS CLI) and Gen 2.
+
+[… rest of SKILL.md left out]
+
+[2026-12-26T05:08:09Z] TOOL CALL Bash
+cd <work>/.claude/skills/aws-amplify/references; sed -n 1,140p core-app.md; echo =====; cat core-routes.md | head -90; echo ====; grep -n -i -E "vite|static|header|cache|compress|gzip|brotli" getting-started.md troubleshooting.md deployment-deploy.md isr-cache.md | cut -c1-400 | head -50
+
+[2026-12-26T05:08:09Z] TOOL RESULT (the lines used)
+| `deploy.install` | Dependency install command (e.g., `npm ci`) |
+| `deploy.build` | Build command (e.g., `npm run build`) |
+| `deploy.output_directory` | Framework-specific output directory |
+| `deploy.exclude_files` | **Not read**, with no warning: exclude paths with a `.amplifyignore` file at the app root (`.gitignore` patterns, `!` re-includes) |
+`amplify.jsonc` has no headers setting, and `routes` cannot set one: set headers in the framework. Next.js `headers()` in `next.config` and Nuxt `routeRules` `headers` (or `cors: true`) are applied at the edge, static files and optimized images included; a Next.js `headers()` rule with `has` or `missing` is skipped, with a build warning naming it, so set a conditional header in middleware. Astro middleware and the SvelteKit `handle` hook reach server-rendered responses only (with the Astro adapter's `middlewareMode: "edge"`, every response). A static site with none of these frameworks cannot set response headers.
+getting-started.md:106:| Vite | none | — | `dist` |

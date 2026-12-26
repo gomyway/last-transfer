@@ -1,0 +1,261 @@
+# Cases the app cannot fully solve
+
+Of 380 late-train cases that lose station pairs, 132 are fully restored by one hold. The rest are listed here.
+
+## Errors: 0
+
+None.
+
+## No hold of 1 to 5 minutes helps: 188
+
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 10 min late: 110 lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 11 min late: 110 lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 12 min late: 110 lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 13 min late: 110 lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 14 min late: 110 lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 15 min late: 110 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 9 min late: 30 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 10 min late: 30 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 11 min late: 30 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 12 min late: 30 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 13 min late: 30 lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 14 min late: 30 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 8 min late: 18 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 9 min late: 18 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 10 min late: 18 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 11 min late: 18 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 12 min late: 18 lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 13 min late: 18 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 6 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 7 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 8 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 9 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 10 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 11 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 12 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 13 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 14 min late: 5 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105847, 15 min late: 5 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 10 min late: 35 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 11 min late: 35 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 12 min late: 35 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 13 min late: 35 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 14 min late: 35 lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 15 min late: 35 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 11 min late: 76 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 12 min late: 76 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 13 min late: 76 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 14 min late: 76 lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 15 min late: 76 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 8 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 9 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 10 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 11 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 12 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 13 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 14 min late: 21 lost
+- 2027-01-13 Dublin to Bay Fair, trip 2106181, 15 min late: 21 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 10 min late: 110 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 11 min late: 110 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 12 min late: 110 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 13 min late: 110 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 14 min late: 110 lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 15 min late: 110 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 9 min late: 30 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 10 min late: 30 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 11 min late: 30 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 12 min late: 30 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 13 min late: 30 lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 14 min late: 30 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 8 min late: 18 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 9 min late: 18 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 10 min late: 18 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 11 min late: 18 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 12 min late: 18 lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 13 min late: 18 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 6 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 7 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 8 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 9 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 10 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 11 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 12 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 13 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 14 min late: 5 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061337, 15 min late: 5 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 10 min late: 35 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 11 min late: 35 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 12 min late: 35 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 13 min late: 35 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 14 min late: 35 lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 15 min late: 35 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 11 min late: 76 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 12 min late: 76 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 13 min late: 76 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 14 min late: 76 lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 15 min late: 76 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 8 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 9 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 10 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 11 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 12 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 13 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 14 min late: 21 lost
+- 2027-01-18 Dublin to Bay Fair, trip 2061648, 15 min late: 21 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 10 min late: 110 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 11 min late: 110 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 12 min late: 110 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 13 min late: 110 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 14 min late: 110 lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 15 min late: 110 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 9 min late: 30 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 10 min late: 30 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 11 min late: 30 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 12 min late: 30 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 13 min late: 30 lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 14 min late: 30 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 8 min late: 18 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 9 min late: 18 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 10 min late: 18 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 11 min late: 18 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 12 min late: 18 lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 13 min late: 18 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 6 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 7 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 8 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 9 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 10 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 11 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 12 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 13 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 14 min late: 5 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061337, 15 min late: 5 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 10 min late: 35 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 11 min late: 35 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 12 min late: 35 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 13 min late: 35 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 14 min late: 35 lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 15 min late: 35 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 11 min late: 76 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 12 min late: 76 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 13 min late: 76 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 14 min late: 76 lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 15 min late: 76 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 8 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 9 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 10 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 11 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 12 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 13 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 14 min late: 21 lost
+- 2027-01-23 Dublin to Bay Fair, trip 2061648, 15 min late: 21 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 10 min late: 110 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 11 min late: 110 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 12 min late: 110 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 13 min late: 110 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 14 min late: 110 lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 15 min late: 110 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 9 min late: 30 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 10 min late: 30 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 11 min late: 30 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 12 min late: 30 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 13 min late: 30 lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 14 min late: 30 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 8 min late: 18 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 9 min late: 18 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 10 min late: 18 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 11 min late: 18 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 12 min late: 18 lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 13 min late: 18 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 6 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 7 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 8 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 9 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 10 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 11 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 12 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 13 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 14 min late: 5 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062609, 15 min late: 5 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 10 min late: 35 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 11 min late: 35 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 12 min late: 35 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 13 min late: 35 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 14 min late: 35 lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 15 min late: 35 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 11 min late: 76 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 12 min late: 76 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 13 min late: 76 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 14 min late: 76 lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 15 min late: 76 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 8 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 9 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 10 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 11 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 12 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 13 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 14 min late: 21 lost
+- 2027-01-24 Dublin to Bay Fair, trip 2062879, 15 min late: 21 lost
+
+## The best hold restores only some pairs: 60
+
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 5 min late: 30 of 110 back, 0 newly lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 6 min late: 30 of 110 back, 0 newly lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 7 min late: 30 of 110 back, 0 newly lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 8 min late: 30 of 110 back, 0 newly lost
+- 2027-01-13 Antioch to Millbrae, trip 2105549, 9 min late: 30 of 110 back, 0 newly lost
+- 2027-01-13 Berryessa to Richmond, trip 2105787, 15 min late: 42 of 72 back, 0 newly lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 14 min late: 48 of 66 back, 0 newly lost
+- 2027-01-13 SF Airport to Antioch, trip 2105652, 15 min late: 39 of 66 back, 30 newly lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 8 min late: 25 of 35 back, 20 newly lost
+- 2027-01-13 Oakland Airport to Coliseum, trip 2048999, 9 min late: 25 of 35 back, 20 newly lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 6 min late: 39 of 76 back, 0 newly lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 7 min late: 14 of 76 back, 0 newly lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 8 min late: 14 of 76 back, 0 newly lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 9 min late: 14 of 76 back, 0 newly lost
+- 2027-01-13 Richmond to Berryessa, trip 2105845, 10 min late: 14 of 76 back, 0 newly lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 5 min late: 30 of 110 back, 0 newly lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 6 min late: 30 of 110 back, 0 newly lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 7 min late: 30 of 110 back, 0 newly lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 8 min late: 30 of 110 back, 0 newly lost
+- 2027-01-18 Antioch to Millbrae, trip 2061133, 9 min late: 30 of 110 back, 0 newly lost
+- 2027-01-18 Berryessa to Richmond, trip 2061280, 15 min late: 42 of 72 back, 0 newly lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 14 min late: 48 of 66 back, 0 newly lost
+- 2027-01-18 SF Airport to Antioch, trip 2061208, 15 min late: 39 of 66 back, 30 newly lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 8 min late: 25 of 35 back, 20 newly lost
+- 2027-01-18 Oakland Airport to Coliseum, trip 2049692, 9 min late: 25 of 35 back, 20 newly lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 6 min late: 39 of 76 back, 0 newly lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 7 min late: 14 of 76 back, 0 newly lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 8 min late: 14 of 76 back, 0 newly lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 9 min late: 14 of 76 back, 0 newly lost
+- 2027-01-18 Richmond to Berryessa, trip 2061338, 10 min late: 14 of 76 back, 0 newly lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 5 min late: 30 of 110 back, 0 newly lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 6 min late: 30 of 110 back, 0 newly lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 7 min late: 30 of 110 back, 0 newly lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 8 min late: 30 of 110 back, 0 newly lost
+- 2027-01-23 Antioch to Millbrae, trip 2061133, 9 min late: 30 of 110 back, 0 newly lost
+- 2027-01-23 Berryessa to Richmond, trip 2061280, 15 min late: 42 of 72 back, 0 newly lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 14 min late: 48 of 66 back, 0 newly lost
+- 2027-01-23 SF Airport to Antioch, trip 2061208, 15 min late: 39 of 66 back, 30 newly lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 8 min late: 25 of 35 back, 20 newly lost
+- 2027-01-23 Oakland Airport to Coliseum, trip 2049692, 9 min late: 25 of 35 back, 20 newly lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 6 min late: 39 of 76 back, 0 newly lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 7 min late: 14 of 76 back, 0 newly lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 8 min late: 14 of 76 back, 0 newly lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 9 min late: 14 of 76 back, 0 newly lost
+- 2027-01-23 Richmond to Berryessa, trip 2061338, 10 min late: 14 of 76 back, 0 newly lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 5 min late: 30 of 110 back, 0 newly lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 6 min late: 30 of 110 back, 0 newly lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 7 min late: 30 of 110 back, 0 newly lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 8 min late: 30 of 110 back, 0 newly lost
+- 2027-01-24 Antioch to Millbrae, trip 2062424, 9 min late: 30 of 110 back, 0 newly lost
+- 2027-01-24 Berryessa to Richmond, trip 2062559, 15 min late: 42 of 72 back, 0 newly lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 14 min late: 48 of 66 back, 0 newly lost
+- 2027-01-24 SF Airport to Antioch, trip 2062489, 15 min late: 39 of 66 back, 30 newly lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 8 min late: 25 of 35 back, 20 newly lost
+- 2027-01-24 Oakland Airport to Coliseum, trip 2049333, 9 min late: 25 of 35 back, 20 newly lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 6 min late: 39 of 76 back, 0 newly lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 7 min late: 14 of 76 back, 0 newly lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 8 min late: 14 of 76 back, 0 newly lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 9 min late: 14 of 76 back, 0 newly lost
+- 2027-01-24 Richmond to Berryessa, trip 2062610, 10 min late: 14 of 76 back, 0 newly lost

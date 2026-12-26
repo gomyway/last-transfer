@@ -1,0 +1,88 @@
+{
+  "scheduledReachable": 1446,
+  "delayedReachable": 1446,
+  "lost": [],
+  "scheduledTransfer": {
+    "arrival": 89280,
+    "departure": 89520,
+    "walkSeconds": 60,
+    "slackSeconds": 180,
+    "makes": true
+  },
+  "delayedTransfer": {
+    "arrival": 89520,
+    "departure": 89520,
+    "walkSeconds": 60,
+    "slackSeconds": -60,
+    "makes": false
+  },
+  "leastHoldForTransfer": 1,
+  "leastHoldForNetwork": 0,
+  "holds": [
+    {
+      "minutes": 1,
+      "reachable": 1446,
+      "namedTransfer": {
+        "arrival": 89520,
+        "departure": 89580,
+        "walkSeconds": 60,
+        "slackSeconds": 0,
+        "makes": true
+      },
+      "rescued": [],
+      "newLosses": []
+    },
+    {
+      "minutes": 2,
+      "reachable": 1446,
+      "namedTransfer": {
+        "arrival": 89520,
+        "departure": 89640,
+        "walkSeconds": 60,
+        "slackSeconds": 60,
+        "makes": true
+      },
+      "rescued": [],
+      "newLosses": []
+    },
+    {
+      "minutes": 3,
+      "reachable": 1446,
+      "namedTransfer": {
+        "arrival": 89520,
+        "departure": 89700,
+        "walkSeconds": 60,
+        "slackSeconds": 120,
+        "makes": true
+      },
+      "rescued": [],
+      "newLosses": []
+    },
+    {
+      "minutes": 4,
+      "reachable": 1446,
+      "namedTransfer": {
+        "arrival": 89520,
+        "departure": 89760,
+        "walkSeconds": 60,
+        "slackSeconds": 180,
+        "makes": true
+      },
+      "rescued": [],
+      "newLosses": []
+    },
+    {
+      "minutes": 5,
+      "reachable": 1446,
+      "namedTransfer": {
+        "arrival": 89520,
+        "departure": 89820,
+        "walkSeconds": 60,
+        "slackSeconds": 240,
+        "makes": true
+      },
+      "rescued": [],
+      "newLosses": []
+    }
+  ]
+}

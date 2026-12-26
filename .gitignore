@@ -3,3 +3,4 @@ dist/
 /.amplify/
 .secrets/
 .env*
+__pycache__/

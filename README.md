@@ -1,7 +1,61 @@
-# amplify-entry
+# Last Transfer
 
-Our entry for the AWS Amplify your Ideas competition.
+A train runs late near midnight. Which journeys are no longer possible that night, and how long should the connecting train wait?
 
-Build locally with Node.js 22 or later: `npm ci && npm run build`. The output is in `dist/`.
+Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back. A 4-minute hold cuts off 30 station pairs, 20 of which the delay alone had not touched.
 
-Licence: MIT.
+Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
+
+## Run it
+
+Needs Node.js 22.6 or later.
+
+```sh
+npm ci
+npm start          # then open the address it prints
+npm test
+```
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Builds the static site into `dist/` |
+| `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions (about a minute) |
+| `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
+| `npm run crosscheck` | Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
+| `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
+| `npm run build && npm run phone` | Times the app at phone speed and checks it in Chrome |
+
+## How it works
+
+- Everything is calculated in the browser, in a web worker. There is no backend, account, key or request per hold.
+- `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios.
+- Each request to the worker has a number. A reply to anything but the newest request is dropped.
+- `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
+
+## What was measured
+
+| | Result |
+|---|---|
+| Cases run | 2,160: every train still running at 12:05 a.m. on four real service days, 1 to 15 minutes late |
+| Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
+| Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
+| Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair: [assumptions](proof/cases/benefit.txt) |
+| First answer at phone speed | 1.3 s, median of 5 runs: [setting and limits](proof/cases/phone.json) |
+
+## Limits
+
+- It uses the published timetable, not live trains. The delays are examples. BART may already hold trains in practice.
+- It counts station pairs, never riders.
+- It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
+- Only journeys that start after a cutoff count: 12:05 a.m. by default, 12:10 a.m. in the third example. It can be changed under "What is counted".
+
+## Data and licence
+
+The code is under the [MIT licence](LICENSE). The timetable is not: see [its source, receipt and terms](public/data/SOURCE.md). To rebuild it from the archive named there (the import stops if the archive's SHA-256 differs):
+
+```sh
+python3 scripts/import_feed.py google_transit.zip public/data/bart-v72.json
+python3 scripts/make_evening.py public/data/bart-v72.json public/data/bart-v72-evening.json
+```
+
+Last Transfer is independent and not endorsed by the transit agency.

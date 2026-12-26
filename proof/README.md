@@ -15,3 +15,12 @@ All times are UTC, 2026-12-26. Private paths and one personal name are replaced 
 Instructions followed: https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html
 
 The repository's first commit (README only, 00:30) was made before the install. Every file added after it came after the skill was loaded.
+
+## The working app
+
+| When | What | File |
+|---|---|---|
+| 05:07 to 05:08 | Skill used for the app build: output folder, response headers, upload exclusions | [skill-session-2.txt](skill-session-2.txt) |
+| 05:14 to 05:26 | 2,160 real cases, cross-check and phone-speed run | [cases/](cases/README.md) |
+
+What the skill's answer changed: the Vite build goes to `dist` with no adapter; the content security policy is a meta tag in the page, because `amplify.jsonc` cannot set headers for a static site; `.amplifyignore` keeps `proof/` and `tests/` out of the upload.

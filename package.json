@@ -1,10 +1,32 @@
 {
   "name": "amplify-entry",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "type": "module",
+  "engines": {
+    "node": ">=22.6"
+  },
   "scripts": {
-    "build": "node -e \"const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('site','dist',{recursive:true})\""
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --no-warnings --test tests/last-transfer/*.test.ts",
+    "case": "node --experimental-strip-types --no-warnings scripts/run_case.ts",
+    "cases": "node --experimental-strip-types --no-warnings scripts/cases.ts",
+    "benefit": "node --experimental-strip-types --no-warnings scripts/cases.ts --benefit",
+    "crosscheck": "python3 tests/last-transfer/crosscheck.py",
+    "phone": "node scripts/phone.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

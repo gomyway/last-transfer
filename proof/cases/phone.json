@@ -1,0 +1,86 @@
+{
+ "at": "2026-12-26T05:25:59.042Z",
+ "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression",
+ "runs": 5,
+ "bytesToFirstAnswer": 193108,
+ "note": "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
+ "medianMs": {
+  "firstAnswer": 1319,
+  "workerMs": 14,
+  "tapToHold3": 13,
+  "ownSearch": 74
+ },
+ "allMs": {
+  "firstAnswer": [
+   1319,
+   1298,
+   1319,
+   1324,
+   1322
+  ],
+  "workerMs": [
+   17,
+   16,
+   13,
+   14,
+   14
+  ],
+  "tapToHold3": [
+   13,
+   21,
+   14,
+   13,
+   12
+  ],
+  "ownSearch": [
+   74,
+   86,
+   77,
+   74,
+   69
+  ]
+ },
+ "checks": [
+  {
+   "name": "first headline",
+   "ok": true
+  },
+  {
+   "name": "no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "hold 3 restores all 35",
+   "ok": true
+  },
+  {
+   "name": "all 36 late trains open",
+   "ok": true
+  },
+  {
+   "name": "rapid changes end on the last pick",
+   "ok": true
+  },
+  {
+   "name": "the date line follows the pick",
+   "ok": true
+  },
+  {
+   "name": "a copied link opens the same case",
+   "ok": true
+  },
+  {
+   "name": "whole timetable agrees",
+   "ok": true
+  },
+  {
+   "name": "a broken link recovers",
+   "ok": true
+  },
+  {
+   "name": "a failed download can be retried",
+   "ok": true
+  }
+ ],
+ "pageErrors": []
+}

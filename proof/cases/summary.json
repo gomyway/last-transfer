@@ -1,0 +1,24 @@
+{
+ "nights": [
+  "2027-01-13",
+  "2027-01-18",
+  "2027-01-23",
+  "2027-01-24"
+ ],
+ "cutoff": "24:05",
+ "cases": 2160,
+ "harmful": 380,
+ "all": 132,
+ "some": 48,
+ "trade": 12,
+ "none": 188,
+ "analyses": 8168,
+ "rule": {
+  "holds": 1364,
+  "bringNothingBack": 1112,
+  "breakOtherPairs": 92,
+  "restoreEveryPair": 132,
+  "longerThanNeeded": 36
+ },
+ "errors": 0
+}

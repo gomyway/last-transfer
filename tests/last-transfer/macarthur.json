@@ -1,0 +1,7 @@
+{
+  "date": "2027-01-13",
+  "earliest": "24:20",
+  "late": { "trip": "2105787", "seq": 15, "minutes": 4 },
+  "hold": { "trip": "2105652", "seq": 16 },
+  "transfer": { "from": { "trip": "2105787", "seq": 15 }, "to": { "trip": "2105652", "seq": 16 } }
+}

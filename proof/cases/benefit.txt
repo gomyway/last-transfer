@@ -1,0 +1,15 @@
+Who: Dana, a made-up night controller, hears that a late-evening train is running behind and must decide whether to hold another train for it.
+
+Benefit number: 82% of the holds Dana would order by rule of thumb bring back no station pair at all.
+  1112 of 1364 holds. Last Transfer shows this before the train is held.
+  92 of the 1364 (7%) make other station pairs lose their last journey.
+  132 of the 1364 (10%) restore every lost pair.
+
+What Last Transfer finds for the 380 late-train cases that lose station pairs:
+  one hold restores every pair in 132 (35%), part of them in 60 (16%), none in 188 (49%).
+
+Assumptions:
+  1. Rule of thumb: hold a connecting train just long enough (1 to 5 minutes) for the late train to make the change, one train at a time.
+  2. Cases: four real service days (2027-01-13, 2027-01-18, 2027-01-23, 2027-01-24), every train still running at 12:05 a.m., 1 to 15 minutes late from its first stop. 2160 cases, each weighted the same. Real delays are not spread evenly.
+  3. A connection is a change to another line that leaves within 20 minutes and works when both trains are on time.
+  4. The published timetable only. BART may already hold trains in practice. Station pairs are counted, never riders.
