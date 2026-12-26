@@ -19,3 +19,8 @@
   .ride { padding: 32px 0; } .journey { grid-template-columns: minmax(0, 1fr); gap: 12px; } .howlate { display: block; } .reply { display: block; } .cando { margin-top: 26px; }
   .cando blockquote { grid-template-columns: 1fr; } .cando blockquote button { justify-self: start; }
 }
+
+.tonight { margin: 0 0 24px; } .tonight:not(.on) { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; } .tonight:not(.on) p { flex: 1 1 300px; max-width: 40em; color: var(--soft); }
+.tonight.on { padding: 18px 20px; background: var(--wall); border-radius: 4px; } .tonight h3 { font-size: 1.3rem; line-height: 1.25; text-wrap: balance; } .board { margin-top: 10px; } .board > button { margin-top: 10px; }
+.board ul { list-style: none; margin: 6px 0; padding: 0; max-width: 40em; } .board li { display: grid; grid-template-columns: minmax(0, 1.4fr) 6.5em 6.5em minmax(9.5em, auto); gap: 4px 14px; align-items: center; min-height: 48px; border-top: 1px solid var(--edge); } .board .late { color: var(--lamp); font-weight: 600; }
+@media (max-width: 860px) { .board li { grid-template-columns: 1fr auto auto; padding: 8px 0; } .board li > button { grid-column: 1 / -1; justify-self: start; } }

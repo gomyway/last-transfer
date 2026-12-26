@@ -1,17 +1,26 @@
 // The rider's side has a worker file of its own, fetched only when it is needed.
 import type { Feed } from "./engine.ts";
 import type { Reply, Request } from "./protocol.ts";
+import { fileFor } from "./live.ts";
 import { more, ride } from "./rider.ts";
 
-let feed: Promise<Feed> | undefined, latest = 0;
-const load = () => feed ??= fetch("/data/bart-v72-evening.json").then(r => { if (!r.ok) throw Error(`The timetable did not load (${r.status})`); return r.json() as Promise<Feed>; })
-  .catch(e => { feed = undefined; throw e; }); // a failed load can be tried again
+let latest = 0;
+const feeds = new Map<string, Promise<Feed>>();
+function load(date: string): Promise<Feed> {
+  const file = fileFor(date), known = feeds.get(file);
+  if (known) return known;
+  const feed = fetch(file).then(r => { if (!r.ok) throw Error(`The timetable did not load (${r.status})`); return r.json() as Promise<Feed>; })
+    .catch(e => { feeds.delete(file); throw e; }); // a failed load can be tried again
+  feeds.set(file, feed);
+  return feed;
+}
 self.onmessage = async (e: MessageEvent<Request>) => {
   const { id, job } = e.data, reply = (r: Reply) => self.postMessage(r);
   latest = id;
+  if (job.kind !== "ride") return;
   try {
-    const f = await load();
-    if (latest !== id || job.kind !== "ride") return;
+    const f = await load(job.ask.date);
+    if (latest !== id) return;
     const r = ride(f, job.ask);
     reply({ id, ride: r ?? null });
     await new Promise(done => setTimeout(done)); // a newer question goes first

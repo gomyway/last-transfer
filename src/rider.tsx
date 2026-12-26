@@ -4,6 +4,8 @@ import type { ComponentType } from "preact";
 import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
 import type { Job } from "./last-transfer/protocol.ts";
+import { MAIN_FROM, NOW_FROM, pacific } from "./last-transfer/live.ts";
+import { Tonight } from "./tonight.tsx";
 import { type Ask, FIRST, type Leg, type Ride } from "./last-transfer/rider.ts";
 import { type Case, clockTime, dateRange, longDate, name, real, seconds } from "./last-transfer/timetable.ts";
 
@@ -23,12 +25,12 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   const [ask, setAsk] = useState<Ask>(() => rideFromHash() ?? START);
   const [ride, setRide] = useState<Ride | null>(), [busy, setBusy] = useState(true), [failed, setFailed] = useState(false);
   const [stray, setStray] = useState(() => location.hash.startsWith("#ride") && !rideFromHash());
-  const [minutes, setMinutes] = useState(ask.minutes);
+  const [minutes, setMinutes] = useState(ask.minutes), [live, setLive] = useState(false);
   const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false), waiting = useRef(wait);
   const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); send.current?.({ kind: "ride", ask: { ...a, wait: waiting.current } }); };
   useEffect(() => {
     if (!feed) return;
-    const { min, max } = dateRange(feed), a = latest.current;
+    const { max } = dateRange(feed), min = NOW_FROM, a = latest.current;
     // A link made for another timetable falls back to the example.
     if (!feed.stations[a.from] || !feed.stations[a.to] || !(a.date >= min && a.date <= max)) { setStray(true); latest.current = START; setAsk(START); setMinutes(START.minutes); }
     let w: Worker | undefined;
@@ -49,13 +51,15 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   }, [feed]);
   useEffect(() => { if (waiting.current !== wait) { waiting.current = wait; if (send.current) go(latest.current); } }, [wait]);
   if (!feed) return null;
-  const stations = Object.keys(feed.stations).sort((a, b) => name(feed, a).localeCompare(name(feed, b))), range = dateRange(feed);
+  const stations = Object.keys(feed.stations).sort((a, b) => name(feed, a).localeCompare(name(feed, b))), range = { min: NOW_FROM, max: dateRange(feed).max };
   const same = ask.from === ask.to, r = same || failed ? undefined : ride, n = (s: string) => name(feed, s);
   const pick = (id: "from" | "to") => <select value={ask[id]} onChange={e => go({ ...ask, [id]: e.currentTarget.value })}>{stations.map(s => <option key={s} value={s}>{n(s)}</option>)}</select>;
   return <section class="ride" ref={box} aria-labelledby="ride-title">
     <h2 id="ride-title" tabIndex={-1}>Can I still get home?</h2>
-    <p class="intro">Your train is late and it may be the last one. Put in your own journey. This timetable runs from {day(range.min)} to {day(range.max)}.</p>
+    <p class="intro">Your train is late and it may be the last one. Put in your own journey, tonight or on any night from {day(range.min)} to {day(range.max)}.</p>
     {stray && <p class="stray" role="status">That link does not match this timetable. Here is an example instead.</p>}
+    <Tonight until={range.max} on={live && ask.date === pacific(new Date()).date} from={ask.from} fromName={n(ask.from)} toName={n(ask.to)} endName={n} r={same || busy && r?.ask.from !== ask.from ? undefined : ride}
+      onStart={date => { setLive(true); go({ ...ask, date: date < range.min ? range.min : date > range.max ? range.max : date, trip: undefined }); }} onTrain={(trip, minutes) => go({ ...ask, trip, minutes })} />
     <form class="journey" onSubmit={e => e.preventDefault()}>
       <label>I get on at {pick("from")}</label>
       <label>I am going to {pick("to")}</label>
@@ -105,12 +109,12 @@ function Reply({ feed, r, onDesk, onTrain }: { feed: Feed; r: Ride; onDesk: (c: 
       {!r.home && (!more ? <p role="status">Trying every train that could wait for you…</p> : hold ? <div class="act"><h4>Ask for a {hold.minutes}-minute hold</h4>
         <p>Show this to the station agent or the train operator. It {hold.newLosses ? <>brings you home, but it puts <strong>{hold.newLosses} other station pair{hold.newLosses === 1 ? "" : "s"}</strong> out of reach, so they may say no.</> : <>brings you home and puts no other station pair out of reach.</>} The decision is BART's.</p>
         <Say text={please!} />
-        <button class="link" onClick={() => onDesk({ date: ask.date, earliest: r.earliest, late: { trip: ask.trip, seq: r.trains.find(t => t.trip === ask.trip)!.seq, minutes: ask.minutes }, connection: hold.connection, ...(ask.wait ? { wait: ask.wait } : {}) })}>See what this hold does to everyone else</button></div>
+        {ask.date >= MAIN_FROM && <button class="link" onClick={() => onDesk({ date: ask.date, earliest: r.earliest, late: { trip: ask.trip, seq: r.trains.find(t => t.trip === ask.trip)!.seq, minutes: ask.minutes }, connection: hold.connection, ...(ask.wait ? { wait: ask.wait } : {}) })}>See what this hold does to everyone else</button>}</div>
         : <div class="act"><h4>A hold would not help</h4><p>We tried every train you could change to. Holding any one of them for 1 to 5 minutes does not get you there.</p></div>)}
       <div class="act"><h4>{r.home ? "Tell someone when you will arrive" : r.reach ? `Get as far as ${n(r.reach.station)}, and be met there` : "Ask to be met"}</h4>
         <Say text={fetchMe} /></div>
       {r.before && !r.home && <div class="act"><h4>Not left yet? Take the {clockTime(r.before.train.departs)}</h4><p>On time, that train gets you to {dest} at {end(clockTime(r.before.arr))} <button class="link" onClick={() => onTrain(r.before!.train.trip)}>Check it with the same delay</button></p></div>}
-      <p class="links">{!r.home && <><a href="https://www.bart.gov/guide/latenight">BART on late-night travel</a>. </>}<a href="https://www.bart.gov/schedules/eta">Live departures from BART</a>: this page uses the timetable and cannot see how late your train is. <LinkTo ask={r.ask} /></p>
+      <p class="links">{!r.home && <><a href="https://www.bart.gov/guide/latenight">BART on late-night travel</a>. </>}<a href="https://www.bart.gov/schedules/eta">Live departures from BART</a>: apart from the delay you choose or take from the live board, this page uses the timetable. <LinkTo ask={r.ask} /></p>
     </div>
   </>;
 }

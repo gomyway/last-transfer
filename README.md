@@ -6,7 +6,7 @@ A train runs late near midnight. Which journeys are no longer possible that nigh
 
 Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
-**Riding, not running it?** Under "Can I still get home?" put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
+**Riding, not running it?** Under "Can I still get home?", press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
@@ -45,21 +45,23 @@ npm test
 | `npm run build && node scripts/screens.mjs OUT` | Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
 | `npm run build && node scripts/controls.mjs` | Uses the app by keyboard, presses every control, checks reduced motion |
 | `npm run build && node scripts/rider.mjs OUT` | Tries the rider's side with 22 inputs, good and bad, every control and both widths |
+| `npm run build && node scripts/tonight.mjs OUT` | Tries the live side with 20 clocks and replies from BART, good and bad (`REAL=1` also asks BART itself) |
 | `SITE=http://localhost:4400/ node scripts/desk.mjs` | Tries 20 inputs, good and bad, on the control desk's side of a served site |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | Times the app at phone speed and checks it in Chrome |
 
 ## How it works
 
-- Everything is calculated in the browser, in a web worker. There is no backend, account, key or request per hold.
+- Everything is calculated in the browser, in a web worker. There is no backend or account, and no request per hold. The one outside request is to BART's live board, after you press the button for it.
 - `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios. The wait at MacArthur was added later, with a second sealed test: 1,920 of 1,920 fields in 96 cases. Its [answers](tests/last-transfer/wait-test/answers.json) came from the [second route finder](tests/last-transfer/meet_route.py) and were committed before the engine had the rule. At a wait of 0 the engine gives its old answers.
 - `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. Its code is fetched after the first answer, and its worker starts only when that part of the page comes near the screen.
+- `src/last-transfer/live.ts` picks tonight's timetable and reads BART's live board. A train on the board counts as a train in the timetable only if both end at the same station and the due times are within 2.5 minutes. Its delay is rounded up to whole minutes. If the board is more than 5 minutes old, or does not answer, the page says so and you set the delay.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
 
 ## Hosting
 
-Every feature runs in the browser, so the site is plain files. It runs on AWS Amplify Hosting at https://main.dxhd9ikc9lrcl.amplifyapp.com, uploaded as a zip of the contents of `dist/`.
+The site is plain files. It runs on AWS Amplify Hosting at https://main.dxhd9ikc9lrcl.amplifyapp.com, uploaded as a zip of the contents of `dist/`.
 
 | File | Purpose |
 |---|---|
@@ -91,12 +93,13 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 ## Limits
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
-- It uses the published timetable, not live trains. The delays are examples.
+- The control desk uses the published timetable, not live trains. Its delays are examples. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
+- The live board helps from about 11:30 p.m., when the trains this page covers appear on it. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
 - It counts station pairs, never riders. We found no public count of riders on the last trains.
 - The rider's side covers journeys that start after 11:30 p.m., and assumes only the first train is late. Asking for a hold does not mean getting one.
-- The timetable runs from 11 January to 8 August 2027.
+- The control desk covers 11 January to 8 August 2027; the rider's side starts on 26 December 2026.
 - It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
 - Only journeys that start after a cutoff count: 12:05 a.m. in the first example, midnight in the second, 12:10 a.m. in the third. It can be changed under "What is counted".
 
