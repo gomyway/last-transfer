@@ -24,3 +24,10 @@ The repository's first commit (README only, 00:30) was made before the install. 
 | 05:14 to 05:26 | 2,160 real cases, cross-check and phone-speed run | [cases/](cases/README.md) |
 
 What the skill's answer changed, in commit e4f0cc3: the Vite build goes to `dist` with no adapter; the content security policy is a meta tag in the page, because `amplify.jsonc` cannot set headers for a static site; `.amplifyignore` keeps `proof/` and `tests/` out of the upload.
+
+## Hosting files
+
+| When | What | File |
+|---|---|---|
+| 08:10 | Skill used for `amplify.yml`. What it does not cover (a zip upload, headers, redirects) is listed with the source used instead | [skill-session-3.txt](skill-session-3.txt) |
+| | The zip, tested as unpacked: file list, checks, sealed test field by field, screenshots | [hosting/](hosting/README.md) |

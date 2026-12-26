@@ -1,14 +1,20 @@
+import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
-// Amplify Gen 3 cannot set response headers for a plain static site, so the policy is a meta tag.
+// The same policy is a response header in customHttp.yml. The meta tag keeps it when a host drops that header.
 const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'";
 
 export default defineConfig({
-  build: { target: "es2022", assetsInlineLimit: 0 },
+  build: { target: "es2022", assetsInlineLimit: 0, sourcemap: false, rollupOptions: { input: ["index.html", "404.html"] } },
   worker: { format: "es" },
   plugins: [{
     name: "content-security-policy",
     apply: "build",
     transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: csp }, injectTo: "head-prepend" }],
+  }, {
+    // A zip uploaded to Amplify Hosting must hold customHttp.yml at its top level.
+    name: "hosting-headers",
+    apply: "build",
+    generateBundle() { this.emitFile({ type: "asset", fileName: "customHttp.yml", source: readFileSync("customHttp.yml", "utf8") }); },
   }],
 });

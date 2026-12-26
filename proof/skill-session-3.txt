@@ -1,0 +1,42 @@
+AWS Amplify skill, third use: hosting files for a zip upload
+Time: 2026-12-26 08:10 UTC, in Claude Code. Written afterwards from the session. The quotes are copied from the skill's files.
+
+Request (the arguments the skill was called with):
+  "Gen 2 / Amplify Hosting: manual zip deployment of a prebuilt Vite static site; amplify.yml, customHttp.yml, redirects"
+
+Skill files read:
+  SKILL.md                             in full
+  references/gen2-hosting.md           in full
+  references/gen2.md                   the first 3,500 characters
+  references/deployment-ci-cd.md       the lines that mention a zip
+  All reference files were searched for: zip, create-deployment, start-deployment, customHttp, customRules.
+
+On Gen 3 being the default (SKILL.md):
+  "AWS recommends Gen 3 for every web app, so recommend it first: one CLI deploys the site and its backend"
+  "Nothing, or no project: Gen 3 with its database and sign-in; say it is the default unless they ask for Gen 2 (`ampx`, `define*`)."
+  "`amplify.jsonc`: Gen 3, the rest of this file."
+  So the skill would send this repository to Gen 3. We asked for Hosting (`aws amplify`) instead: our decision, not its advice.
+
+On Hosting (references/gen2-hosting.md):
+  "`baseDirectory` MUST match the framework: Vite (React/Vue) `dist`"
+  "A wrong value silently deploys a blank page."
+  "Builds are framework-aware (from `package.json`) and serve Next.js SSR with no manual CloudFront."
+
+What the skill does NOT cover:
+  - Uploading a zip by hand to Amplify Hosting. gen2-hosting.md only has the Git route (create-app --repository, start-job).
+    Its zip lines (deployment-ci-cd.md) are for Gen 3: "aws amplifygen3 deploy --prebuilt build.zip". They do not apply here.
+  - customHttp.yml, redirect rules and error pages on Hosting. No reference file has the words customHttp or customRules.
+  Those parts come from the Amplify Hosting User Guide, read the same day:
+    https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html
+      "make sure you zip the contents of your build output and not the top level folder"
+    https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html
+      "For a manual deploy app, deploy the app again in the Amplify console and include the new customHttp.yml file with the artifacts that you upload."
+    https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html
+      the rule from "/<*>" to "/404.html" with status "404"
+
+What changed because of the skill:
+  - amplify.yml has its shape: version 1, a frontend phase with npm ci and npm run build, baseDirectory dist, files '**/*', an npm cache.
+  - Left out: its backend phase (ampx pipeline-deploy) and the IAM service role, because this app has no backend.
+What changed because of the User Guide, not the skill:
+  - customHttp.yml, its copy at the top level of the zip, redirects.json, 404.html, zipping the contents of dist.
+Not changed: amplify.jsonc stays. Hosting does not use it and it is not in dist.

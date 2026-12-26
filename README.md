@@ -34,6 +34,27 @@ npm test
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
 
+## Hosting
+
+Every feature runs in the browser, so the site is plain files. It is prepared for AWS Amplify Hosting as a zip of the contents of `dist/`.
+
+| File | Purpose |
+|---|---|
+| `amplify.yml` | Build settings, used only if a build runs from Git |
+| `customHttp.yml` | Response headers. The build copies it to the top level of `dist/` |
+| `redirects.json` | The rule that shows `404.html` for an unknown address. It is not read from a zip: set it on the app |
+| `amplify.jsonc` | Settings for the other route, Amplify Gen 3. Amplify Hosting does not use it |
+
+```sh
+npm ci && npm run build
+python3 scripts/pack.py dist site.zip              # stops if a key, private path or source map is inside
+mkdir site && unzip -q site.zip -d site
+node scripts/serve.mjs site 4400                   # the same headers and error page, on this computer
+node scripts/live.mjs http://localhost:4400 out site   # also takes the live address
+```
+
+The checks of the zip are in [proof/hosting/](proof/hosting/README.md).
+
 ## What was measured
 
 | | Result |

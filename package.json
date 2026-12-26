@@ -12,7 +12,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --no-warnings --test tests/last-transfer/*.test.ts",
+    "test": "node --experimental-strip-types --no-warnings --test tests/last-transfer/*.test.ts tests/hosting/*.test.mjs",
     "case": "node --experimental-strip-types --no-warnings scripts/run_case.ts",
     "cases": "node --experimental-strip-types --no-warnings scripts/cases.ts",
     "benefit": "node --experimental-strip-types --no-warnings scripts/cases.ts --benefit",

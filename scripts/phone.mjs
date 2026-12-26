@@ -7,11 +7,13 @@ import puppeteer from "puppeteer-core";
 
 // Serves dist/ uncompressed. When slowed, all requests share 1.6 Mbit/s and each waits 150 ms: Lighthouse's "slow 4G".
 // Done here because Chrome cannot slow a worker's own connection.
+// DIST=folder tests another copy of the built site; OUT=file saves the result elsewhere.
+const DIST = process.env.DIST ?? new URL("../dist", import.meta.url).pathname, OUT = process.env.OUT ?? new URL("../proof/cases/phone.json", import.meta.url);
 let slow = true, bytes = 0, free = 0;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://x").pathname, file = path === "/" ? "/index.html" : path;
-  const body = await readFile(new URL(`../dist${file}`, import.meta.url)).catch(() => null);
+  const body = await readFile(DIST + file).catch(() => null);
   if (slow) await new Promise(r => setTimeout(r, 150));
   if (!body) return res.writeHead(404).end();
   res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "text/plain", "content-length": body.length, "cache-control": "max-age=60" });
@@ -92,7 +94,7 @@ const median = a => Math.round([...a].sort((x, y) => x - y)[a.length >> 1]);
 const out = { at: new Date().toISOString(), setting: "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression", runs, bytesToFirstAnswer: firstBytes,
   note: "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
   medianMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, median(v)])), allMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, v.map(Math.round)])), checks, pageErrors: errors };
-writeFileSync(new URL("../proof/cases/phone.json", import.meta.url), JSON.stringify(out, null, 1) + "\n");
+writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
 console.log(JSON.stringify(out, null, 1));
 await browser.close(); server.close();
 process.exit(checks.every(c => c.ok) && !errors.length ? 0 : 1);

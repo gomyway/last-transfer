@@ -1,7 +1,8 @@
 // node scripts/controls.mjs: uses the built app by keyboard only, presses every control, and checks reduced motion.
 import puppeteer from "puppeteer-core";
 import { preview } from "vite";
-const server = await preview({ preview: { port: 4392 }, logLevel: "error" }), url = "http://localhost:4392/";
+// SITE=http://... checks a site that is already served.
+const server = process.env.SITE ? { close() {} } : await preview({ preview: { port: 4392 }, logLevel: "error" }), url = process.env.SITE ?? "http://localhost:4392/";
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const wait = ms => new Promise(r => setTimeout(r, ms)), said = []; let bad = 0;
 const check = (name, ok, seen = "") => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name, ok ? "" : seen); };

@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 import { preview } from "vite";
 const out = process.argv[2]; mkdirSync(out, { recursive: true });
-const server = await preview({ preview: { port: 4391 }, logLevel: "error" }), url = "http://localhost:4391/";
+// SITE=http://... checks a site that is already served.
+const server = process.env.SITE ? { close() {} } : await preview({ preview: { port: 4391 }, logLevel: "error" }), url = process.env.SITE ?? "http://localhost:4391/";
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const settled = async p => { await p.waitForSelector("main:not(.busy) .outcome"); await wait(900); };

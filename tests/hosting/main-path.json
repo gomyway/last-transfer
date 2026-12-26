@@ -1,0 +1,17 @@
+{
+  "steps": [
+    { "do": "open", "path": "/", "say": "Open the site and wait for the first answer." },
+    { "do": "click", "selector": "nav button:nth-child(4)", "say": "Press 'Pick your own'." },
+    { "do": "set", "selector": ".picker input[type=date]", "value": "2027-01-23", "say": "In 'Night of', enter 23 January 2027." },
+    { "do": "select", "selector": ".picker .wide select", "value": "2061132", "say": "Choose another late train first, so that the answer has to change." },
+    { "do": "set", "selector": ".picker input[type=range]", "value": "5", "say": "Set 'Delay' to 5 min." },
+    { "do": "expect", "selector": "h1", "text": "Nobody needs to hold a train.", "say": "The headline says no hold is needed." },
+    { "do": "select", "selector": ".picker .wide select", "value": "2049692", "say": "In 'Late train', choose '12:15 a.m. Oakland Airport to Coliseum'." },
+    { "do": "set", "selector": ".picker input[type=range]", "value": "7", "say": "Set 'Delay' to 7 min." },
+    { "do": "expect", "selector": "h1", "text": "Hold the last train 3 minutes. Not 4.", "say": "The headline names the hold." },
+    { "do": "click", "selector": ".go .primary", "say": "Press 'Hold it 3 minutes'." },
+    { "do": "expect", "selector": ".outcome", "text": "Held 3 minutes: all 35 are back, and no new pair is lost.", "say": "All 35 stations are back." }
+  ],
+  "proof": { "selector": ".outcome", "text": "Held 3 minutes: all 35 are back, and no new pair is lost." },
+  "not_found_text": "No page stops at this address."
+}
