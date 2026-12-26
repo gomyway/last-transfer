@@ -211,10 +211,10 @@ export function App() {
     </main>
     {Rider && <Rider feed={feed} Pick={WaitPick} wait={wait} onWait={setWait} onDesk={(next, isActual) => { setActual(isActual ? delayKey(next) : ""); const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
     {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} simulated={delayKey(c) !== actual} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
-    {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
     <Dana />
+    {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
-    <footer>Control desk: the published timetable for {longDate(draft.date)}, with {delayKey(draft) === actual ? "the delay from your own journey" : "a simulated delay"}. {waitSays(wait)}</footer>
+    <footer>Control desk: the published timetable for {longDate(draft.date)}, with {delayKey(draft) === actual ? "the delay from your own journey" : "a simulated delay"}.</footer>
   </>;
 }
 const waitsKey = ({ wait: _, ...c }: Case) => JSON.stringify(c);
@@ -227,15 +227,16 @@ export function WaitPick({ wait, onWait, id }: { wait: number; onWait: (w: numbe
 }
 function Wait({ wait, rows, onWait }: { wait: number; rows?: WaitRow[]; onWait: (w: number) => void }) {
   const same = rows && new Set(rows.map(x => JSON.stringify(x.best))).size === 1;
-  return <div class="waitpick"><label for="wait">Last trains wait for each other at MacArthur</label> <WaitPick id="wait" wait={wait} onWait={onWait} />
-    <p>{!rows ? "Trying every wait from 0 to 10 minutes…" : same ? `The best hold is the same at every wait from 0 to ${LONGEST_WAIT} minutes.` : "The answer changes with this wait."} <a href="#waits" onClick={e => { e.preventDefault(); document.querySelector("#waits")?.scrollIntoView({ block: "start" }); }}>See each wait</a></p></div>;
+  return <details class="waitpick fold"><summary>{wait ? `Last trains wait up to ${mins(wait)}` : "No wait"} at MacArthur. Change this</summary>
+    <label for="wait">Last trains wait for each other at MacArthur</label> <WaitPick id="wait" wait={wait} onWait={onWait} />
+    <p>{!rows ? "Trying every wait from 0 to 10 minutes…" : same ? `The best hold is the same at every wait from 0 to ${LONGEST_WAIT} minutes.` : "The answer changes with this wait."} <a href="#waits" onClick={e => { e.preventDefault(); const t = document.querySelector("#waits"); t?.querySelector("details")!.setAttribute("open", ""); t?.scrollIntoView({ block: "start" }); }}>See each wait</a></p></details>;
 }
 const span = (x: WaitRow) => x.from === x.to ? `${x.from} min` : `${x.from} to ${x.to} min`;
 function Meet({ rows, wait, c, feed, meets }: { rows?: WaitRow[]; wait: number; c: Case; feed: Feed; meets: boolean }) {
   const advice = ({ best: b, dark }: WaitRow) => b.kind === "unneeded" ? "No hold needed" : b.kind === "none" ? (meets ? "Holding this train does not help" : "No train to hold")
     : `${b.minutes} min: ${b.kind === "all" ? `all ${b.rescued}` : `${b.rescued} of ${dark[0]}`} back${b.newLosses ? `, ${b.newLosses} lost` : ""}`;
   return <section class="meet-part" id="waits" aria-labelledby="waits-title">
-    <div><h2 id="waits-title">BART's last trains already meet at MacArthur</h2>
+    <details><summary><h2 id="waits-title">BART's last trains already meet at MacArthur</h2></summary><div class="cols"><div>
       <p>BART calls it the Grand Meet: <a href="https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m">all four platforms fill with the last trains of the night for a timed transfer</a>. If one is delayed, <a href="https://en.wikipedia.org/wiki/MacArthur_station_(BART)">the others wait, Wikipedia says</a>. We found no figure for how long.</p>
       <p>So the wait is yours to set. We start at 0, the printed timetable, because any other number would be a guess. Then we try every wait up to {LONGEST_WAIT} minutes.</p>
       <p>What Last Transfer adds: the trains that meet anywhere else, such as the airport train at Coliseum, and what each minute of holding does to every station pair.</p></div>
@@ -243,7 +244,7 @@ function Meet({ rows, wait, c, feed, meets }: { rows?: WaitRow[]; wait: number; 
       <thead><tr><th scope="col">Wait at MacArthur</th>{(meets ? [0, 1, 2, 3, 4, 5] : [0]).map(m => <th key={m} scope="col">{m ? `${m} min` : "No hold"}</th>)}<th scope="col">Best hold</th></tr></thead>
       <tbody>{rows.map(x => <tr key={x.from} class={wait >= x.from && wait <= x.to ? "now" : ""}><th scope="row">{span(x)}</th>
         {(meets ? x.dark : x.dark.slice(0, 1)).map((n, m) => <td key={m} class={n ? "" : "none"}>{n}</td>)}<td class="say">{advice(x)}</td></tr>)}</tbody></table></div>
-      <details><summary>Our exact rule for the wait</summary><p>The last train of each line at MacArthur waits for the other line's last trains if their riders can board within the time you set, and otherwise leaves. It stays that much later to the end of its run, so a wait can also cost a change further on. No train waits at other stations here. BART has <a href="https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m">timed last trains at Bay Fair</a> too, on New Year's Eve; we found nothing on a wait there.</p></details></>}</div>
+      <details><summary>Our exact rule for the wait</summary><p>The last train of each line at MacArthur waits for the other line's last trains if their riders can board within the time you set, and otherwise leaves. It stays that much later to the end of its run, so a wait can also cost a change further on. No train waits at other stations here. BART has <a href="https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m">timed last trains at Bay Fair</a> too, on New Year's Eve; we found nothing on a wait there.</p></details></>}</div></div></details>
   </section>;
 }
 const cutoffTime = (c: Case) => { const [h, m] = c.earliest.split(":").map(Number); return clockTime(h * 3600 + m * 60); };
@@ -254,14 +255,13 @@ function Dana() {
   return <section class="dana">
     <div><h2>{p} of every 100 holds by habit bring nothing back</h2>
       <svg viewBox="0 0 400 80" role="img" aria-label={`100 lamps: ${p} dark, ${100 - p} lit`}>
-        {Array.from({ length: 100 }, (_, i) => <circle cx={8 + (i % 25) * 16} cy={10 + Math.floor(i / 25) * 20} r="5.5" class={i < 100 - p ? "lit" : ""} />)}</svg>
-      <p>Dana runs the night desk. A train is late, and the habit is simple: hold the next one just long enough to make the change. Done every time, {n(BENEFIT.nothing)} of {n(BENEFIT.holds)} such holds bring back no station pair at all, and {BENEFIT.harm} put other pairs out of reach. Last Transfer shows that before the train is held.</p>
-      <p class="invented">Dana is invented. The trains and times are from the published timetable.</p></div>
-    <div class="assume"><h3>What the number assumes</h3><ul>
+        {Array.from({ length: 100 }, (_, i) => <circle cx={8 + (i % 25) * 16} cy={10 + Math.floor(i / 25) * 20} r="5.5" class={i < 100 - p ? "lit" : ""} />)}</svg></div>
+    <div><p>Dana runs the night desk. A train is late, and the habit is simple: hold the next one just long enough to make the change. Done every time, {n(BENEFIT.nothing)} of {n(BENEFIT.holds)} such holds bring back no station pair at all, and {BENEFIT.harm} put other pairs out of reach. Last Transfer shows that before the train is held.</p>
+      <p class="invented">Dana and the habit are our invention; it is not how BART says it works. The trains and times are from the published timetable.</p>
+      <details class="assume"><summary>What the number assumes</summary><ul>
       <li>{n(BENEFIT.cases)} simulated delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
-      <li>We assumed this habit. It is not how BART says it works. No train waits at MacArthur in this count. With waits of 1, 2, 5 or 10 minutes there, it is 80 to 86 of every 100.</li>
-      </ul><details><summary>How holds and delays are counted</summary>
-      <p>Each delay counts the same; real delays are not spread evenly. One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes. Station pairs are counted, never riders.</p></details></div>
+      <li>We assumed this habit. No train waits at MacArthur in this count. With waits of 1, 2, 5 or 10 minutes there, it is 80 to 86 of every 100.</li>
+      </ul><p>Each delay counts the same; real delays are not spread evenly. One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes. Station pairs are counted, never riders.</p></details></div>
   </section>;
 }
 
@@ -285,7 +285,9 @@ function Names({ feed, group }: { feed: Feed; group: ReturnType<typeof groups>[n
   const row = (s: string, title: string) => { const l = list(s); return l.length > 0 && <div class={s}><dt>{title} <b>{l.length}</b></dt><dd>{l.join(", ")}</dd></div>; };
   const who = name(feed, group.station);
   const no = group.dir === "from" ? `Dark from ${who}` : `Cannot reach ${who}`;
-  return <dl class="names">{row("lost", no)}{row("new", `${no}, because of the hold`)}{row("back", group.dir === "from" ? `Lit again from ${who}` : `Can reach ${who} again`)}</dl>;
+  const dark = list("lost").length + list("new").length, back = list("back").length;
+  return dark + back > 0 ? <details class="fold"><summary>Station names: {[dark && `${dark} dark`, back && `${back} lit again`].filter(Boolean).join(", ")}</summary>
+    <dl class="names">{row("lost", no)}{row("new", `${no}, because of the hold`)}{row("back", group.dir === "from" ? `Lit again from ${who}` : `Can reach ${who} again`)}</dl></details> : null;
 }
 
 function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: Partial<Omit<Case, "connection">>) => void }) {

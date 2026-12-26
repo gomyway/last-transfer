@@ -86,7 +86,8 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
       <div class="howlate"><label for="late">It is {min(minutes)} late{simulated ? " (simulated delay)" : ""}</label>
         <input id="late" type="range" min={1} max={15} value={minutes} onInput={e => own(+e.currentTarget.value)} onChange={e => go({ ...ask, minutes: +e.currentTarget.value })} />
         {r && <Ticks ok={r.more?.ok} now={minutes} />}</div>
-      <label class="ridewait" for="ridewait">Last trains wait for each other at MacArthur <Pick id="ridewait" wait={wait} onWait={onWait} /></label>
+      <details class="ridewait fold"><summary>{wait ? `Last trains wait up to ${min(wait)}` : "No wait"} at MacArthur. Change this</summary>
+        <label for="ridewait">Last trains wait for each other at MacArthur <Pick id="ridewait" wait={wait} onWait={onWait} /></label></details>
     </form>
     <div class={busy ? "reply busy" : "reply"} aria-busy={busy} aria-live="polite">
       {same ? <h3>You are already there. Choose another station.</h3>

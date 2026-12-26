@@ -24,6 +24,11 @@ check("arrow keys move the hold", (await says(p)).startsWith("Held 3 minutes"), 
 await p.focus(".go .primary"); await p.keyboard.press("Enter"); await wait(100);
 check("Enter on the main button holds one minute more and keeps focus", (await says(p)).startsWith("Held 4 minutes") && await p.evaluate(() => document.activeElement.matches(".go .primary")), await says(p));
 await p.keyboard.press("Enter"); await wait(100); check("and once more lets it leave on time", (await says(p)).startsWith("With no hold"), await says(p));
+// Second things are folded: closed at first, and one press opens each.
+const seen = sel => p.$eval(sel, e => e.checkVisibility({ contentVisibilityAuto: true }) && e.getClientRects().length > 0);
+for (const [name, press, sel] of [["the wait at MacArthur", ".lead .fold summary", "#wait"], ["the station names", ".more .fold summary", ".names"], ["what the number assumes", ".assume summary", ".assume ul"], ["the rider's wait", ".ridewait summary", "#ridewait"], ["the table of waits, by its link", ".waitpick a", "#waits table"]]) {
+  await p.waitForSelector(sel); const before = await seen(sel); await p.click(press); await wait(900); check(`opens with one press: ${name}`, !before && await seen(sel));
+}
 await p.select("#wait", "2"); await wait(900); await p.click(".bars label:nth-of-type(5)"); await wait(200);
 check("a 2-minute wait at MacArthur makes the 4-minute hold harmless, and the link keeps it", (await says(p)).includes("all 35 are back") && p.url().endsWith("/4/2") && await p.$eval("#waits tr.now th", e => e.textContent) === "2 to 10 min", `${await says(p)} ${p.url()}`);
 check("the rider's side uses the same wait", await p.$eval("#ridewait", e => e.value) === "2");

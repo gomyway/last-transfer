@@ -85,7 +85,6 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.1
 .keep { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: 24px 48px; align-items: center; }
 .keep p { margin-top: 12px; max-width: 32em; color: var(--soft); } .keep canvas { width: 100%; height: auto; display: block; border: 1px solid var(--edge); }
 .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; } .buttons button { padding: 10px 18px; } .note { min-height: 1.5em; }
-.dana { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 10fr); gap: 28px 64px; }
 .dana svg { width: 100%; max-width: 560px; display: block; margin: 20px 0; } .dana circle { fill: none; stroke: var(--dark); stroke-width: 1.6; } .dana circle.lit { fill: var(--lamp); stroke: var(--lamp); }
 .dana p { max-width: 38em; } .invented { margin-top: 12px; color: var(--soft); }
 .assume ul { padding: 0; list-style: none; margin-top: 8px; } .assume li { padding: 9px 0; border-top: 1px solid var(--edge); color: var(--soft); font-size: .97rem; } .assume h3 { padding-top: 4px; }
@@ -113,10 +112,14 @@ noscript { display: block; padding: 40px 0; font-size: 1.2rem; }
 #app.missing { padding-block: 18vh; display: grid; gap: 18px; } .missing a { display: inline-block; justify-self: start; text-decoration: none; border-radius: 4px; margin-top: 8px; }
 
 .waitpick { margin-top: 16px; font-size: .97rem; } .waitpick label { margin-right: 6px; } .waitpick p { margin-top: 4px; color: var(--soft); }
-.meet-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px 48px; align-items: start; } .meet-part p { margin-top: 10px; } .pairword { margin-top: 14px; font-size: .93rem; color: var(--soft); }
+.meet-part .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px 48px; align-items: start; } .meet-part p { margin-top: 10px; } .pairword { margin-top: 14px; font-size: .93rem; color: var(--soft); }
 .meet-part table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } .meet-part caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
 .meet-part th, .meet-part td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--edge); font-weight: 400; } .meet-part th:first-child, .meet-part .say, .meet-part th:last-child { text-align: left; } .meet-part thead th { color: var(--soft); font-size: .9rem; vertical-align: bottom; }
 .meet-part td.none { color: var(--lamp); font-weight: 700; } .meet-part tr.now { background: #2b2b25; } .meet-part tr.now th { font-weight: 700; } .meet-part .say { padding-left: 14px; }
-@media (max-width: 860px) { .meet-part { display: block; } .meet-part table { margin-top: 18px; } .meet-part th, .meet-part td { padding: 8px 3px; font-size: .88rem; } .meet-part .say { padding-left: 8px; } }
+@media (max-width: 860px) { .meet-part .cols { display: block; } .meet-part table { margin-top: 18px; } .meet-part th, .meet-part td { padding: 8px 3px; font-size: .88rem; } .meet-part .say { padding-left: 8px; } }
 h1 .nb { display: inline-block; }
 html { scroll-padding-bottom: 72px; }
+/* Second things are one press away, so that a first visit meets the answer, the map and the rider's form. */
+.fold { border: 0; padding: 0; } .fold > summary, .assume > summary { color: var(--soft); font-weight: 400; text-decoration: underline; text-underline-offset: 4px; } .fold[open] > summary { color: var(--cream); }
+.meet-part > details, .assume { border: 0; padding: 0; } .meet-part h2 { display: inline; font-size: 1.3rem; } .meet-part { padding: 26px 0; }
+@media (min-width: 861px) { .dana { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; align-items: end; } }
