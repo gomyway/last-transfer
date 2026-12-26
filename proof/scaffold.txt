@@ -1,0 +1,68 @@
+
+[2026-12-26T04:54:28Z] $ npm install --package-lock-only
+
+up to date, audited 1 package in 105ms
+
+found 0 vulnerabilities
+[2026-12-26T04:54:28Z] exit 0
+
+[2026-12-26T04:54:28Z] $ aws amplifygen3 local init --app amplify-entry
+Using an AI coding agent? Install the Amplify Gen 3 skill so the agent knows the Gen 3 commands and config:
+  aws agent-toolkit add-skill --skill-name aws-amplify
+{"ok": true, "data": {"app": "amplify-entry", "type": "frontend-only", "config": "amplify.jsonc (created)", "path": "<work>/amplify-entry"}, "next_steps": ["aws amplifygen3 deploy"]}
+[2026-12-26T04:54:28Z] exit 0
+
+[2026-12-26T04:54:28Z] $ cat amplify.jsonc
+{
+  "name": "amplify-entry",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  }
+  // Backend config (disabled for this --type; enable with `aws amplifygen3 local init --type fullstack`):
+  // "backend": {
+  //   "auth": {
+  //     "appName": "amplify-entry",
+  //     "emailAndPassword": {
+  //       "enabled": true
+  //     }
+  //   }
+  // }
+}
+[2026-12-26T04:54:28Z] exit 0
+
+[2026-12-26T04:54:28Z] $ npm ci
+
+up to date, audited 1 package in 101ms
+
+found 0 vulnerabilities
+[2026-12-26T04:54:28Z] exit 0
+
+[2026-12-26T04:54:28Z] $ npm run build
+
+> amplify-entry@0.0.0 build
+> node -e "const fs=require('node:fs');fs.rmSync('dist',{recursive:true,force:true});fs.cpSync('site','dist',{recursive:true})"
+
+[2026-12-26T04:54:29Z] exit 0
+
+[2026-12-26T04:54:29Z] $ diff -r site dist
+[2026-12-26T04:54:29Z] exit 0
+
+[2026-12-26T04:54:29Z] $ aws amplifygen3 app list --region us-east-2
+AWS credentials not found. Configure credentials and try again.
+[2026-12-26T04:54:29Z] exit 253
+
+[2026-12-26T04:54:29Z] $ git status --short
+ M README.md
+?? .gitignore
+?? LICENSE
+?? amplify.jsonc
+?? package-lock.json
+?? package.json
+?? site/
+[2026-12-26T04:54:29Z] exit 0

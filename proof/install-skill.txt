@@ -1,0 +1,67 @@
+
+[2026-12-26T04:47:32Z] $ git ls-remote https://github.com/aws/agent-toolkit-for-aws HEAD
+554ab0a7d67c5f12181c09873c1cf19afa3b270a	HEAD
+[2026-12-26T04:47:33Z] exit 0
+
+[2026-12-26T04:47:33Z] $ npm view skills version
+1.12.2
+[2026-12-26T04:47:34Z] exit 0
+
+[2026-12-26T04:47:34Z] $ npx -y skills add aws/agent-toolkit-for-aws/skills --skill aws-amplify -a claude-code -y
+
+│
+●   claude-code_2-1-358_agent  Agent detected — installing non-interactively
+│
+◇  Source: https://github.com/aws/agent-toolkit-for-aws.git (skills)
+│
+◒  Cloning repository…◇  Repository cloned
+│
+◇  Found 139 skills
+│
+●  Selected 1 skill: aws-amplify
+
+│
+◇  Installation Summary ─────────╮
+│                                │
+│  ./.agents/skills/aws-amplify  │
+│    copy → Claude Code          │
+│                                │
+├────────────────────────────────╯
+│
+◇  Security Risk Assessments ──────────────────────────────────╮
+│                                                              │
+│               Gen               Socket            Snyk       │
+│  aws-amplify  Critical Risk     0 alerts          High Risk  │
+│                                                              │
+│  Details: https://skills.sh/aws/agent-toolkit-for-aws        │
+│                                                              │
+├──────────────────────────────────────────────────────────────╯
+│
+◇  Installation complete
+
+│
+◇  Installed 1 skill ────────────────╮
+│                                    │
+│  ✓ aws-amplify (copied)            │
+│    → ./.claude/skills/aws-amplify  │
+│                                    │
+├────────────────────────────────────╯
+
+│
+└  Done!  Review skills before use; they run with full agent permissions.
+
+[2026-12-26T04:48:19Z] exit 0
+
+[2026-12-26T04:48:19Z] $ npx -y skills list
+Project Skills
+
+aws-amplify ./.claude/skills/aws-amplify Agents: Claude Code
+
+[2026-12-26T04:48:20Z] exit 0
+
+[2026-12-26T04:48:20Z] $ sha256sum <work>/.claude/skills/aws-amplify/SKILL.md
+38837c007b7da897c8f87b6e5fddc9a0ae2149aeace2c375c3843be6e60ed1cd  <work>/.claude/skills/aws-amplify/SKILL.md
+[2026-12-26T04:48:20Z] exit 0
+
+[2026-12-26T04:48:20Z] $ diff -r <work>/.claude/skills/aws-amplify <work>/claude-config/plugins/cache/claude-plugins-official/aws-core/1.4.0/skills/aws-amplify
+[2026-12-26T04:48:20Z] exit 0

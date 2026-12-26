@@ -1,0 +1,461 @@
+# AWS Agent Toolkit install, Claude Code route. Instructions followed:
+# https://docs.aws.amazon.com/agent-toolkit/latest/userguide/quick-start.html (Step 1: Install, Claude Code)
+
+[2026-12-26T04:46:04Z] $ claude --version
+2.1.358 (Claude Code)
+[2026-12-26T04:46:04Z] exit 0
+
+[2026-12-26T04:46:04Z] $ uv --version
+uv 0.13.7 (x86_64-unknown-linux-gnu)
+[2026-12-26T04:46:04Z] exit 0
+
+[2026-12-26T04:46:04Z] $ aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux
+[2026-12-26T04:46:05Z] exit 0
+
+[2026-12-26T04:46:05Z] $ claude plugin marketplace add anthropics/claude-plugins-official
+Adding marketplace…SSH not configured, cloning via HTTPS: https://github.com/anthropics/claude-plugins-official.git
+Refreshing marketplace cache (timeout: 120s)…
+Cloning repository (timeout: 120s): https://github.com/anthropics/claude-plugins-official.git
+Clone complete, validating marketplace…
+Cleaning up old marketplace cache…
+✔ Successfully added marketplace: claude-plugins-official (declared in user settings)
+[2026-12-26T04:46:13Z] exit 0
+
+[2026-12-26T04:46:13Z] $ claude plugin install aws-core@claude-plugins-official
+Installing plugin "aws-core@claude-plugins-official"...✔ Successfully installed plugin: aws-core@claude-plugins-official (scope: user)
+[2026-12-26T04:46:26Z] exit 0
+
+[2026-12-26T04:46:26Z] $ claude plugin list
+Installed plugins:
+
+  ❯ aws-core@claude-plugins-official
+    Version: 1.4.0
+    Scope: user
+    Status: ✔ enabled
+
+Built-in plugins:
+
+  ❯ cc-plugin-agents-md@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-flag-gate@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-flag@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-plugin-authoring@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-privacy@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-telemetry@builtin
+    Status: ✔ enabled
+
+  ❯ cc-plugin-verbs@builtin
+    Status: ✔ enabled
+
+[2026-12-26T04:46:27Z] exit 0
+
+[2026-12-26T04:46:27Z] $ claude plugin details aws-core@claude-plugins-official
+aws-core 1.4.0
+  Description: Build, deploy, and operate applications on AWS. Skills to author infrastructure-as-code, use core services, and complete common tasks.
+  Source: aws-core@claude-plugins-official
+
+Component inventory
+  Skills (29)  amazon-bedrock, aws-ai-ml, aws-amplify, aws-app-monetization, aws-auth, aws-billing-and-cost-management, aws-cdk, aws-cdk-blocks, aws-cloudformation, aws-compute, aws-containers, aws-database, aws-deployment, aws-emulator, aws-iam, aws-investigation, aws-messaging-and-streaming, aws-networking, aws-observability, aws-sdk-js-v3-usage, aws-sdk-python-usage, aws-sdk-swift-usage, aws-secrets-manager, aws-security, aws-serverless, aws-storage, aws-well-architected-review, launch-with-aws, signing-in-to-aws
+  Agents (0)
+  Hooks (1)  PreToolUse  (harness-only — no model context cost)
+  MCP servers (1)  aws-mcp  (tool schemas resolved at runtime; not counted)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~5,918 tok   added to every session
+
+Per-component (rounded)
+  component                        always-on  on-invoke
+  aws-serverless                        ~250      ~9.5k
+  signing-in-to-aws                     ~200      ~2.9k
+  aws-sdk-js-v3-usage                    ~80      ~2.1k
+  aws-sdk-swift-usage                    ~40      ~1.2k
+  aws-iam                               ~250      ~1.6k
+  aws-auth                              ~260      ~3.2k
+  aws-billing-and-cost-management       ~130      ~2.2k
+  aws-containers                        ~240      ~1.4k
+  aws-ai-ml                             ~260      ~8.2k
+  aws-observability                     ~260     ~12.5k
+  aws-emulator                          ~200      ~2.8k
+  aws-cloudformation                    ~160      ~3.5k
+  aws-cdk-blocks                        ~210      ~2.2k
+  aws-well-architected-review           ~260      ~8.4k
+  aws-investigation                     ~260       ~990
+  aws-storage                           ~260      ~5.6k
+  aws-compute                           ~260        ~2k
+  aws-database                          ~170      ~1.8k
+  aws-deployment                        ~200      ~1.6k
+  aws-sdk-python-usage                  ~140      ~1.9k
+  aws-amplify                           ~260      ~2.7k
+  amazon-bedrock                        ~260      ~8.9k
+  aws-security                          ~250      ~3.8k
+  aws-messaging-and-streaming           ~250      ~2.8k
+  aws-networking                        ~210      ~2.7k
+  aws-app-monetization                  ~240     ~16.8k
+  aws-secrets-manager                    ~70        ~2k
+  launch-with-aws                       ~190      ~3.2k
+  aws-cdk                               ~110      ~2.1k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+[2026-12-26T04:46:28Z] exit 0
+
+[2026-12-26T04:46:28Z] $ aws agent-toolkit get-skill-metadata --skill-name aws-amplify --region us-east-1
+{
+    "name": "aws-amplify",
+    "skillVersion": "v3",
+    "description": "AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs, environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains, firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages, emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`, defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail), ECS/EKS or Gen 1.",
+    "categories": [
+        "aws-core"
+    ],
+    "files": [
+        {
+            "path": "SKILL.md"
+        },
+        {
+            "path": "references/access-control.md"
+        },
+        {
+            "path": "references/agent-workflows.md"
+        },
+        {
+            "path": "references/backend-add.md"
+        },
+        {
+            "path": "references/backend-auth-config.md"
+        },
+        {
+            "path": "references/backend-auth-data-api.md"
+        },
+        {
+            "path": "references/backend-auth-email-templates.md"
+        },
+        {
+            "path": "references/backend-auth-grants-rls.md"
+        },
+        {
+            "path": "references/backend-auth-keys.md"
+        },
+        {
+            "path": "references/backend-auth-policies.md"
+        },
+        {
+            "path": "references/backend-auth-signin.md"
+        },
+        {
+            "path": "references/backend-auth-signup-email.md"
+        },
+        {
+            "path": "references/backend-auth-users.md"
+        },
+        {
+            "path": "references/backend-available.md"
+        },
+        {
+            "path": "references/backend-database-cloud.md"
+        },
+        {
+            "path": "references/backend-database-connect.md"
+        },
+        {
+            "path": "references/backend-database-local.md"
+        },
+        {
+            "path": "references/backend-database-orm.md"
+        },
+        {
+            "path": "references/backend-deploy.md"
+        },
+        {
+            "path": "references/backend-endpoint.md"
+        },
+        {
+            "path": "references/backend-environments.md"
+        },
+        {
+            "path": "references/backend-local-commands.md"
+        },
+        {
+            "path": "references/backend-local-dev-server.md"
+        },
+        {
+            "path": "references/backend-local-run.md"
+        },
+        {
+            "path": "references/backend-local-setup.md"
+        },
+        {
+            "path": "references/backend-migrations-applied.md"
+        },
+        {
+            "path": "references/backend-migrations-create.md"
+        },
+        {
+            "path": "references/backend-migrations-seed-types.md"
+        },
+        {
+            "path": "references/backend-overview.md"
+        },
+        {
+            "path": "references/backend-page-with-login.md"
+        },
+        {
+            "path": "references/backend-postgres-best-practices.md"
+        },
+        {
+            "path": "references/backend-remove.md"
+        },
+        {
+            "path": "references/backend-sdk-admin.md"
+        },
+        {
+            "path": "references/backend-sdk-auth.md"
+        },
+        {
+            "path": "references/backend-sdk-client.md"
+        },
+        {
+            "path": "references/backend-sdk-server.md"
+        },
+        {
+            "path": "references/backend-start.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-auth.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-commands.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-data.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-deploy-failures.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-deployed.md"
+        },
+        {
+            "path": "references/backend-troubleshooting-stack.md"
+        },
+        {
+            "path": "references/cli-json-output.md"
+        },
+        {
+            "path": "references/command-output.md"
+        },
+        {
+            "path": "references/core-app.md"
+        },
+        {
+            "path": "references/core-env.md"
+        },
+        {
+            "path": "references/core-git.md"
+        },
+        {
+            "path": "references/core-routes.md"
+        },
+        {
+            "path": "references/core-var.md"
+        },
+        {
+            "path": "references/debugging-access-log.md"
+        },
+        {
+            "path": "references/debugging-build-runtime.md"
+        },
+        {
+            "path": "references/debugging-database-log.md"
+        },
+        {
+            "path": "references/debugging-firewall-log.md"
+        },
+        {
+            "path": "references/debugging.md"
+        },
+        {
+            "path": "references/deployment-ci-cd.md"
+        },
+        {
+            "path": "references/deployment-deploy.md"
+        },
+        {
+            "path": "references/deployment-rollback.md"
+        },
+        {
+            "path": "references/domains.md"
+        },
+        {
+            "path": "references/firewall.md"
+        },
+        {
+            "path": "references/gen2-ai.md"
+        },
+        {
+            "path": "references/gen2-auth-backend.md"
+        },
+        {
+            "path": "references/gen2-auth-mobile.md"
+        },
+        {
+            "path": "references/gen2-auth-social.md"
+        },
+        {
+            "path": "references/gen2-auth-web.md"
+        },
+        {
+            "path": "references/gen2-cdk-geo-pubsub.md"
+        },
+        {
+            "path": "references/gen2-data-client.md"
+        },
+        {
+            "path": "references/gen2-data-relationships.md"
+        },
+        {
+            "path": "references/gen2-data-schema.md"
+        },
+        {
+            "path": "references/gen2-frontend-config-mobile.md"
+        },
+        {
+            "path": "references/gen2-frontend-config.md"
+        },
+        {
+            "path": "references/gen2-functions-apis.md"
+        },
+        {
+            "path": "references/gen2-functions.md"
+        },
+        {
+            "path": "references/gen2-hosting.md"
+        },
+        {
+            "path": "references/gen2-sandbox-secrets.md"
+        },
+        {
+            "path": "references/gen2-scaffolding.md"
+        },
+        {
+            "path": "references/gen2-storage-client.md"
+        },
+        {
+            "path": "references/gen2-storage.md"
+        },
+        {
+            "path": "references/gen2.md"
+        },
+        {
+            "path": "references/getting-started.md"
+        },
+        {
+            "path": "references/gradual-deployment.md"
+        },
+        {
+            "path": "references/identity-provider.md"
+        },
+        {
+            "path": "references/integration-aws.md"
+        },
+        {
+            "path": "references/integration-custom.md"
+        },
+        {
+            "path": "references/integration-overview.md"
+        },
+        {
+            "path": "references/isr-cache.md"
+        },
+        {
+            "path": "references/logs-config.md"
+        },
+        {
+            "path": "references/logs.md"
+        },
+        {
+            "path": "references/metrics.md"
+        },
+        {
+            "path": "references/networking-vpc.md"
+        },
+        {
+            "path": "references/non-technical-users.md"
+        },
+        {
+            "path": "references/pull-request-deployments.md"
+        },
+        {
+            "path": "references/troubleshooting-build.md"
+        },
+        {
+            "path": "references/troubleshooting-deploy-state.md"
+        },
+        {
+            "path": "references/troubleshooting-errors.md"
+        },
+        {
+            "path": "references/troubleshooting-git.md"
+        },
+        {
+            "path": "references/troubleshooting-runtime.md"
+        },
+        {
+            "path": "references/troubleshooting.md"
+        },
+        {
+            "path": "references/what-not-to-do.md"
+        }
+    ]
+}
+[2026-12-26T04:46:29Z] exit 0
+
+[2026-12-26T04:46:29Z] $ ls <work>/claude-config/plugins/cache/claude-plugins-official/aws-core/1.4.0/skills/aws-amplify
+SKILL.md
+references
+[2026-12-26T04:46:29Z] exit 0
+
+[2026-12-26T04:46:29Z] $ head -20 <work>/claude-config/plugins/cache/claude-plugins-official/aws-core/1.4.0/skills/aws-amplify/SKILL.md
+---
+name: aws-amplify
+description: >-
+  AWS Amplify, the default for deploying or hosting any website or web app on AWS. Triggers on: deploy to AWS, host
+  my app or site on AWS, a React, Next.js, Nuxt, Astro, SvelteKit, Vue, Vite or static site, or a web app's
+  database, sign-up or per-user data, even if Amplify is not named. launch-with-aws only migrates Lovable, Bolt or
+  Replit apps. Connecting an existing DSQL cluster, S3, SQS or Bedrock to an Amplify app without passwords is this
+  skill's, not aurora-dsql's. Gen 3 (`amplify.jsonc`, `aws amplifygen3`), free on the Basic plan: shareable URLs,
+  environments, Git, PR and GitHub Actions deploys, rollback, gradual rollouts, env vars, secrets, logs, domains,
+  firewall, VPC, employee-only environments (OIDC), integrations. Gen 3 backend: managed Postgres, sign-in (pages,
+  emails, 429s), row level security and 403s, migrations, local stack. Gen 2 (`amplify/backend.ts`, `npx ampx`,
+  defineAuth with Google sign-in, define*, AI Kit, mobile) gets Gen 2 answers. Not for WordPress (Lightsail),
+  ECS/EKS or Gen 1.
+metadata:
+  version: "3"
+---
+
+# AWS Amplify Gen 3 and Gen 2
+
+## Overview
+[2026-12-26T04:46:29Z] exit 0
+
+[2026-12-26T04:46:29Z] $ sha256sum <work>/claude-config/plugins/cache/claude-plugins-official/aws-core/1.4.0/skills/aws-amplify/SKILL.md
+38837c007b7da897c8f87b6e5fddc9a0ae2149aeace2c375c3843be6e60ed1cd  <work>/claude-config/plugins/cache/claude-plugins-official/aws-core/1.4.0/skills/aws-amplify/SKILL.md
+[2026-12-26T04:46:29Z] exit 0
+
+[2026-12-26T04:46:29Z] $ sha256sum <agent-toolkit-for-aws@720ff5b>/plugins/aws-core/skills/aws-amplify/SKILL.md
+38837c007b7da897c8f87b6e5fddc9a0ae2149aeace2c375c3843be6e60ed1cd  <agent-toolkit-for-aws@720ff5b>/plugins/aws-core/skills/aws-amplify/SKILL.md
+[2026-12-26T04:46:29Z] exit 0
+
+[2026-12-26T04:46:29Z] $ aws amplifygen3 app list --region us-east-2
+AWS credentials not found. Configure credentials and try again.
+[2026-12-26T04:46:30Z] exit 253
