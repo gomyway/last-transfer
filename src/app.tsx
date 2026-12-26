@@ -4,10 +4,9 @@ import { at, best, groups, headline, outcome, scenario, trainName } from "./last
 import { client } from "./last-transfer/client.ts";
 import { EXAMPLES } from "./last-transfer/examples.ts";
 import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
-import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, stationAt, vantage, visitAt } from "./last-transfer/timetable.ts";
+import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, real, stationAt, vantage, visitAt } from "./last-transfer/timetable.ts";
 import { BENEFIT } from "./benefit.ts";
 import { Keep } from "./card.tsx";
-import { Rider, real } from "./rider.tsx";
 import { Bars, Change, Network } from "./pictures.tsx";
 
 const OWN = "own";
@@ -39,6 +38,7 @@ export function App() {
   const [closed, setClosed] = useState<{ key: string; list: string[] }>();
   const [verified, setVerified] = useState<string>();
   const [copied, setCopied] = useState(false);
+  const [Rider, setRider] = useState<typeof import("./rider.tsx").Rider>();
   const ask = useRef<(j: Job) => void>(undefined);
   const last = useRef<Job>(undefined);
   const askClosed = useRef<(j: Job) => void>(undefined), wanted = useRef("");
@@ -67,6 +67,8 @@ export function App() {
     send({ kind: "solve", case: draft, options: tab === OWN });
     return () => worker.terminate();
   }, []);
+  // The rider's side is fetched after the first answer, so it never delays it.
+  useEffect(() => { if (answer || error) import("./rider.tsx").then(m => setRider(() => m.Rider), () => {}); }, [!answer && !error]);
   // A rider's link stays in the address until the visitor changes something at the desk.
   useEffect(() => { if (answer && !busy && !(location.hash.startsWith("#ride") && tab === EXAMPLES[0].id && !hold)) history.replaceState(null, "", toHash(answer.case, hold)); }, [answer, hold, busy]);
 
@@ -184,7 +186,7 @@ export function App() {
         </section>
       </>}
     </main>
-    <Rider feed={feed} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />
+    {Rider && <Rider feed={feed} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
     {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     <Dana />
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}

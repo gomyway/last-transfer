@@ -23,6 +23,8 @@ export function clockTime(s: number): string {
   const m = Math.floor(s / 60) % 1440, h = Math.floor(m / 60);
   return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "a.m." : "p.m."}`;
 }
+/** A date that is on the calendar: 31 February is not. */
+export const real = (d: string) => { const t = new Date(d + "T12:00:00Z"); return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === d; };
 export const longDate = (iso: string) => {
   const d = new Date(iso + "T12:00:00Z");
   const f = (o: Intl.DateTimeFormatOptions) => d.toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });

@@ -10,7 +10,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms)), said = []; let bad = 0;
 const check = (name, ok, seen = "") => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name, "|", seen); };
 const done = async p => { await wait(60); await p.waitForFunction(() => { const r = document.querySelector(".reply"); return r && !r.classList.contains("busy") && !/Looking|Trying every/.test(r.textContent); }, { timeout: 8000 }).catch(() => {}); await wait(60); };
 const open = async (hash = "", width = 1280) => { const p = await browser.newPage(); p.on("console", m => ["error", "warn"].includes(m.type()) && said.push(m.text())); p.on("pageerror", e => said.push(e.message));
-  await p.setViewport({ width, height: 800 }); await p.goto(url + hash); await p.waitForSelector(".outcome"); await p.$eval("#ride-title", e => e.scrollIntoView()); await wait(200); await done(p); return p; };
+  await p.setViewport({ width, height: 800 }); await p.goto(url + hash); await p.waitForSelector(".outcome"); await p.waitForSelector("#ride-title"); await p.$eval("#ride-title", e => e.scrollIntoView()); await wait(200); await done(p); return p; };
 const title = p => p.$eval(".reply h3", e => e.textContent), text = (p, s) => p.$eval(s, e => e.textContent);
 const set = (p, sel, v) => p.$eval(sel, (e, v) => { e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, v);
 const S = n => `.journey label:nth-of-type(${n}) select`, DATE = ".journey input[type=date]", LATE = "#late", TRAIN = S(4);

@@ -2,7 +2,7 @@
 import type { Feed } from "./engine.ts";
 import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, search, solve } from "./answer.ts";
 import { type Case, type Connection, anyChange } from "./timetable.ts";
-import { type Ask, type Ride, more, ride } from "./rider.ts";
+import type { Ask, Ride } from "./rider.ts";
 
 export type Job =
   | { kind: "solve"; case: Case; options?: boolean }
@@ -44,14 +44,7 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
       }
       return env.reply({ id, answer });
     }
-    if (job.kind === "ride") {
-      const r = ride(feed, job.ask);
-      env.reply({ id, ride: r ?? null });
-      if (!r) return;
-      await env.pause();
-      if (env.latest() === id) env.reply({ id, ride: { ...r, more: more(feed, r) } });
-      return;
-    }
+    if (job.kind === "ride") throw Error("Asked in the wrong worker"); // ride-worker.ts answers these
     if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
     if (job.kind === "verify") {
       const full = await env.full(), t1 = env.now();

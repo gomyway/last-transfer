@@ -1,11 +1,11 @@
+import "./rider.css";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
 import type { Job } from "./last-transfer/protocol.ts";
 import { type Ask, FIRST, type Leg, type Ride } from "./last-transfer/rider.ts";
-import { type Case, clockTime, dateRange, longDate, name, seconds } from "./last-transfer/timetable.ts";
+import { type Case, clockTime, dateRange, longDate, name, real, seconds } from "./last-transfer/timetable.ts";
 
-export const real = (d: string) => { const t = new Date(d + "T12:00:00Z"); return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === d; };
 const START: Ask = { date: "2027-01-23", from: "OAKL", to: "DBRK", trip: "2049692", minutes: 7 };
 export function rideFromHash(): Ask | undefined {
   const m = /^#ride\/(\d{4}-\d\d-\d\d)\/(\w{4})\/(\w{4})\/(\d+)\/(\d{1,2})$/.exec(location.hash);
@@ -33,7 +33,7 @@ export function Rider({ feed, onDesk }: { feed?: Feed; onDesk: (c: Case) => void
     let w: Worker | undefined;
     const start = () => {
       if (w) return;
-      w = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
+      w = new Worker(new URL("./last-transfer/ride-worker.ts", import.meta.url), { type: "module" });
       w.onerror = () => { setBusy(false); setFailed(true); };
       send.current = client(w, r => {
         if ("ride" in r) { setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }

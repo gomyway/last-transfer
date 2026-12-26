@@ -36,7 +36,7 @@ npm test
 
 - Everything is calculated in the browser, in a web worker. There is no backend, account, key or request per hold.
 - `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios.
-- `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. It runs in its own worker, started only when that part of the page comes near the screen.
+- `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. Its code is fetched after the first answer, and its worker starts only when that part of the page comes near the screen.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
 
