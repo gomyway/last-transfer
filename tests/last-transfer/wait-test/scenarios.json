@@ -1,0 +1,342 @@
+{
+ "waits": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  8,
+  10
+ ],
+ "scenarios": [
+  {
+   "id": "LT-02",
+   "why": "the first example",
+   "case": {
+    "date": "2027-01-23",
+    "earliest": "24:05",
+    "late": {
+     "trip": "2049692",
+     "seq": 0,
+     "minutes": 7
+    },
+    "hold": {
+     "trip": "2061280",
+     "seq": 10
+    },
+    "transfer": {
+     "from": {
+      "trip": "2049692",
+      "seq": 1
+     },
+     "to": {
+      "trip": "2061280",
+      "seq": 10
+     }
+    }
+   }
+  },
+  {
+   "id": "LT-10",
+   "why": "the second example",
+   "case": {
+    "date": "2027-05-24",
+    "earliest": "24:00",
+    "late": {
+     "trip": "2062489",
+     "seq": 4,
+     "minutes": 3
+    },
+    "hold": {
+     "trip": "2062559",
+     "seq": 15
+    },
+    "transfer": {
+     "from": {
+      "trip": "2062489",
+      "seq": 16
+     },
+     "to": {
+      "trip": "2062559",
+      "seq": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "LT-07",
+   "why": "the third example",
+   "case": {
+    "date": "2027-06-25",
+    "earliest": "24:10",
+    "late": {
+     "trip": "2105845",
+     "seq": 2,
+     "minutes": 8
+    },
+    "hold": {
+     "trip": "2106240",
+     "seq": 0
+    },
+    "transfer": {
+     "from": {
+      "trip": "2105845",
+      "seq": 13
+     },
+     "to": {
+      "trip": "2106240",
+      "seq": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-04",
+   "why": "last Antioch train to San Francisco late, held train is one of the four",
+   "case": {
+    "date": "2027-01-20",
+    "earliest": "23:45",
+    "late": {
+     "trip": "2105549",
+     "seq": 0,
+     "minutes": 5
+    },
+    "hold": {
+     "trip": "2105845",
+     "seq": 6
+    },
+    "transfer": {
+     "from": {
+      "trip": "2105549",
+      "seq": 10
+     },
+     "to": {
+      "trip": "2105845",
+      "seq": 6
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-05",
+   "why": "delay starts at MacArthur itself: arrival late, so others wait",
+   "case": {
+    "date": "2027-01-13",
+    "earliest": "24:20",
+    "late": {
+     "trip": "2105787",
+     "seq": 15,
+     "minutes": 4
+    },
+    "hold": {
+     "trip": "2105652",
+     "seq": 16
+    },
+    "transfer": {
+     "from": {
+      "trip": "2105787",
+      "seq": 15
+     },
+     "to": {
+      "trip": "2105652",
+      "seq": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-06",
+   "why": "delay starts one stop after MacArthur: nobody waits",
+   "case": {
+    "date": "2027-02-10",
+    "earliest": "24:15",
+    "late": {
+     "trip": "2105549",
+     "seq": 11,
+     "minutes": 9
+    },
+    "hold": {
+     "trip": "2105845",
+     "seq": 8
+    },
+    "transfer": {
+     "from": {
+      "trip": "2105549",
+      "seq": 12
+     },
+     "to": {
+      "trip": "2105845",
+      "seq": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-07",
+   "why": "15 minutes late: more than any wait tested",
+   "case": {
+    "date": "2027-03-06",
+    "earliest": "24:00",
+    "late": {
+     "trip": "2061208",
+     "seq": 0,
+     "minutes": 15
+    },
+    "hold": {
+     "trip": "2061280",
+     "seq": 15
+    },
+    "transfer": {
+     "from": {
+      "trip": "2061208",
+      "seq": 16
+     },
+     "to": {
+      "trip": "2061280",
+      "seq": 15
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-08",
+   "why": "10 minutes late, equal to or just over the longest wait",
+   "case": {
+    "date": "2027-03-07",
+    "earliest": "23:30",
+    "late": {
+     "trip": "2062610",
+     "seq": 0,
+     "minutes": 10
+    },
+    "hold": {
+     "trip": "2062489",
+     "seq": 16
+    },
+    "transfer": {
+     "from": {
+      "trip": "2062610",
+      "seq": 6
+     },
+     "to": {
+      "trip": "2062489",
+      "seq": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-09",
+   "why": "the train before the last is late: it is not one of the four",
+   "case": {
+    "date": "2027-04-14",
+    "earliest": "23:30",
+    "late": {
+     "trip": "2105847",
+     "seq": 0,
+     "minutes": 12
+    },
+    "hold": {
+     "trip": "2106240",
+     "seq": 0
+    },
+    "transfer": {
+     "from": {
+      "trip": "2105847",
+      "seq": 13
+     },
+     "to": {
+      "trip": "2106240",
+      "seq": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-10",
+   "why": "cutoff after the timed departure: a waiting train must not admit new journeys",
+   "case": {
+    "date": "2027-04-17",
+    "earliest": "24:53",
+    "late": {
+     "trip": "2061280",
+     "seq": 0,
+     "minutes": 6
+    },
+    "hold": {
+     "trip": "2061208",
+     "seq": 16
+    },
+    "transfer": {
+     "from": {
+      "trip": "2061280",
+      "seq": 15
+     },
+     "to": {
+      "trip": "2061208",
+      "seq": 16
+     }
+    }
+   }
+  },
+  {
+   "id": "WT-11",
+   "why": "one named pair",
+   "case": {
+    "date": "2027-01-23",
+    "earliest": "24:05",
+    "late": {
+     "trip": "2049692",
+     "seq": 0,
+     "minutes": 7
+    },
+    "hold": {
+     "trip": "2061280",
+     "seq": 10
+    },
+    "transfer": {
+     "from": {
+      "trip": "2049692",
+      "seq": 1
+     },
+     "to": {
+      "trip": "2061280",
+      "seq": 10
+     }
+    },
+    "od": [
+     "FRMT",
+     "ANTC"
+    ]
+   }
+  },
+  {
+   "id": "WT-12",
+   "why": "train held at MacArthur, late train of the four",
+   "case": {
+    "date": "2027-06-27",
+    "earliest": "24:00",
+    "late": {
+     "trip": "2062424",
+     "seq": 0,
+     "minutes": 6
+    },
+    "hold": {
+     "trip": "2062610",
+     "seq": 6
+    },
+    "transfer": {
+     "from": {
+      "trip": "2062424",
+      "seq": 10
+     },
+     "to": {
+      "trip": "2062559",
+      "seq": 15
+     }
+    }
+   }
+  }
+ ]
+}

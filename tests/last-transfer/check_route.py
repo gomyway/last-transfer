@@ -6,7 +6,8 @@ from collections import defaultdict
 from datetime import date
 
 
-def itinerary(feed, scenario, origin, destination, delay, hold):
+def itinerary(feed, scenario, origin, destination, delay, hold, stand=None):
+    # stand: {trip: (stop sequence, seconds)}, extra time a train waits at a stop, worked out in meet_route.py.
     day = date.fromisoformat(scenario["date"])
     key = day.strftime("%Y%m%d")
     service = {r["service_id"] for r in feed["calendar"]
@@ -24,8 +25,9 @@ def itinerary(feed, scenario, origin, destination, delay, hold):
         for seq, platform, arr, dep in trip["visits"]:
             late = delay * 60 if tid == scenario["late"]["trip"] and seq >= scenario["late"]["seq"] else 0
             held = tid == scenario["hold"]["trip"]
-            arrival = arr + late + (hold * 60 if held and seq > scenario["hold"]["seq"] else 0)
-            departure_time = dep + late + (hold * 60 if held and seq >= scenario["hold"]["seq"] else 0)
+            at, extra = (stand or {}).get(tid, (0, 0))
+            arrival = arr + late + (extra if seq > at else 0) + (hold * 60 if held and seq > scenario["hold"]["seq"] else 0)
+            departure_time = dep + late + (extra if seq >= at else 0) + (hold * 60 if held and seq >= scenario["hold"]["seq"] else 0)
             if visits and feed["platforms"][visits[-1][0]] == feed["platforms"][platform]:
                 visits[-1] = (platform, visits[-1][1], departure_time, dep)
             else:
