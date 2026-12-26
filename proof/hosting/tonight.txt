@@ -7,6 +7,7 @@ ok   2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday th
 ok     the board shows the train, 7 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneLook again
 ok     one request, with the station and nothing else | https://api.bart.gov/api/etd.aspx?cmd=etd&orig=COLS&key=MW9S-E7SL-26DU-VV8V&json=y
 ok     its delay is taken over | Yes, 7 minutes later than planned.
+ok     a delay from the board is never called simulated | It is 7 minutes late
 ok     the message names tonight's train | I am on the 12:33 a.m. train from Coliseum, 7 minutes late. I should be at Downtown Berkeley at 1:04 a.m., not 12:57 a.m.Copy
 ok     the same train on time | Yes, 1 minute later than planned.
 ok   3 more than 15 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 24 min20 min lateToo late for this page: it tries up to 15 minutesLook again

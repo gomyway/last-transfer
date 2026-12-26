@@ -1,5 +1,5 @@
 ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
-ok     it asks for 3 minutes, until 12:36 | What you can doAsk for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's.I am on the 12:15 a.m
+ok     it asks for 3 minutes, until 12:36 | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of
 ok   2 4 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   3 1 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   4 15 late | No. You miss the last Richmond train by 11 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.

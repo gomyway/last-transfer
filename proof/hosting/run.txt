@@ -1,5 +1,5 @@
-2026-12-26T16:37:42Z
-a20a2ce63a5afe953dd0a76e3afe199730d8d140
+2026-12-26T17:56:20Z
+6147ba756eb8930869e5a63b3b0002a185a69d02
   run `npm fund` for details
 
 found 0 vulnerabilities
@@ -8,17 +8,17 @@ dist/assets/ride-worker-DHqsDUYW.js                    12.33 kB
 dist/assets/overpass-latin-wght-normal-CNJNDkcF.woff2  38.28 kB
 dist/assets/rider-P0GU9T4p.css                          3.21 kB │ gzip:  1.17 kB
 dist/assets/style-BOX96Sfi.css                         12.38 kB │ gzip:  3.79 kB
-dist/assets/rider-HCW8F6D7.js                          16.47 kB │ gzip:  6.98 kB
-dist/assets/index-Co0Qgy2L.js                          54.54 kB │ gzip: 21.68 kB
+dist/assets/rider-Ci31hqfh.js                          16.96 kB │ gzip:  7.18 kB
+dist/assets/index-B6k8IStm.js                          55.11 kB │ gzip: 21.93 kB
 
-✓ built in 113ms
-2026-12-26T16:37:53Z
+✓ built in 258ms
+2026-12-26T17:56:26Z
 15 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
 2d20e6d42eafa0ecba17f010ffdb7bef867c53ac9ec9c8a54c29a62381d69ee5 1011 404.html
-cbafb9028e444e9e8502d33a27d3dc73d65ac320b4b893ebf9b3cd95309a6b37 54548 assets/index-Co0Qgy2L.js
+1df7700eba167de5906790e71323308618512cf2e87e7664c2581c57d3c528b4 55115 assets/index-B6k8IStm.js
 7b9ece4ab921edce88af63e4e1625e7a277c4fad4ceb526c03dbed8544acb7d6 38280 assets/overpass-latin-wght-normal-CNJNDkcF.woff2
 57f8e4bef61307f10773f02601f6f0ba25294fc2026259029546e14707bbe019 12336 assets/ride-worker-DHqsDUYW.js
-ec187c005e3a8acf7c9e43bf636ae668d00347998dca9bc84ede2b64f6d711ab 16476 assets/rider-HCW8F6D7.js
+baed6425be8d6bd9261e387fbab5075b99b0f33140370db883f29c635e6cea0e 16962 assets/rider-Ci31hqfh.js
 6d4c7e64978d6d41a432175d158fd1348e4e07d10d441a7f2fa097b80cd55d3e 3213 assets/rider-P0GU9T4p.css
 522a03ddee3027ae28645d462a367bdb40e299db7569f645c120079973038a62 12384 assets/style-BOX96Sfi.css
 cbe01974ab76c0325d16d47f933e7b8aac11ffd8cade58f291811f1ca5f44c99 11319 assets/worker-DpYLnKHe.js
@@ -28,8 +28,8 @@ cbe01974ab76c0325d16d47f933e7b8aac11ffd8cade58f291811f1ca5f44c99 11319 assets/wo
 9943c5347ff998b650156a4f95144c220e6671e38011a582e8692d53baee2e2e 99250 data/bart-v72-evening.json
 86d05c8b4cb0193fe13222e6d43eaac30c595b4e4a6acf3f55ae0cf5ea9c89ad 1136630 data/bart-v72.json
 2f82cdf54541226bb946d52ed5f5878acc4b1847456442eb5da033cb89ef418d 304 icon.svg
-7dbab379b7716aa6ae402ce3cc7e4bdd83cd039614a02a6f4b243a2071f7804e 1230 index.html
-zip 21ae8b4f403b09117066746a55b7374df74b66612189ae41e1baf413274f57d1 315021 bytes
+63b342faf240e782306219de6a6ea17f321c37e0f882e547f0659ca37ca0fa79 1230 index.html
+zip b1dc38278e287afdd8b3b76345a463424f2e19ccdda38cb3675864a4b40e3785 315450 bytes
 second build gives the same zip
 unpacked zip equals dist
 d664c2cae11cdf6b54a55da57c71eee721986577cc349c5dec657048ecaeb1c9
@@ -60,10 +60,10 @@ ok   same bytes: /404.html
 ok   same bytes: /customHttp.yml 
 ok   same bytes: /icon.svg 
 ok   same bytes: /index.html 
-ok   same bytes: /assets/index-Co0Qgy2L.js 
+ok   same bytes: /assets/index-B6k8IStm.js 
 ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
 ok   same bytes: /assets/ride-worker-DHqsDUYW.js 
-ok   same bytes: /assets/rider-HCW8F6D7.js 
+ok   same bytes: /assets/rider-Ci31hqfh.js 
 ok   same bytes: /assets/rider-P0GU9T4p.css 
 ok   same bytes: /assets/style-BOX96Sfi.css 
 ok   same bytes: /assets/worker-DpYLnKHe.js 
@@ -74,25 +74,40 @@ ok   same bytes: /data/bart-v72.json
 ok   headers as in customHttp.yml: / 
 ok   headers as in customHttp.yml: /no/such/page 
 ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
-ok   headers as in customHttp.yml: /assets/index-Co0Qgy2L.js 
+ok   headers as in customHttp.yml: /assets/index-B6k8IStm.js 
 ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
 ok   headers as in customHttp.yml: /assets/ride-worker-DHqsDUYW.js 
-ok   headers as in customHttp.yml: /assets/rider-HCW8F6D7.js 
+ok   headers as in customHttp.yml: /assets/rider-Ci31hqfh.js 
 ok   headers as in customHttp.yml: /assets/rider-P0GU9T4p.css 
 ok   headers as in customHttp.yml: /assets/style-BOX96Sfi.css 
 ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
-41 of 41 pass {"files":["/","/data/bart-v72-evening.json","/assets/style-BOX96Sfi.css","/assets/index-Co0Qgy2L.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-DpYLnKHe.js","/assets/rider-P0GU9T4p.css","/assets/rider-HCW8F6D7.js"],"first_answer":237004,"with_whole_timetable":1373634}
+41 of 41 pass {"files":["/","/data/bart-v72-evening.json","/assets/index-B6k8IStm.js","/assets/style-BOX96Sfi.css","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-DpYLnKHe.js","/assets/rider-P0GU9T4p.css","/assets/rider-Ci31hqfh.js"],"first_answer":238057,"with_whole_timetable":1374687}
 26
 no control fails
 32
 390 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 1280 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
-phone 10 of 10 {"firstAnswer":1716,"workerMs":24,"tapToHold3":71,"ownSearch":213} [1895,1716,1670,1723,1654] 217011 0
+phone 10 of 10 {"firstAnswer":1492,"workerMs":21,"tapToHold3":24,"ownSearch":199} [1449,1504,1475,1492,1500] 237753 0
 41
 no rider check fails
 21
-46
+47
 no tonight check fails
+1 390 2026-12-26T18:00:27.690Z pass
+2a 390 2026-12-26T18:00:32.206Z pass
+2b 390 2026-12-26T18:00:36.518Z pass
+3a 390 2026-12-26T18:00:41.201Z pass
+3b 390 2026-12-26T18:00:44.623Z pass
+4 390 2026-12-26T18:00:50.902Z pass
+5 390 2026-12-26T18:01:05.502Z pass
+1 1280 2026-12-26T18:01:09.559Z pass
+2a 1280 2026-12-26T18:01:15.270Z pass
+2b 1280 2026-12-26T18:01:19.589Z pass
+3a 1280 2026-12-26T18:01:24.392Z pass
+3b 1280 2026-12-26T18:01:27.900Z pass
+4 1280 2026-12-26T18:01:34.645Z pass
+5 1280 2026-12-26T18:01:47.258Z pass
 sealed 168/168; in the browser 112/112; wait test 1920/1920, in the browser 1600/1600
-2026-12-26T16:42:31Z
+2026-12-26T18:02:02Z
 ALL DONE
+
