@@ -9,7 +9,7 @@
 .reply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 64px; margin-top: 30px; } .reply.busy { opacity: .6; }
 .reply h3 { font-size: 1.75rem; line-height: 1.15; text-wrap: balance; } .cando h3 { font-size: 1.3rem; } .reply h4 { margin: 0 0 4px; font-size: 1.05rem; }
 .line { list-style: none; margin: 20px 0 14px; padding: 0; } .line li { position: relative; display: grid; padding: 0 0 22px 34px; }
-.line li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lamp); background: var(--lamp); z-index: 1; }
+.line li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lamp); background: var(--lamp); }
 .line li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 18px; bottom: -4px; width: 2px; background: var(--lamp); }
 .line .out::before { border-color: var(--dark); background: var(--night); } .line .out:not(:last-child)::after { background: none; border-left: 2px dashed var(--dark); }
 .line span { color: var(--soft); } .line .miss { color: var(--tail); font-weight: 600; }
