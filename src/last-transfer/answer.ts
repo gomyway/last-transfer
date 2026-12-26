@@ -6,7 +6,7 @@ export type Result = ReturnType<typeof analyze>;
 export type Best = { minutes: number; rescued: number; newLosses: number; kind: "all" | "some" | "trade" | "none" | "unneeded" };
 
 export const scenario = (c: Case): Scenario => ({
-  date: c.date, earliest: c.earliest, late: c.late, hold: c.connection.to, transfer: c.connection,
+  date: c.date, earliest: c.earliest, late: c.late, hold: c.connection.to, transfer: c.connection, ...(c.wait ? { wait: c.wait } : {}),
 });
 export const solve = (feed: Feed, c: Case): Result => analyze(feed, scenario(c));
 
@@ -91,7 +91,20 @@ export function groups(r: Result, minutes: number): Group[] {
   return [...map.values()].sort((a, b) => wasLost(b) - wasLost(a) || b.cut - a.cut || a.station.localeCompare(b.station));
 }
 
-const mins = (n: number) => `${n} minute${n === 1 ? "" : "s"}`;
+/** The longest wait that is tried. BART gives no figure, so the answer is shown for each of them. */
+export const LONGEST_WAIT = 10;
+export type WaitRow = { from: number; to: number; dark: number[]; best: Best };
+/** The same case at every wait at MacArthur. Neighbouring waits with the same result share a row. */
+export function everyWait(feed: Feed, c: Case): WaitRow[] {
+  const rows: WaitRow[] = [];
+  for (let wait = 0; wait <= LONGEST_WAIT; wait++) {
+    const r = solve(feed, { ...c, wait }), row = { from: wait, to: wait, dark: [0, 1, 2, 3, 4, 5].map(m => at(r, m).cut), best: best(r) }, last = rows.at(-1);
+    if (last && JSON.stringify([last.dark, last.best]) === JSON.stringify([row.dark, row.best])) last.to = wait; else rows.push(row);
+  }
+  return rows;
+}
+
+export const mins = (n: number) => `${n} minute${n === 1 ? "" : "s"}`;
 const pairs = (n: number) => `${n} station pair${n === 1 ? "" : "s"}`;
 export function trainName(feed: Feed, c: Case) {
   return `the ${isLastTrain(feed, c.date, c.connection.to) ? "last " : ""}${name(feed, lastStation(feed, c.connection.to.trip))} train`;
@@ -101,11 +114,9 @@ export function headline(feed: Feed, c: Case, r: Result): string {
   const train = last ? "the last train" : trainName(feed, c);
   if (b.kind === "unneeded") return "Nobody needs to hold a train.";
   if (b.kind === "none") return "No hold brings these journeys back.";
-  const next = r.holds.find(h => h.minutes === b.minutes + 1);
-  const worse = !!next && next.rescued.length - next.newLosses.length < b.rescued - b.newLosses;
   if (b.kind === "all") {
-    if (worse) return `Hold ${train} ${mins(b.minutes)}. Not ${b.minutes + 1}.`;
-    return `Hold ${train} ${mins(b.minutes)}. That is enough.`;
+    const one = [0, 1].some(i => new Set(r.lost.map(p => p.split(">")[i])).size === 1), n = r.lost.length;
+    return `Hold ${train} ${mins(b.minutes)}. ${n === 1 ? "The lost journey comes" : `${n} ${one ? "stations" : "station pairs"} come`} back.`;
   }
   return `Hold ${train} ${mins(b.minutes)} to save ${b.rescued} of ${r.lost.length}${b.kind === "trade" ? `, at a cost of ${b.newLosses}` : ""}.`;
 }

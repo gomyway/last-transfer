@@ -1,5 +1,6 @@
 import "./rider.css";
 import { useEffect, useRef, useState } from "preact/hooks";
+import type { ComponentType } from "preact";
 import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
 import type { Job } from "./last-transfer/protocol.ts";
@@ -18,13 +19,13 @@ const end = (s: string) => s.replace(/\.*$/, ".");
 const over = (s: number) => Math.max(1, Math.ceil(s / 60));
 
 /** Can I still get home? The visitor's own journey, worked out in a worker of its own so it never slows the first answer. */
-export function Rider({ feed, onDesk }: { feed?: Feed; onDesk: (c: Case) => void }) {
+export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait: number; onWait: (w: number) => void; Pick: ComponentType<{ id: string; wait: number; onWait: (w: number) => void }>; onDesk: (c: Case) => void }) {
   const [ask, setAsk] = useState<Ask>(() => rideFromHash() ?? START);
   const [ride, setRide] = useState<Ride | null>(), [busy, setBusy] = useState(true), [failed, setFailed] = useState(false);
   const [stray, setStray] = useState(() => location.hash.startsWith("#ride") && !rideFromHash());
   const [minutes, setMinutes] = useState(ask.minutes);
-  const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false);
-  const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); send.current?.({ kind: "ride", ask: a }); };
+  const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false), waiting = useRef(wait);
+  const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); send.current?.({ kind: "ride", ask: { ...a, wait: waiting.current } }); };
   useEffect(() => {
     if (!feed) return;
     const { min, max } = dateRange(feed), a = latest.current;
@@ -46,6 +47,7 @@ export function Rider({ feed, onDesk }: { feed?: Feed; onDesk: (c: Case) => void
     if (location.hash.startsWith("#ride")) box.current!.scrollIntoView({ block: "start" });
     return () => { seen.disconnect(); w?.terminate(); };
   }, [feed]);
+  useEffect(() => { if (waiting.current !== wait) { waiting.current = wait; if (send.current) go(latest.current); } }, [wait]);
   if (!feed) return null;
   const stations = Object.keys(feed.stations).sort((a, b) => name(feed, a).localeCompare(name(feed, b))), range = dateRange(feed);
   const same = ask.from === ask.to, r = same || failed ? undefined : ride, n = (s: string) => name(feed, s);
@@ -64,6 +66,7 @@ export function Rider({ feed, onDesk }: { feed?: Feed; onDesk: (c: Case) => void
       <div class="howlate"><label for="late">It is {min(minutes)} late</label>
         <input id="late" type="range" min={1} max={15} value={minutes} onInput={e => setMinutes(+e.currentTarget.value)} onChange={e => go({ ...ask, minutes: +e.currentTarget.value })} />
         {r && <Ticks ok={r.more?.ok} now={minutes} />}</div>
+      <label class="ridewait" for="ridewait">Last trains wait for each other at MacArthur <Pick id="ridewait" wait={wait} onWait={onWait} /></label>
     </form>
     <div class={busy ? "reply busy" : "reply"} aria-busy={busy} aria-live="polite">
       {same ? <h3>You are already there. Choose another station.</h3>
@@ -94,6 +97,7 @@ function Reply({ feed, r, onDesk, onTrain }: { feed: Feed; r: Ride; onDesk: (c: 
     : `${mine} No train gets me to ${dest} after that. ${r.reach ? `I can get as far as ${n(r.reach.station)}, at ${clockTime(r.reach.arr)}.` : `I am at ${n(ask.from)}.`} Can you meet me there?`.replace("m..", "m.");
   return <>
     <div class="way"><h3>{title}</h3>
+      {!r.home && broken?.station === "MCAR" && missed!.last && <p>That is with {ask.wait ? `a wait of up to ${min(ask.wait)}` : "no wait"} at MacArthur. BART says its last trains meet there, but we found no figure for how long they wait. Yours may still be there: go and look.</p>}
       {r.home && broken && <p>Your change at {n(broken.station)} fails, but another train still gets you there.</p>}
       <Line feed={feed} r={r} />
       {r.lost.length > 0 && <details><summary>{r.lost.length} station{r.lost.length === 1 ? "" : "s"} this delay puts out of reach from {n(ask.from)}</summary><p>{r.lost.map(n).sort().join(", ")}</p></details>}</div>
@@ -101,7 +105,7 @@ function Reply({ feed, r, onDesk, onTrain }: { feed: Feed; r: Ride; onDesk: (c: 
       {!r.home && (!more ? <p role="status">Trying every train that could wait for you…</p> : hold ? <div class="act"><h4>Ask for a {hold.minutes}-minute hold</h4>
         <p>Show this to the station agent or the train operator. It {hold.newLosses ? <>brings you home, but it puts <strong>{hold.newLosses} other station pair{hold.newLosses === 1 ? "" : "s"}</strong> out of reach, so they may say no.</> : <>brings you home and puts no other station pair out of reach.</>} The decision is BART's.</p>
         <Say text={please!} />
-        <button class="link" onClick={() => onDesk({ date: ask.date, earliest: r.earliest, late: { trip: ask.trip, seq: r.trains.find(t => t.trip === ask.trip)!.seq, minutes: ask.minutes }, connection: hold.connection })}>See what this hold does to everyone else</button></div>
+        <button class="link" onClick={() => onDesk({ date: ask.date, earliest: r.earliest, late: { trip: ask.trip, seq: r.trains.find(t => t.trip === ask.trip)!.seq, minutes: ask.minutes }, connection: hold.connection, ...(ask.wait ? { wait: ask.wait } : {}) })}>See what this hold does to everyone else</button></div>
         : <div class="act"><h4>A hold would not help</h4><p>We tried every train you could change to. Holding any one of them for 1 to 5 minutes does not get you there.</p></div>)}
       <div class="act"><h4>{r.home ? "Tell someone when you will arrive" : r.reach ? `Get as far as ${n(r.reach.station)}, and be met there` : "Ask to be met"}</h4>
         <Say text={fetchMe} /></div>

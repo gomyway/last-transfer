@@ -1,6 +1,6 @@
 // The worker's jobs, kept apart from the worker itself so tests can run them.
 import type { Feed } from "./engine.ts";
-import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, search, solve } from "./answer.ts";
+import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, everyWait, search, solve, type WaitRow } from "./answer.ts";
 import { type Case, type Connection, anyChange } from "./timetable.ts";
 import type { Ask, Ride } from "./rider.ts";
 
@@ -9,11 +9,12 @@ export type Job =
   | { kind: "find"; case: Omit<Case, "connection"> }
   | { kind: "verify"; case: Case }
   | { kind: "closed"; case: Case; station: string; dir: "from" | "to" }
+  | { kind: "waits"; case: Case }
   | { kind: "ride"; ask: Ask };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
 export type Request = { id: number; job: Job };
 export type Reply = { id: number } & (
-  { ride: Ride | null } | { closed: string[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
+  { ride: Ride | null } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 
@@ -46,6 +47,7 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
     }
     if (job.kind === "ride") throw Error("Asked in the wrong worker"); // ride-worker.ts answers these
     if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
+    if (job.kind === "waits") return env.reply({ id, waits: everyWait(feed, job.case) });
     if (job.kind === "verify") {
       const full = await env.full(), t1 = env.now();
       const same = JSON.stringify(solve(full, job.case)) === JSON.stringify(solve(feed, job.case));

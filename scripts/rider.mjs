@@ -44,7 +44,7 @@ await press("stations out of reach", ".way summary"); await press("copy a link",
 const link = await clip(), q = await open(new URL(link).hash); check("  the link opens the same journey", await title(q) === await title(p), new URL(link).hash); await q.close();
 await press("the earlier train", ".act .link", 1); check("  the earlier train still gets there", /^Yes/.test(await title(p)), await title(p));
 await p.select(TRAIN, await p.$eval(TRAIN + " option:last-child", e => e.value)); await done(p); check("choosing the last train again", /^No/.test(await title(p)), await title(p));
-await (await p.$(".act .link")).click(); await wait(1500); check("the desk opens on this hold", await text(p, "h1") === "Hold the last train 3 minutes. Not 4.", await text(p, "h1"));
+await (await p.$(".act .link")).click(); await wait(1500); check("the desk opens on this hold", await text(p, "h1") === "Hold the last train 3 minutes. 35 stations come back.", await text(p, "h1"));
 await p.evaluate(() => scrollTo(0, 0)); await wait(200); await p.click(".toride"); await wait(500); check("the button at the top leads here", await p.$eval("#ride-title", e => { const y = e.getBoundingClientRect().top; return y > -2 && y < 400 && document.activeElement === e; }));
 for (const u of new Set(await p.$$eval(".ride a", a => a.map(x => x.href)))) { const s = await fetch(u).then(r => r.status, () => 0); check("link answers", s === 200, u + " " + s); }
 await p.close(); p = await open("", 390); check("390 px: no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import type { Feed } from "./last-transfer/engine.ts";
-import { at, best, groups, headline, outcome, scenario, trainName } from "./last-transfer/answer.ts";
+import { at, best, groups, headline, LONGEST_WAIT, mins, outcome, scenario, trainName, type WaitRow } from "./last-transfer/answer.ts";
 import { client } from "./last-transfer/client.ts";
 import { EXAMPLES } from "./last-transfer/examples.ts";
 import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
@@ -12,15 +12,15 @@ import { Bars, Change, Network } from "./pictures.tsx";
 const OWN = "own";
 const FEED_FAILED = "The timetable did not arrive.";
 const BAD_LINK = "This link does not match a train in the timetable.";
-const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
-const same = (a: Case, b: Case) => JSON.stringify(a) === JSON.stringify(b);
+const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Wait must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
+const same = ({ wait: _, ...a }: Case, { wait: __, ...b }: Case) => JSON.stringify(a) === JSON.stringify(b);
 const toHash = (c: Case, hold: number) =>
-  "#" + [c.date, c.earliest, c.late.trip, c.late.seq, c.late.minutes, c.connection.from.trip, c.connection.from.seq, c.connection.to.trip, c.connection.to.seq, hold].join("/");
+  "#" + [c.date, c.earliest, c.late.trip, c.late.seq, c.late.minutes, c.connection.from.trip, c.connection.from.seq, c.connection.to.trip, c.connection.to.seq, hold, ...(c.wait ? [c.wait] : [])].join("/");
 function fromHash(): { case: Case; hold: number } | undefined {
   const p = location.hash.slice(1).split("/");
-  if (p.length !== 10 || !/^\d{4}-\d\d-\d\d$/.test(p[0]) || !/^\d\d:\d\d$/.test(p[1]) || !p.slice(2).every(x => /^\d+$/.test(x))) return;
+  if ((p.length !== 10 && p.length !== 11) || !/^\d{4}-\d\d-\d\d$/.test(p[0]) || !/^\d\d:\d\d$/.test(p[1]) || !p.slice(2).every(x => /^\d+$/.test(x))) return;
   return { hold: Math.min(5, +p[9]), case: { date: p[0], earliest: p[1], late: { trip: p[2], seq: +p[3], minutes: +p[4] },
-    connection: { from: { trip: p[5], seq: +p[6] }, to: { trip: p[7], seq: +p[8] } } } };
+    connection: { from: { trip: p[5], seq: +p[6] }, to: { trip: p[7], seq: +p[8] } }, ...(+(p[10] ?? 0) ? { wait: +p[10] } : {}) } };
 }
 
 export function App() {
@@ -36,12 +36,13 @@ export function App() {
   const [error, setError] = useState<string>();
   const [empty, setEmpty] = useState(false);
   const [closed, setClosed] = useState<{ key: string; list: string[] }>();
+  const [waits, setWaits] = useState<{ key: string; rows: WaitRow[] }>();
   const [verified, setVerified] = useState<string>();
   const [copied, setCopied] = useState(false);
   const [Rider, setRider] = useState<typeof import("./rider.tsx").Rider>();
   const ask = useRef<(j: Job) => void>(undefined);
   const last = useRef<Job>(undefined);
-  const askClosed = useRef<(j: Job) => void>(undefined), wanted = useRef("");
+  const askClosed = useRef<(j: Job) => void>(undefined), wanted = useRef(""), waitsFor = useRef<Case>(undefined), waitsKnown = useRef("");
 
   const send = (job: Job) => {
     last.current = job;
@@ -55,7 +56,7 @@ export function App() {
     const worker = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
     worker.onerror = () => { setBusy(false); setError("The calculation could not start in this browser."); };
     ask.current = client(worker, (r: Reply) => {
-      if ("closed" in r || "ride" in r) return;
+      if ("closed" in r || "ride" in r || "waits" in r) return;
       if ("progress" in r) return setProgress(r.progress);
       if ("verified" in r) return setVerified(r.verified.same
         ? `Same answer from all ${r.verified.trips.toLocaleString("en-GB")} trips in the timetable.` : "The whole timetable gives a different answer. Please report this case.");
@@ -74,7 +75,15 @@ export function App() {
 
   const example = (id: string) => {
     const e = EXAMPLES.find(x => x.id === id)!;
-    setTab(id); setHold(0); setFocus(undefined); setDraft(e.case); send({ kind: "solve", case: e.case });
+    const next = draft.wait ? { ...e.case, wait: draft.wait } : e.case;
+    setTab(id); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next });
+  };
+  const wait = draft.wait ?? 0;
+  const setWait = (w: number) => {
+    const next = { ...draft, wait: w }, { connection: _, ...rest } = next;
+    setDraft(next);
+    // On the visitor's own night the best train to hold can change with the wait, so every train is tried again.
+    if (tab === OWN) { setHold(0); setFocus(undefined); send({ kind: "find", case: rest }); } else send({ kind: "solve", case: next });
   };
   const pick = (change: Partial<Omit<Case, "connection">>) => {
     if (!feed) return;
@@ -108,15 +117,22 @@ export function App() {
   const closedKey = c && group ? JSON.stringify([c, group.station, group.dir]) : "";
   useEffect(() => {
     if (!closedKey || busy) return;
-    wanted.current = closedKey;
+    wanted.current = closedKey; waitsFor.current = c!;
     if (!askClosed.current) {
       const w = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
-      askClosed.current = client(w, r => { if ("closed" in r) setClosed({ key: wanted.current, list: r.closed }); });
+      askClosed.current = client(w, r => {
+        if ("waits" in r) return setWaits({ key: waitsKnown.current = waitsKey(waitsFor.current!), rows: r.waits });
+        if (!("closed" in r)) return;
+        setClosed({ key: wanted.current, list: r.closed });
+        const now = waitsFor.current!; // then the same case at every wait, once
+        if (waitsKnown.current !== waitsKey(now)) askClosed.current!({ kind: "waits", case: now });
+      });
     }
     askClosed.current({ kind: "closed", case: c!, station: group!.station, dir: group!.dir });
   }, [closedKey, busy]);
   const shut = closed?.key === closedKey ? closed.list : undefined;
   const holdable = !!r && !answer?.noConnection;
+  const rows = c && waits?.key === waitsKey(c) ? waits.rows : undefined;
   const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {});
 
   const few = view && view.length > 3 ? 2 : 3;
@@ -161,10 +177,11 @@ export function App() {
       </> : <>
         <section class="lead">
           <Setup feed={feed} c={c} meets={holdable} lost={r.lost.length} />
-          <h1>{title}</h1>
+          <h1>{title.split(/(?<=\.) (?=\d)/).map((x, i) => i ? <> <span class="nb">{x}</span></> : x)}</h1>
           <p class="outcome" aria-live="polite">{outcome(feed, r, holdable ? hold : 0)}</p>
           {holdable && <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={holdFor} />}
           {next && <p class="go"><button class="primary" onClick={next.go}>{next.say}</button></p>}
+          <Wait wait={wait} rows={rows} onWait={setWait} />
           {progress && <p class="progress" role="status">Trying each connecting train: {progress[0]} of {progress[1]}</p>}
         </section>
         <section class="picture" aria-label="Stations">
@@ -186,12 +203,42 @@ export function App() {
         </section>
       </>}
     </main>
-    {Rider && <Rider feed={feed} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
+    {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
+    {Rider && <Rider feed={feed} Pick={WaitPick} wait={wait} onWait={setWait} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
     {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     <Dana />
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
-    <footer>From the published timetable for {longDate(draft.date)}. The delay is an example. BART may already hold trains in practice.</footer>
+    <footer>From the published timetable for {longDate(draft.date)}. The delay is an example. {waitSays(wait)}</footer>
   </>;
+}
+const waitsKey = ({ wait: _, ...c }: Case) => JSON.stringify(c);
+const waitSays = (w: number) => w ? `The last trains wait up to ${mins(w)} for each other at MacArthur here.` : "BART's last trains wait for each other at MacArthur; here that wait is set to 0.";
+
+/** How long the last trains may wait for each other at MacArthur: the visitor's choice, and whether it changes the answer. */
+export function WaitPick({ wait, onWait, id }: { wait: number; onWait: (w: number) => void; id: string }) {
+  return <select id={id} value={wait} onChange={e => onWait(+e.currentTarget.value)}>
+    {Array.from({ length: LONGEST_WAIT + 1 }, (_, w) => <option key={w} value={w}>{w ? `up to ${mins(w)}` : "0 minutes"}</option>)}</select>;
+}
+function Wait({ wait, rows, onWait }: { wait: number; rows?: WaitRow[]; onWait: (w: number) => void }) {
+  const same = rows && new Set(rows.map(x => JSON.stringify(x.best))).size === 1;
+  return <div class="waitpick"><label for="wait">Last trains wait for each other at MacArthur</label> <WaitPick id="wait" wait={wait} onWait={onWait} />
+    <p>{!rows ? "Trying every wait from 0 to 10 minutes…" : same ? `The best hold is the same at every wait from 0 to ${LONGEST_WAIT} minutes.` : "The answer changes with this wait."} <a href="#waits" onClick={e => { e.preventDefault(); document.querySelector("#waits")?.scrollIntoView({ block: "start" }); }}>See each wait</a></p></div>;
+}
+const span = (x: WaitRow) => x.from === x.to ? `${x.from} min` : `${x.from} to ${x.to} min`;
+function Meet({ rows, wait, c, feed, meets }: { rows?: WaitRow[]; wait: number; c: Case; feed: Feed; meets: boolean }) {
+  const advice = ({ best: b, dark }: WaitRow) => b.kind === "unneeded" ? "No hold needed" : b.kind === "none" ? (meets ? "Holding this train does not help" : "No train to hold")
+    : `${b.minutes} min: ${b.kind === "all" ? `all ${b.rescued}` : `${b.rescued} of ${dark[0]}`} back${b.newLosses ? `, ${b.newLosses} lost` : ""}`;
+  return <section class="meet-part" id="waits" aria-labelledby="waits-title">
+    <div><h2 id="waits-title">BART's last trains already meet at MacArthur</h2>
+      <p>BART calls it the Grand Meet: <a href="https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m">all four platforms fill with the last trains of the night for a timed transfer</a>. If one is delayed, <a href="https://en.wikipedia.org/wiki/MacArthur_station_(BART)">the others wait, Wikipedia says</a>. We found no figure for how long.</p>
+      <p>So the wait is yours to set. We start at 0, the printed timetable, because any other number would be a guess. Then we try every wait up to {LONGEST_WAIT} minutes.</p>
+      <p>What Last Transfer adds: the trains that meet anywhere else, such as the airport train at Coliseum, and what each minute of holding does to every station pair.</p></div>
+    <div>{!rows ? <p role="status">Trying every wait…</p> : <><div class="scroll"><table><caption>Station pairs left dark{meets ? `, if the ${name(feed, lastStation(feed, c.connection.to.trip))} train is held` : ""}</caption>
+      <thead><tr><th scope="col">Wait at MacArthur</th>{(meets ? [0, 1, 2, 3, 4, 5] : [0]).map(m => <th key={m} scope="col">{m ? `${m} min` : "No hold"}</th>)}<th scope="col">Best hold</th></tr></thead>
+      <tbody>{rows.map(x => <tr key={x.from} class={wait >= x.from && wait <= x.to ? "now" : ""}><th scope="row">{span(x)}</th>
+        {(meets ? x.dark : x.dark.slice(0, 1)).map((n, m) => <td key={m} class={n ? "" : "none"}>{n}</td>)}<td class="say">{advice(x)}</td></tr>)}</tbody></table></div>
+      <p class="rule">Our rule for the wait: the last train of each line at MacArthur waits for the other line's last trains if their riders can board within the time you set, and otherwise leaves. It stays that much later to the end of its run, so a wait can also cost a change further on. No train waits at other stations here. BART has <a href="https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m">timed last trains at Bay Fair</a> too, on New Year's Eve; we found nothing on a wait there.</p></>}</div>
+  </section>;
 }
 const cutoffTime = (c: Case) => { const [h, m] = c.earliest.split(":").map(Number); return clockTime(h * 3600 + m * 60); };
 
@@ -208,7 +255,7 @@ function Dana() {
       <li>{n(BENEFIT.cases)} example delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
       <li>Each delay counts the same. Real delays are not spread evenly.</li>
       <li>One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes.</li>
-      <li>We assumed this habit. It is not how BART says it works, and BART may already hold trains.</li>
+      <li>We assumed this habit. It is not how BART says it works. No train waits at MacArthur in this count. With waits of 1, 2, 5 or 10 minutes there, it is 80 to 86 of every 100.</li>
       <li>Station pairs are counted, never riders.</li></ul></div>
   </section>;
 }
@@ -224,7 +271,7 @@ function Why({ feed, c, answer, tried }: { feed: Feed; c: Case; answer: Answer; 
   const r = answer.result, need = r.leastHoldForTransfer, enough = r.leastHoldForNetwork, m = answer.missed ?? [];
   const parts: string[] = tried ? [`All ${tried} possible changes to another train were tried. No hold of 1 to 5 minutes brings any pair back.`] : [];
   if (need && enough && enough < need) parts.push(`The change at ${name(feed, stationAt(feed, c.connection.to))} needs ${need} minutes, but ${enough} is enough: every lost pair has a way through by another change.`);
-  if (m.length) parts.push(`Why not ${m[0].minutes}? Held that long, the ${name(feed, lastStation(feed, c.connection.to.trip))} train misses ${m.map(x => `the last ${name(feed, x.train)} train at ${name(feed, x.station)}`).join(" and ")}.`);
+  if (m.length) parts.push(`${c.wait ? `Trains at MacArthur wait up to ${mins(c.wait)} here` : "With no wait at MacArthur"}, ${m[0].minutes} minutes is too long. Held that long, the ${name(feed, lastStation(feed, c.connection.to.trip))} train misses ${m.map(x => `the last ${name(feed, x.train)} train at ${name(feed, x.station)}`).join(" and ")}.`);
   return parts.length ? <p class="why">{parts.join(" ")}</p> : null;
 }
 
@@ -282,7 +329,7 @@ function Details({ feed, answer, hold, verified, onVerify, onCutoff }: {
         {[...new Set([...CUTOFFS, c.earliest])].sort().map(t => { const [a, b] = t.split(":").map(Number); return <option value={t}>{clockTime(a * 3600 + b * 60)}</option>; })}</select></label></details>
     <details><summary>Rules the calculation follows</summary>
       <p>Changing on the same platform needs no time. Another platform needs 1 minute, or longer where the timetable says so: 4 minutes between the airport train and the main platforms at Coliseum. Every route that night is allowed, not only the change shown.</p>
-      <p>The delay stays the same to the end of the late train's run. The held train leaves the hold station late and stays that late to the end of its run. Trains do not make up time.</p></details>
+      <p>The delay stays the same to the end of the late train's run. The held train leaves the hold station late and stays that late to the end of its run. {waitSays(c.wait ?? 0)} Trains do not make up time.</p></details>
     <details><summary>Every pair, with {hold ? `a ${hold}-minute hold` : "no hold"}</summary>
       <h3>Lost: {now.still.length}</h3><p>{list(now.still)}</p>
       {hold > 0 && <><h3>Back: {now.back.length}</h3><p>{list(now.back)}</p><h3>Newly lost: {now.fresh.length}</h3><p>{list(now.fresh)}</p></>}</details>

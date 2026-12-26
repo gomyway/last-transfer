@@ -8,7 +8,7 @@
     { "do": "expect", "selector": "h1", "text": "Nobody needs to hold a train.", "say": "The headline says no hold is needed." },
     { "do": "select", "selector": ".picker .wide select", "value": "2049692", "say": "In 'Late train', choose '12:15 a.m. Oakland Airport to Coliseum'." },
     { "do": "set", "selector": ".picker input[type=range]", "value": "7", "say": "Set 'Delay' to 7 min." },
-    { "do": "expect", "selector": "h1", "text": "Hold the last train 3 minutes. Not 4.", "say": "The headline names the hold." },
+    { "do": "expect", "selector": "h1", "text": "Hold the last train 3 minutes. 35 stations come back.", "say": "The headline names the hold." },
     { "do": "click", "selector": ".go .primary", "say": "Press 'Hold it 3 minutes'." },
     { "do": "expect", "selector": ".outcome", "text": "Held 3 minutes: all 35 are back, and no new pair is lost.", "say": "All 35 stations are back." }
   ],

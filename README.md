@@ -2,11 +2,25 @@
 
 A train runs late near midnight. Which journeys are no longer possible that night, and how long should the connecting train wait?
 
-Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back. A 4-minute hold cuts off 30 station pairs, 20 of which the delay alone had not touched.
+Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
 **Riding, not running it?** Under "Can I still get home?" put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
+
+## What BART already does
+
+BART calls it the [Grand Meet](https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m): the last four trains of the night meet at MacArthur for a timed transfer. [Wikipedia](https://en.wikipedia.org/wiki/MacArthur_station_(BART)) says that they wait if one of them is delayed. We found no figure for how long, so the visitor sets it, from 0 to 10 minutes. We start at 0, the printed timetable, because any other number would be a guess. The page then shows the result at every wait.
+
+| Wait at MacArthur | Airport train 7 min late: hold 3 | hold 4 | hold 5 | Antioch train 3 min late (second example): no hold | hold 1 |
+|---|---|---|---|---|---|
+| 0 | 0 dark | 30 dark | 30 dark | 12 dark | 0 dark |
+| 1 | 0 | 0 | 30 | 0 | 0 |
+| 2 to 10 | 0 | 0 | 0 | 27 | 27 |
+
+So "hold 3 minutes" stands at every wait. "4 minutes is too long" is true only at a wait of 0. The second example needs its 1-minute hold only at a wait of 0; from 2 minutes the wait itself makes the Berryessa train miss the last Dublin train at Bay Fair.
+
+What Last Transfer adds: trains that meet anywhere else, such as the airport train at Coliseum, and what each minute of holding does to every station pair.
 
 ## Run it
 
@@ -22,6 +36,7 @@ npm test
 |---|---|
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions (about a minute) |
+| `WAIT=5 npm run benefit` | The same with trains waiting up to 5 minutes at MacArthur |
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
 | `npm run crosscheck` | Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
 | `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
@@ -35,7 +50,7 @@ npm test
 ## How it works
 
 - Everything is calculated in the browser, in a web worker. There is no backend, account, key or request per hold.
-- `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios.
+- `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios. The wait at MacArthur was added later, with a second sealed test: 1,920 of 1,920 fields in 96 cases. Its [answers](tests/last-transfer/wait-test/answers.json) came from the [second route finder](tests/last-transfer/meet_route.py) and were committed before the engine had the rule. At a wait of 0 the engine gives its old answers.
 - `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. Its code is fetched after the first answer, and its worker starts only when that part of the page comes near the screen.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
@@ -68,13 +83,15 @@ The checks of the zip are in [proof/hosting/](proof/hosting/README.md).
 | Cases run | 2,160: every train still running at 12:05 a.m. on four real service days, 1 to 15 minutes late |
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
-| Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair: [assumptions](proof/cases/benefit.txt) |
+| Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
 | First answer at phone speed | 1.6 s, median of 5 runs on a busy machine: [setting and limits](proof/hosting/phone.json) |
 
 ## Limits
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
-- It uses the published timetable, not live trains. The delays are examples. BART may already hold trains in practice.
+- It uses the published timetable, not live trains. The delays are examples.
+- The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
+- The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
 - It counts station pairs, never riders. We found no public count of riders on the last trains.
 - The rider's side covers journeys that start after 11:30 p.m., and assumes only the first train is late. Asking for a hold does not mean getting one.
 - The timetable runs from 11 January to 8 August 2027.

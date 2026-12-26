@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { type Feed } from "../../src/last-transfer/engine.ts";
-import { best, better, groups, headline, closedOnTime, missedByHold, outcome, search, solve } from "../../src/last-transfer/answer.ts";
+import { best, better, groups, headline, closedOnTime, everyWait, missedByHold, outcome, search, solve } from "../../src/last-transfer/answer.ts";
 import { client } from "../../src/last-transfer/client.ts";
 import { EXAMPLES } from "../../src/last-transfer/examples.ts";
 import { BENEFIT } from "../../src/benefit.ts";
@@ -21,10 +21,17 @@ test("LT-02: 35 lost, 3 minutes restores all, 4 minutes breaks 20 more", () => {
   assert.deepEqual(counts(lt02), [[0, 0], [0, 0], [35, 0], [25, 20], [25, 20]]);
   const four = groups(r, 4).map(g => [g.station, g.cut]);
   assert.deepEqual(four, [["OAKL", 10], ["FRMT", 10], ["UCTY", 10]]);
-  assert.equal(headline(feed, lt02, r), "Hold the last train 3 minutes. Not 4.");
+  assert.equal(headline(feed, lt02, r), "Hold the last train 3 minutes. 35 stations come back.");
   assert.equal(outcome(feed, r, 0), "With no hold, 35 stations cannot be reached from Oakland Airport.");
   assert.equal(outcome(feed, r, 3), "Held 3 minutes: all 35 are back, and no new pair is lost.");
   assert.equal(outcome(feed, r, 4), "Held 4 minutes: 25 of 35 are back, but 10 stations cannot be reached from Oakland Airport. 20 station pairs that still worked are newly lost.");
+});
+test("the first example's headline holds at every wait at MacArthur; the 4-minute harm does not", () => {
+  for (let wait = 0; wait <= 10; wait++) { const c = { ...lt02, wait }; assert.equal(headline(feed, c, solve(feed, c)), "Hold the last train 3 minutes. 35 stations come back."); }
+  assert.deepEqual(everyWait(feed, lt02).map(x => [x.from, x.to, x.dark]), [[0, 0, [35, 35, 35, 0, 30, 30]], [1, 1, [35, 35, 35, 0, 0, 30]], [2, 10, [35, 35, 35, 0, 0, 0]]]);
+});
+test("the second example holds only without a wait; from 2 minutes the wait itself costs 27 pairs", () => {
+  assert.deepEqual(everyWait(feed, lt10).map(x => [x.from, x.to, x.dark[0], x.dark[1], x.best.kind]), [[0, 0, 12, 0, "all"], [1, 1, 0, 0, "unneeded"], [2, 10, 27, 27, "none"]]);
 });
 test("LT-10: the change needs 3 minutes, 1 restores every pair", () => {
   const r = solve(feed, lt10);

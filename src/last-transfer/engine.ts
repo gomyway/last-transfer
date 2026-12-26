@@ -1,6 +1,6 @@
 // Service-day seconds may exceed 86400. All routing below is independent of the host clock.
 type Visit = [sequence: number, platform: string, arrival: number, departure: number];
-type Trip = { service: string; route: string; visits: Visit[] };
+export type Trip = { service: string; route: string; visits: Visit[] };
 type Calendar = Record<string, string>;
 export type Feed = {
   stations: Record<string, string>; platforms: Record<string, string>; trips: Record<string, Trip>;
@@ -10,6 +10,8 @@ export type StopEvent = { trip: string; seq: number };
 export type Scenario = {
   date: string; earliest: string; late: StopEvent & { minutes: number }; hold: StopEvent;
   transfer: { from: StopEvent; to: StopEvent }; holds?: number[]; od?: [string, string];
+  /** How many minutes the last trains may wait for each other at MacArthur, 0 to 10. Left out or 0: they do not wait. */
+  wait?: number;
 };
 type Point = { station: string; platform: string; arr: number; dep: number; scheduled: number };
 
@@ -37,6 +39,37 @@ function activeTrips(feed: Feed, date: string) {
   return trips;
 }
 
+export const MEETING = "MCAR";
+type Stand = Map<string, { seq: number; seconds: number }>;
+/**
+ * The wait at MacArthur. The last train of each line that leaves there at midnight or later waits for such a train of the
+ * other line if its riders can board no more than `wait` minutes after it would have left; otherwise it does not wait for it.
+ * Two trains that share an end station are the two directions of one line.
+ */
+export function standing(feed: Feed, trips: Map<string, Trip>, late: { trip: string; seq: number; minutes: number }, hold: StopEvent & { minutes: number }, wait: number): Stand {
+  const stand: Stand = new Map(), last = new Map<string, { id: string; first: Visit; row: Visit; ends: string[] }>();
+  if (!wait) return stand;
+  for (const [id, { route, visits }] of trips) {
+    const rows = visits.filter(v => feed.platforms[v[1]] === MEETING), row = rows.at(-1), old = last.get(route);
+    if (!row || row === visits.at(-1) || row[3] < 86400) continue;
+    if (!old || row[3] > old.row[3] || (row[3] === old.row[3] && id > old.id))
+      last.set(route, { id, first: rows[0], row, ends: [visits[0], visits.at(-1)!].map(v => feed.platforms[v[1]]) });
+  }
+  const moved = (id: string, seq: number, leaving: boolean) => (id === late.trip && seq >= late.seq ? late.minutes * 60 : 0)
+    + (id === hold.trip && (leaving ? seq >= hold.seq : seq > hold.seq) ? hold.minutes * 60 : 0);
+  for (const a of last.values()) {
+    const leaves = a.row[3] + moved(a.id, a.row[0], true);
+    let seconds = 0;
+    for (const b of last.values()) {
+      if (a.ends.some(e => b.ends.includes(e))) continue; // the same train, or the other direction of its line
+      const need = b.first[2] + moved(b.id, b.first[0], false) + walk(feed, b.first[1], a.row[1]) - leaves;
+      if (need <= wait * 60) seconds = Math.max(seconds, need);
+    }
+    if (seconds) stand.set(a.id, { seq: a.row[0], seconds });
+  }
+  return stand;
+}
+
 function walk(feed: Feed, from: string, to: string) {
   return Math.max(from === to ? 0 : 60, feed.minima[from + "/" + to] ?? 0);
 }
@@ -53,6 +86,7 @@ function firstDeparture(ids: number[], points: Point[], ready: number) {
 }
 
 function network(feed: Feed, trips: Map<string, Trip>, s: Scenario, late: number, held: number, earliest: number) {
+  const stand = standing(feed, trips, { ...s.late, minutes: late }, { ...s.hold, minutes: held }, s.wait ?? 0);
   const points: Point[] = [];
   const departures = new Map<string, number[]>();
   const stationPlatforms = new Map<string, Set<string>>();
@@ -61,12 +95,14 @@ function network(feed: Feed, trips: Map<string, Trip>, s: Scenario, late: number
   let inbound: Point | undefined, outbound: Point | undefined;
   for (const [id, trip] of trips) {
     let previous = -1;
+    const stood = stand.get(id);
     for (const [seq, platform, arr, dep] of trip.visits) {
       const delay = id === s.late.trip && seq >= s.late.seq ? late * 60 : 0;
+      const waitArrival = stood && seq > stood.seq ? stood.seconds : 0, waitDeparture = stood && seq >= stood.seq ? stood.seconds : 0;
       const holdArrival = id === s.hold.trip && seq > s.hold.seq ? held * 60 : 0;
       const holdDeparture = id === s.hold.trip && seq >= s.hold.seq ? held * 60 : 0;
       const station = feed.platforms[platform];
-      const raw = { station, platform, arr: arr + delay + holdArrival, dep: dep + delay + holdDeparture, scheduled: dep };
+      const raw = { station, platform, arr: arr + delay + holdArrival + waitArrival, dep: dep + delay + holdDeparture + waitDeparture, scheduled: dep };
       if (id === s.transfer.from.trip && seq === s.transfer.from.seq) inbound = raw;
       if (id === s.transfer.to.trip && seq === s.transfer.to.seq) outbound = raw;
       // Consecutive calls at one station are a dwell. The named transfer still uses its exact raw rows.
@@ -132,7 +168,7 @@ function network(feed: Feed, trips: Map<string, Trip>, s: Scenario, late: number
       for (const neighbor of edges[node]) if (!seen[neighbor]) stack.push(neighbor);
     }
   }
-  return { pairs, transfer: { arrival: inbound.arr, departure: outbound.dep, walkSeconds, slackSeconds: slack, makes: slack >= 0 } };
+  return { pairs, waiting: s.wait ? { waiting: Object.fromEntries([...stand].map(([id, x]) => [id, x.seconds])) } : {}, transfer: { arrival: inbound.arr, departure: outbound.dep, walkSeconds, slackSeconds: slack, makes: slack >= 0 } };
 }
 
 function diff(a: Set<string>, b: Set<string>) {
@@ -148,6 +184,7 @@ export function analyze(feed: Feed, s: Scenario) {
   const holds = [...new Set(s.holds ?? [1,2,3,4,5])].sort((a,b)=>a-b);
   if (!holds.length || !holds.every(h=>Number.isInteger(h) && h>=1 && h<=5)) throw Error("Holds must be 1–5 whole minutes");
   if (s.od && (s.od.length !== 2 || s.od[0] === s.od[1] || s.od.some(k=>!Object.hasOwn(feed.stations,k)))) throw Error("Invalid station pair");
+  if (s.wait !== undefined && !(Number.isInteger(s.wait) && s.wait >= 0 && s.wait <= 10)) throw Error("Wait must be 0–10 whole minutes");
   const earliest = clock(s.earliest);
   const scheduled = network(feed,trips,s,0,0,earliest);
   const delayed = network(feed,trips,s,s.late.minutes,0,earliest);
@@ -155,11 +192,11 @@ export function analyze(feed: Feed, s: Scenario) {
   const results = holds.map(minutes => {
     const n = network(feed,trips,s,s.late.minutes,minutes,earliest);
     return { minutes, reachable: n.pairs.size, namedTransfer: n.transfer, rescued: lost.filter(p=>n.pairs.has(p)),
-      newLosses: diff(delayed.pairs,n.pairs) };
+      newLosses: diff(delayed.pairs,n.pairs), ...n.waiting as { waiting?: Record<string, number> } };
   });
   return { scheduledReachable: scheduled.pairs.size, delayedReachable: delayed.pairs.size, lost,
     scheduledTransfer: scheduled.transfer, delayedTransfer: delayed.transfer,
     leastHoldForTransfer: delayed.transfer.makes ? 0 : results.find(h=>h.namedTransfer.makes)?.minutes ?? null,
     leastHoldForNetwork: !lost.length ? 0 : results.find(h=>h.rescued.length === lost.length && !h.newLosses.length)?.minutes ?? null,
-    holds: results };
+    holds: results, ...delayed.waiting as { waiting?: Record<string, number> } };
 }

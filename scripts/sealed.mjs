@@ -57,12 +57,26 @@ for (const [i, s] of scenarios.entries()) {
     record.push(row);
   }
 }
+// The second sealed test: the wait at MacArthur. Its answers come from the second route finder in tests/last-transfer/meet_route.py.
+const own = f => readFileSync(new URL(`../tests/last-transfer/wait-test/${f}`, import.meta.url)), waitCases = JSON.parse(own("scenarios.json")).scenarios, waitAnswers = JSON.parse(own("answers.json"));
+const line = l => [...l].sort().join(" "), flat = r => Object.fromEntries([["baseline_pairs", r.scheduledReachable], ["lost", line(r.lost)], ["trains_that_wait.0", r.waiting ?? {}], ["least_hold_for_named_transfer", r.leastHoldForTransfer],
+  ["least_hold_restoring_all_without_new_losses", r.leastHoldForNetwork], ...r.holds.flatMap(h => [[`holds.${h.minutes}.rescued`, line(h.rescued)], [`holds.${h.minutes}.newly_lost`, line(h.newLosses)], [`trains_that_wait.${h.minutes}`, h.waiting ?? {}]])]);
+const even = v => JSON.stringify(v && typeof v === "object" ? Object.entries(v).sort() : v);
+const waitTest = { cases: waitAnswers.length, passed: 0, total: 0, in_browser_passed: 0, in_browser_total: 0, different: [], scenarios_sha256: sha(own("scenarios.json")), answers_sha256: sha(own("answers.json")) };
+for (const { id, wait, fields: want } of waitAnswers) {
+  const c = waitCases.find(x => x.id === id).case, got = flat(analyze(feed, { ...c, wait }));
+  const usable = !c.od && c.hold.trip === c.transfer.to.trip && c.hold.seq === c.transfer.to.seq, seen = usable && flat(await inBrowser({ date: c.date, earliest: c.earliest, late: c.late, connection: c.transfer, wait }));
+  for (const [k, v] of Object.entries(want)) {
+    waitTest.total++; if (even(got[k]) === even(v)) waitTest.passed++; else waitTest.different.push(`${id} wait ${wait} ${k}`);
+    if (seen) { waitTest.in_browser_total++; if (even(seen[k]) === even(v)) waitTest.in_browser_passed++; else waitTest.different.push(`${id} wait ${wait} ${k} in the browser`); }
+  }
+}
 await browser.close();
 if (before.join() !== [sha(raw("scenarios.json")), sha(raw("answers.json"))].join()) throw Error("the sealed files changed");
 const passed = record.filter(r => r.pass).length;
 const result = { at: new Date().toISOString(), scenarios: scenarios.length, sealed_passed: passed, sealed_total: record.length, in_browser_passed: browserPassed, in_browser_total: browserFields,
-  worker_file: `assets/${workerName}`, worker_sha256: sha(code), timetable_sha256: sha(feedText), scenarios_sha256: before[0], answers_sha256: before[1],
+  worker_file: `assets/${workerName}`, worker_sha256: sha(code), timetable_sha256: sha(feedText), scenarios_sha256: before[0], answers_sha256: before[1], wait_test: waitTest,
   note: "Lists of station pairs are given as a count and the SHA-256 of the sorted list; the comparison was made on the full lists. in_browser is left out where the page's worker cannot be asked the sealed question.", record };
 writeFileSync(out, JSON.stringify(result, null, 1) + "\n");
-console.log(`sealed ${passed}/${record.length}; in the browser ${browserPassed}/${browserFields}`);
-process.exit(passed === 168 && record.length === 168 && browserPassed === browserFields ? 0 : 1);
+console.log(`sealed ${passed}/${record.length}; in the browser ${browserPassed}/${browserFields}; wait test ${waitTest.passed}/${waitTest.total}, in the browser ${waitTest.in_browser_passed}/${waitTest.in_browser_total}`);
+process.exit(waitTest.passed === waitTest.total && waitTest.total === 1920 && waitTest.in_browser_passed === waitTest.in_browser_total && passed === 168 && record.length === 168 && browserPassed === browserFields ? 0 : 1);

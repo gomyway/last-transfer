@@ -52,7 +52,7 @@ for (let i = 0; i < runs; i++) {
   await p.goto(url); await p.waitForFunction(() => window.firstAnswer);
   times.firstAnswer.push(await p.evaluate(() => window.firstAnswer)); firstBytes = bytes;
   times.workerMs.push(+(await text(p, ".details")).match(/worked this out in (\d+) ms/)[1]);
-  if (!i) { check("first headline", (await text(p, "h1")) === "Hold the last train 3 minutes. Not 4.", await text(p, "h1")); check("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+  if (!i) { check("first headline", (await text(p, "h1")) === "Hold the last train 3 minutes. 35 stations come back.", await text(p, "h1")); check("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
   times.tapToHold3.push(await p.evaluate(() => new Promise(done => {
     const t = performance.now(); document.querySelectorAll(".bars input")[3].click();
     requestAnimationFrame(() => setTimeout(() => done(performance.now() - t)));

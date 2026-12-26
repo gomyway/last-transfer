@@ -1,16 +1,16 @@
 // One rider's side of the same calculation. The engine decides what is lost and which hold brings it back;
 // the route finder below only names the trains. A test compares the two for every station.
-import { analyze, type Feed } from "./engine.ts";
+import { analyze, type Feed, standing, type Trip } from "./engine.ts";
 import { type Connection, anyChange, connections, isLastTrain, lastStation, seconds, servicesOn, stationAt } from "./timetable.ts";
 
-export type Ask = { date: string; from: string; to: string; trip?: string; minutes: number };
+export type Ask = { date: string; from: string; to: string; trip?: string; minutes: number; /** Minutes the last trains may wait for each other at MacArthur. */ wait?: number };
 export type Train = { trip: string; seq: number; departs: number; to: string };
 export type Leg = { trip: string; from: string; to: string; dep: number; arr: number; ends: string; last: boolean };
 /** Where the on-time journey fails: the rider is on the next platform `short` seconds after that train has left. */
 export type Broken = { leg: number; station: string; ready: number; leaves: number; short: number };
 export type Hold = { connection: Connection; minutes: number; station: string; train: string; last: boolean; until: number; newLosses: number };
 export type Ride = {
-  ask: Required<Ask>; trains: Train[]; earliest: string; plan: Leg[]; home: boolean; now?: Leg[]; broken?: Broken; lost: string[];
+  ask: Ask & { trip: string }; trains: Train[]; earliest: string; plan: Leg[]; home: boolean; now?: Leg[]; broken?: Broken; lost: string[];
   reach?: { station: string; arr: number }; before?: { train: Train; arr: number };
   /** Filled in by the second reply. */
   more?: { ok: boolean[]; hold?: Hold };
@@ -23,14 +23,15 @@ type Run = { id: string; stops: Stop[] };
 type Late = { trip: string; seq: number; minutes: number };
 const hhmm = (s: number) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`;
 
-function runs(feed: Feed, date: string, late?: Late): Run[] {
-  const on = servicesOn(feed, date), out: Run[] = [];
-  for (const [id, t] of Object.entries(feed.trips)) if (on.has(t.service)) {
-    const stops: Stop[] = [];
+function runs(feed: Feed, date: string, late: Late, wait = 0): Run[] {
+  const on = servicesOn(feed, date), out: Run[] = [], trips = new Map<string, Trip>(Object.entries(feed.trips).filter(([, t]) => on.has(t.service)));
+  const stand = standing(feed, trips, late, { trip: "", seq: 0, minutes: 0 }, wait);
+  for (const [id, t] of trips) {
+    const stood = stand.get(id), stops: Stop[] = [];
     for (const [seq, platform, arr, dep] of t.visits) {
-      const d = late && id === late.trip && seq >= late.seq ? late.minutes * 60 : 0, station = feed.platforms[platform], prev = stops.at(-1);
+      const by = id === late.trip && seq >= late.seq ? late.minutes * 60 : 0, d = by + (stood && seq >= stood.seq ? stood.seconds : 0), a = by + (stood && seq > stood.seq ? stood.seconds : 0), station = feed.platforms[platform], prev = stops.at(-1);
       if (prev?.station === station) prev.dep = dep + d; // two rows at one station are one stop
-      else stops.push({ station, platform, arr: arr + d, dep: dep + d, seq });
+      else stops.push({ station, platform, arr: arr + a, dep: dep + d, seq });
     }
     out.push({ id, stops });
   }
@@ -93,15 +94,15 @@ function departures(all: Run[], from: string, since: number): Train[] {
 export function ride(feed: Feed, q: Ask): Ride | undefined {
   if (![q.from, q.to].every(s => Object.hasOwn(feed.stations, s)) || q.from === q.to) throw Error("Invalid station pair");
   if (!Number.isInteger(q.minutes) || q.minutes < 1 || q.minutes > 15) throw Error("Delay must be 1–15 whole minutes");
-  const { date, from, to } = q, sched = runs(feed, date);
+  const { date, from, to } = q, wait = q.wait ?? 0, sched = runs(feed, date, { trip: "", seq: 0, minutes: 0 }, wait);
   const found = departures(sched, from, seconds(FIRST)).map(train => ({ train, on: routes(feed, sched, from, new Map([[train.trip, train.seq]])) })).filter(x => x.on.has(to));
   if (!found.length) return;
   const i = Math.max(found.findIndex(x => x.train.trip === q.trip), -1), k = i < 0 ? found.length - 1 : i, { train, on } = found[k];
   const plan = legs(feed, date, on.get(to))!, earliest = hhmm(train.departs), late = { trip: train.trip, seq: train.seq, minutes: q.minutes };
   const change = anyChange(feed, date, train.trip);
-  const r = analyze(feed, { date, earliest, late, hold: change.to, transfer: change, holds: [1] });
+  const r = analyze(feed, { date, earliest, late, hold: change.to, transfer: change, holds: [1], wait });
   const lost = r.lost.filter(p => p.startsWith(from + ">")).map(p => p.split(">")[1]);
-  const run = runs(feed, date, late), starts = new Map(departures(sched, from, seconds(earliest)).map(t => [t.trip, t.seq]));
+  const run = runs(feed, date, late, wait), starts = new Map(departures(sched, from, seconds(earliest)).map(t => [t.trip, t.seq]));
   const then = routes(feed, run, from, starts), home = !lost.includes(to);
   let broken: Broken | undefined;
   for (const [n, leg] of plan.entries()) if (n && !broken) {
@@ -120,7 +121,7 @@ export function ride(feed: Feed, q: Ask): Ride | undefined {
 /** The slower part: every delay from 1 to 15 minutes, and the hold that brings this journey back. The engine decides both. */
 export function more(feed: Feed, r: Ride): NonNullable<Ride["more"]> {
   const { date, from, to, trip, minutes } = r.ask, seq = r.trains.find(t => t.trip === trip)!.seq, od: [string, string] = [from, to];
-  const any = anyChange(feed, date, trip), base = { date, earliest: r.earliest, od };
+  const any = anyChange(feed, date, trip), wait = r.ask.wait ?? 0, base = { date, earliest: r.earliest, od, wait };
   const ok = Array.from({ length: 15 }, (_, i) => !analyze(feed, { ...base, late: { trip, seq, minutes: i + 1 }, hold: any.to, transfer: any, holds: [1] }).lost.length);
   if (r.home) return { ok };
   const late = { trip, seq, minutes }, found: { connection: Connection; minutes: number }[] = [];
@@ -131,7 +132,7 @@ export function more(feed: Feed, r: Ride): NonNullable<Ride["more"]> {
   // Fewest pairs lost to others first, then the shortest hold, then the change the rider had planned.
   const planned = r.broken && r.plan[r.broken.leg].trip;
   const best = found.sort((a, b) => a.minutes - b.minutes).slice(0, 6).map(x => {
-    const h = analyze(feed, { date, earliest: r.earliest, late, hold: x.connection.to, transfer: x.connection, holds: [x.minutes] }).holds[0];
+    const h = analyze(feed, { date, earliest: r.earliest, late, hold: x.connection.to, transfer: x.connection, holds: [x.minutes], wait }).holds[0];
     return { ...x, newLosses: h.newLosses.length, planned: x.connection.to.trip === planned && stationAt(feed, x.connection.to) === r.broken!.station };
   }).sort((a, b) => a.newLosses - b.newLosses || a.minutes - b.minutes || +b.planned - +a.planned)[0];
   if (!best) return { ok };

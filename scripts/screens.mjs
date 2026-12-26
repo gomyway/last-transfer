@@ -21,6 +21,8 @@ const STATES = {
   "06-less-held-1": { run: async p => { await tab(2)(p); await go(p); } },
   "07-wrong-train": { run: tab(3), full: true },
   "08-the-train-that-helps": { run: async p => { await tab(3)(p); await go(p); await go(p); }, full: true },
+  "15-first-wait-2": { run: async p => { await settled(p); await p.select("#wait", "2"); await wait(300); await settled(p); await go(p); await wait(1500); }, full: true },
+  "16-less-wait-2": { run: async p => { await tab(2)(p); await p.select("#wait", "2"); await wait(300); await settled(p); await wait(1500); }, full: true },
   "09-pick-your-own": { run: tab(4) },
   "10-nothing-lost": { run: own("2061132", 5), full: true },
   // No night in this timetable is empty, so this state is made by taking every service off one date.

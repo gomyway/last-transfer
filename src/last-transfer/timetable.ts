@@ -5,6 +5,8 @@ export type Case = {
   date: string; earliest: string; late: StopEvent & { minutes: number };
   /** The change that the held train serves. */
   connection: Connection;
+  /** Minutes the last trains may wait for each other at MacArthur. Left out: 0. */
+  wait?: number;
 };
 export type Connection = { from: StopEvent; to: StopEvent };
 export type LateTrip = { id: string; from: string; to: string; departs: number; route: string };

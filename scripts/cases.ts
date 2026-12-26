@@ -7,7 +7,7 @@ import { anyChange, lastStation, lateTrips, name, stationAt } from "../src/last-
 
 const root = new URL("../", import.meta.url);
 const feed: Feed = JSON.parse(readFileSync(new URL("public/data/bart-v72-evening.json", root), "utf8"));
-const NIGHTS = ["2027-01-13", "2027-01-18", "2027-01-23", "2027-01-24"], earliest = "24:05";
+const NIGHTS = ["2027-01-13", "2027-01-18", "2027-01-23", "2027-01-24"], earliest = "24:05", wait = Number(process.env.WAIT ?? 0); // WAIT=5 npm run benefit: the trains wait up to 5 minutes at MacArthur
 const lines: string[] = [], errors: string[] = [], noHelp: string[] = [], partial: string[] = [];
 const sum = { cases: 0, harmful: 0, all: 0, some: 0, trade: 0, none: 0, analyses: 0 };
 // The rule of thumb: hold the connecting train just long enough for the late train to make the change.
@@ -16,7 +16,7 @@ const rule = { holds: 0, bringNothingBack: 0, breakOtherPairs: 0, restoreEveryPa
 const started = performance.now();
 for (const date of NIGHTS) for (const t of lateTrips(feed, date, earliest)) for (let minutes = 1; minutes <= 15; minutes++) {
   sum.cases++;
-  const base = { date, earliest, late: { trip: t.id, seq: 0, minutes } };
+  const base = { date, earliest, late: { trip: t.id, seq: 0, minutes }, ...(wait ? { wait } : {}) };
   const label = `${date} ${name(feed, t.from)} to ${name(feed, t.to)}, trip ${t.id}, ${minutes} min late`;
   try {
     const alone = solve(feed, { ...base, connection: anyChange(feed, date, t.id) }); sum.analyses++;
@@ -68,9 +68,10 @@ Assumptions:
   1. Rule of thumb: hold a connecting train just long enough (1 to 5 minutes) for the late train to make the change, one train at a time.
   2. Cases: four real service days (${NIGHTS.join(", ")}), every train still running at 12:05 a.m., 1 to 15 minutes late from its first stop. ${sum.cases} cases, each weighted the same. Real delays are not spread evenly.
   3. A connection is a change to another line that leaves within 20 minutes and works when both trains are on time.
-  4. The published timetable only. BART may already hold trains in practice. Station pairs are counted, never riders.
+  4. The published timetable only. The last trains wait up to ${wait} minutes for each other at MacArthur. BART says they meet there; we found no figure for the wait. Station pairs are counted, never riders.
 `;
 if (process.argv.includes("--benefit")) console.log(benefit);
+else if (wait) throw Error("the kept cases are for a wait of 0");
 else {
   writeFileSync(new URL("proof/cases/cases.jsonl", root), lines.join("\n") + "\n");
   writeFileSync(new URL("proof/cases/benefit.txt", root), benefit);

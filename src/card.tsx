@@ -44,7 +44,7 @@ function draw(ctx: CanvasRenderingContext2D, { feed, c, result, title, group, cl
     text(`${now.cut} station pair${now.cut === 1 ? "" : "s"} cut off`, x0, H - 124, "500 28px", now.cut ? SOFT : LAMP);
   });
   ctx.fillStyle = "#2b3743"; ctx.fillRect(60, H - 96, W - 120, 2);
-  text(`From the published timetable. The delay is an example. BART may already hold trains in practice.`, 60, H - 58, "400 23px", SOFT);
+  text(`From the published timetable. The delay is an example. At MacArthur the last trains wait ${c.wait ? `up to ${c.wait} min` : "0 min"} here.`, 60, H - 58, "400 23px", SOFT);
   text(`Lamps show journeys ${group.dir === "from" ? "from" : "to"} ${name(feed, group.station)}, the white square. Independent; not made or endorsed by BART.`, 60, H - 28, "400 21px", SOFT);
 }
 
