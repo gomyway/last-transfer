@@ -1,22 +1,22 @@
 {
- "at": "2026-12-26T10:46:11.731Z",
+ "at": "2026-12-26T15:02:17.301Z",
  "url": "http://localhost:4400/",
- "passed": 40,
+ "passed": 41,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
-   "/assets/style-CRc_ehdx.css",
    "/data/bart-v72-evening.json",
-   "/assets/index-BW1w5_Rr.js",
+   "/assets/style-CRc_ehdx.css",
+   "/assets/index-CcEAm1vT.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
    "/assets/worker-DpYLnKHe.js",
-   "/assets/rider-D6knHBLo.css",
-   "/assets/rider-BlexF9ht.js"
+   "/assets/rider-P0GU9T4p.css",
+   "/assets/rider-BkUqwWKV.js"
   ],
-  "first_answer": 229765,
-  "with_whole_timetable": 1366395
+  "first_answer": 235862,
+  "with_whole_timetable": 1372492
  },
  "checks": [
   {
@@ -100,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-BW1w5_Rr.js",
+   "name": "same bytes: /assets/index-CcEAm1vT.js",
    "ok": true
   },
   {
@@ -108,15 +108,15 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-CNNtYhkj.js",
+   "name": "same bytes: /assets/ride-worker-DHqsDUYW.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-BlexF9ht.js",
+   "name": "same bytes: /assets/rider-BkUqwWKV.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-D6knHBLo.css",
+   "name": "same bytes: /assets/rider-P0GU9T4p.css",
    "ok": true
   },
   {
@@ -129,6 +129,10 @@
   },
   {
    "name": "same bytes: /data/SOURCE.md",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/bart-to-2027-01-10-evening.json",
    "ok": true
   },
   {
@@ -152,7 +156,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-BW1w5_Rr.js",
+   "name": "headers as in customHttp.yml: /assets/index-CcEAm1vT.js",
    "ok": true
   },
   {
@@ -160,15 +164,15 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-CNNtYhkj.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-DHqsDUYW.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-BlexF9ht.js",
+   "name": "headers as in customHttp.yml: /assets/rider-BkUqwWKV.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-D6knHBLo.css",
+   "name": "headers as in customHttp.yml: /assets/rider-P0GU9T4p.css",
    "ok": true
   },
   {
