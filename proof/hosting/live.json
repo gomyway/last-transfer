@@ -1,20 +1,22 @@
 {
- "at": "2026-12-26T08:24:52.417Z",
+ "at": "2026-12-26T10:06:10.496Z",
  "url": "http://localhost:4400/",
- "passed": 34,
+ "passed": 40,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
+   "/assets/style-pnIFRgwK.css",
    "/data/bart-v72-evening.json",
-   "/assets/style-CsOHkh7B.css",
-   "/assets/index-BhAGkUTw.js",
+   "/assets/index-D9axVgq4.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
-   "/assets/worker-DxoHGCBI.js",
-   "/icon.svg"
+   "/assets/worker-BvPdIoMp.js",
+   "/icon.svg",
+   "/assets/rider-D6knHBLo.css",
+   "/assets/rider-BKd6mCop.js"
   ],
-  "first_answer": 206878,
-  "with_whole_timetable": 1343508
+  "first_answer": 221869,
+  "with_whole_timetable": 1358499
  },
  "checks": [
   {
@@ -98,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-BhAGkUTw.js",
+   "name": "same bytes: /assets/index-D9axVgq4.js",
    "ok": true
   },
   {
@@ -106,11 +108,23 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/style-CsOHkh7B.css",
+   "name": "same bytes: /assets/ride-worker-uGMGuzSI.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/worker-DxoHGCBI.js",
+   "name": "same bytes: /assets/rider-BKd6mCop.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/rider-D6knHBLo.css",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/style-pnIFRgwK.css",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/worker-BvPdIoMp.js",
    "ok": true
   },
   {
@@ -138,7 +152,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-BhAGkUTw.js",
+   "name": "headers as in customHttp.yml: /assets/index-D9axVgq4.js",
    "ok": true
   },
   {
@@ -146,11 +160,23 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/style-CsOHkh7B.css",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-uGMGuzSI.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/worker-DxoHGCBI.js",
+   "name": "headers as in customHttp.yml: /assets/rider-BKd6mCop.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/rider-D6knHBLo.css",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/style-pnIFRgwK.css",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/worker-BvPdIoMp.js",
    "ok": true
   }
  ]

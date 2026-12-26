@@ -1,0 +1,25 @@
+     tab order: Riding? Can I get home? > One minute too manyAirport tra > Less than you thinkAntioch tra > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  >  > report, PDF > Save the picture > Copy the link > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
+ok   every stop has a visible ring and is not under the bottom line 
+ok   arrow keys move the hold 
+ok   Enter on the main button holds one minute more and keeps focus 
+ok   and once more lets it leave on time 
+ok   does something: station button 
+ok   does something: whole timetable 
+ok   does something: copy link 
+ok   does something: save picture 
+ok   does something: details 1 
+ok   does something: details 2 
+ok   does something: details 3 
+ok   does something: details 4 
+ok   does something: less than you think 
+ok   does something: wrong train 
+ok   does something: pick your own 
+ok   does something: held train 
+ok   does something: late train 
+ok   does something: delay starts at 
+ok   does something: count from 
+ok   reduced motion: nothing animates 
+ok   otherwise the lamps do 
+ok   200% zoom: no sideways scroll 
+ok   320 px: no sideways scroll 
+ok   no console errors 

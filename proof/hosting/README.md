@@ -1,24 +1,19 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26, 08:24 to 08:26 UTC, on our own machine. **Nothing was deployed.** The local server follows the documented header and error-page rules; it is not Amazon's server.
+Built and tested 2026-12-26 on our own machine from a new clone of commit `bc32cb0d7871160a55cf2fd6253d606aa87d8567` with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. The version before this one (commit 12c7ce7) was uploaded on 2026-12-26.
 
-- Commit built: `12c7ce78323d083a0788aaf6acdb9d0dae5b92ea`, from a new clone with `npm ci`. Later commits only add these notes.
-- Zip: 283,517 bytes, SHA-256 `1549ec301e7b825986750cbc55b1773fe5065e05c28131f3ef6479ee44de93c1`. Two builds from separate clones gave the same zip.
+- Zip 294,385 bytes, SHA-256 `40e5387b0f133b66d2aac6c468031a23249771e5395fe3940c6d876713ecc04c`; two builds gave the same zip.
+- Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
+- Unit tests 27 of 27. Site checks 40 of 40. Keyboard and controls 24 of 24, three runs in a row. 28 screens at 390 and 1280 pixels, none with a problem.
+- Rider's side in Chrome: 41 of 41 checks, 22 of them inputs, bad ones included. Desk: 21 of 21, 20 of them inputs.
+- First answer at phone speed: 1.6 s, median of 5 (1,443 to 1,667 ms), while the machine was busy with other work. The old build gave 1.4 s.
+- One check failed at first: "save picture", in a run where the machine was slow and the check waited only 0.7 s. The check now waits up to 4.7 s. The app was not changed for it.
 
-| Check, on the unpacked zip | Result | File |
-|---|---|---|
-| Sealed test with the engine inside the built worker file | 168 of 168 fields, 12 scenarios | [sealed-test.json](sealed-test.json) |
-| The same questions asked in Chrome, where the page's worker can be asked them | 112 of 112 fields, 8 scenarios | same file |
-| One real input at 390 and 1280 pixels, error page, headers, same bytes, console | 34 of 34 | [live.json](live.json) |
-| Unit tests, type check | 23 of 23, no type errors | [run.txt](run.txt) |
-| Keyboard and controls | 24 of 24 | [run.txt](run.txt) |
-| 14 states at two widths: contrast, tap size, overflow, console | 28 of 28; the only console message is in the state where the download is cut on purpose | [run.txt](run.txt) |
-| Phone speed | 10 of 10, first answer 1.4 s (median of 5) | [phone.json](phone.json) |
-| Keys, private paths, source maps, e-mail addresses, private words | none in 11 files; five planted ones were each caught | [pack.txt](pack.txt) |
+Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png).
 
 Pictures: [main at 390](main-390.png), [main at 1280](main-1280.png), [error page at 390](404-390.png), [error page at 1280](404-1280.png).
 
-## One failure on the way
+## One failure in an earlier build
 
 In the first run (commit 58ed133) the phone check stopped: it could not open "Pick your own". The app was not at fault. A hold scrolls the map into view, and on a busy machine the check clicked while the page was still moving, beside the button. It happened once in 170 traced repeats. The check now waits until the page stands still. The site's files did not change.
 

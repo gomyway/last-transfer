@@ -1,0 +1,41 @@
+ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
+ok     it asks for 3 minutes, until 12:36 | What you can doAsk for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's.I am on the 12:15 a.m
+ok   2 4 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   3 1 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   4 15 late | No. You miss the last Richmond train by 11 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   5 same station | You are already there. Choose another station. / no lamps
+ok   6 back to a real one | No. You miss the last Richmond train by 3 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   7 Antioch to the airport, 5 late | No. You miss the last Berryessa train by 2 minutes. / You get there if it is up to 3 minutes late. From 4, you do not.
+ok   8 Dublin to Richmond, 9 late | Yes, and at the time you planned. / You get there with any delay up to 15 minutes.
+ok   9 Berryessa to SF Airport, no train | No train gets you there that late. / no lamps
+ok   10 one stop | Yes, 5 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   11 a weekday | Yes, 8 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   12 a Sunday | No. You miss the last Berryessa train by 10 minutes. / You do not get there if it is late at all.
+ok   13 a holiday | Yes, and at the time you planned. / You get there if it is up to 13 minutes late. From 14, you do not.
+ok   14 first night of the timetable | No. You miss the last Millbrae train by 1 minute. / You get there if it is up to 5 minutes late. From 6, you do not.
+ok   15 last night | Yes, 6 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   16 an empty date is left alone | Yes, 6 minutes later than planned.
+ok   17 a date outside the timetable is left alone | Yes, 6 minutes later than planned.
+ok   18 a link with a wrong station | No. You miss the last Richmond train by 3 minutes.
+ok   19 a link cut short | No. You miss the last Richmond train by 3 minutes.
+ok   20 a link with an unknown train | No. You miss the last Richmond train by 3 minutes.
+ok   21 a link with a date that does not exist | No. You miss the last Richmond train by 3 minutes.
+ok   22 a link with a delay of 99 | No. You miss the last Richmond train by 3 minutes.
+ok   does something: copy the request | 
+ok     the request is on the clipboard | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.
+ok   does something: copy the message | 
+ok     the message is on the clipboard | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   does something: stations out of reach | 
+ok   does something: copy a link | 
+ok     the link opens the same journey | #ride/2027-01-23/OAKL/DBRK/2049692/7
+ok   does something: the earlier train | 
+ok     the earlier train still gets there | Yes, and at the time you planned.
+ok   choosing the last train again | No. You miss the last Richmond train by 3 minutes.
+ok   the desk opens on this hold | Hold the last train 3 minutes. Not 4.
+ok   the button at the top leads here | 
+ok   link answers | https://www.bart.gov/guide/latenight 200
+ok   link answers | https://www.bart.gov/schedules/eta 200
+ok   link answers | https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_050225.pdf 200
+ok   390 px: no sideways scroll | 
+ok   320 px: no sideways scroll | 
+ok   no console errors | 

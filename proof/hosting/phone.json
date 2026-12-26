@@ -1,43 +1,43 @@
 {
- "at": "2026-12-26T08:26:42.669Z",
+ "at": "2026-12-26T10:08:10.790Z",
  "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression",
  "runs": 5,
- "bytesToFirstAnswer": 206574,
+ "bytesToFirstAnswer": 209459,
  "note": "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
  "medianMs": {
-  "firstAnswer": 1384,
-  "workerMs": 15,
-  "tapToHold3": 29,
-  "ownSearch": 174
+  "firstAnswer": 1605,
+  "workerMs": 28,
+  "tapToHold3": 42,
+  "ownSearch": 305
  },
  "allMs": {
   "firstAnswer": [
-   1397,
-   1404,
-   1384,
-   1359,
-   1373
+   1667,
+   1584,
+   1443,
+   1605,
+   1677
   ],
   "workerMs": [
-   11,
-   18,
-   15,
-   14,
-   16
+   45,
+   27,
+   28,
+   29,
+   25
   ],
   "tapToHold3": [
-   26,
-   29,
-   29,
-   34,
-   36
+   42,
+   42,
+   41,
+   84,
+   41
   ],
   "ownSearch": [
-   145,
-   141,
-   174,
-   215,
-   174
+   378,
+   274,
+   263,
+   314,
+   305
   ]
  },
  "checks": [

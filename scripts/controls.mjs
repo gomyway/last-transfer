@@ -28,7 +28,9 @@ await p.keyboard.press("Enter"); await wait(100); check("and once more lets it l
 await p.browserContext().overridePermissions(url, ["clipboard-read", "clipboard-write", "clipboard-sanitized-write"]).catch(() => {});
 await p.click(".bars label:nth-of-type(5)"); await wait(100);
 for (const [name, sel] of [["station button", ".groups button:nth-of-type(2)"], ["whole timetable", ".actions button"], ["copy link", ".buttons button:last-child"], ["save picture", ".buttons .primary"], ...[1, 2, 3, 4].map(n => [`details ${n}`, `.details details:nth-of-type(${n}) summary`]), ["less than you think", "nav button:nth-child(2)"], ["wrong train", "nav button:nth-child(3)"], ["pick your own", "nav button:nth-child(4)"]]) {
-  await p.bringToFront(); const state = () => p.evaluate(() => document.querySelector("#app").innerHTML), was = await state(); await p.click(sel); await wait(700); check(`does something: ${name}`, was !== await state());
+  await p.bringToFront(); const state = () => p.evaluate(() => document.querySelector("#app").innerHTML), was = await state(); await p.click(sel); await wait(700);
+  for (let i = 0; i < 20 && was === await state(); i++) await wait(200); // a busy machine draws the picture slowly
+  check(`does something: ${name}`, was !== await state());
 }
 await p.click("nav button:nth-child(1)"); await wait(400); await p.click("nav button:nth-child(4)"); await wait(700);
 for (const [name, sel] of [["held train", ".held select"], ["late train", ".picker .wide select"], ["delay starts at", ".picker label:nth-child(3) select"], ["count from", ".details select"]]) {
