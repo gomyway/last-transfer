@@ -1,4 +1,4 @@
-// node scripts/rider.mjs [OUTDIR]: tries the rider's side of the built app in Chrome: 22 inputs, good and bad, every control, the links and both widths.
+// node scripts/rider.mjs [OUTDIR]: tries the rider's side of the built app in Chrome: 26 inputs, good and bad, every control, the links and both widths.
 import { mkdirSync } from "node:fs";
 import puppeteer from "puppeteer-core";
 import { preview } from "vite";
@@ -19,6 +19,14 @@ check("1 airport to Berkeley, 7 late", await title(p) === "No. You miss the last
 if (out) await (await p.$(".ride")).screenshot({ path: `${out}/ride-lost-1280.png` });
 const words = await text(p, ".cando");
 check("  it asks for 3 minutes, until 12:36", /wait 3 minutes at Coliseum, until 12:36 a\.m\./.test(words) && /no other station pair/.test(words), words.slice(0, 200));
+const plan = p => text(p, ".safehome").catch(() => "");
+check("  the train to be on", /^Be on the 12:00 a\.m\. train, not the 12:15 a\.m\./.test(await plan(p)) && /only if it is at most 4 minutes late/.test(await plan(p)) && await p.$$eval(".safehome li:last-child .lit", x => x.length) === 4, (await plan(p)).slice(0, 200));
+{ const { mkdtempSync, readdirSync, readFileSync } = await import("node:fs"), dir = mkdtempSync("/tmp/ics-"), cdp = await p.createCDPSession(); await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: dir });
+  await p.click(".safehome .primary"); await wait(900); const f = readdirSync(dir)[0], ics = f ? readFileSync(`${dir}/${f}`, "utf8") : "";
+  check("  its calendar file, with a reminder", f === "train-home-2027-01-23.ics" && /DTSTART:20270124T080000Z/.test(ics) && /TRIGGER:-PT30M/.test(ics) && /Calendar file saved/.test(await plan(p)), f); }
+for (const [name, from, to, want] of [["  a journey whose last train is safe", "COLS", "DBRK", /^You can wait for the last train/], ["  a journey with one late train", "DUBL", "MLBR", /11:4\d p\.m\./], ["  no plan where no train goes", "BERY", "SFIA", /^$/], ["  no plan to the same station", "OAKL", "OAKL", /^$/]]) {
+  await p.select(S(1), from); await done(p); await p.select(S(2), to); await done(p); check(name, want.test(await plan(p)), (await plan(p)).slice(0, 120)); }
+await p.close(); p = await open();
 const tries = [["2 4 late", { m: 4 }, /^Yes/], ["3 1 late", { m: 1 }, /^Yes/], ["4 15 late", { m: 15 }, /^No/], ["5 same station", { to: "OAKL" }, /already there/], ["6 back to a real one", { to: "RICH", m: 7 }, /^No/],
   ["7 Antioch to the airport, 5 late", { from: "ANTC", to: "OAKL", m: 5 }, /^No/], ["8 Dublin to Richmond, 9 late", { from: "DUBL", to: "RICH", m: 9 }, /^Yes/], ["9 Berryessa to SF Airport, no train", { from: "BERY", to: "SFIA" }, /No train gets you there/],
   ["10 one stop", { from: "COLS", to: "FTVL", m: 5 }, /^Yes/], ["11 a weekday", { date: "2027-02-10", from: "SFIA", to: "ANTC", m: 8 }, /^(Yes|No)/], ["12 a Sunday", { date: "2027-02-14", from: "MCAR", to: "BERY", m: 10 }, /^(Yes|No)/],

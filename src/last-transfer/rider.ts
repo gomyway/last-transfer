@@ -12,9 +12,12 @@ export type Hold = { connection: Connection; minutes: number; station: string; t
 export type Ride = {
   ask: Ask & { trip: string }; trains: Train[]; earliest: string; plan: Leg[]; home: boolean; now?: Leg[]; broken?: Broken; lost: string[];
   reach?: { station: string; arr: number }; before?: { train: Train; arr: number };
+  /** Filled in with the second reply too: the last trains of the night, and how late each may run and still bring the rider home. */
+  margins?: Margin[];
   /** Filled in by the second reply. */
   more?: { ok: boolean[]; hold?: Hold };
 };
+export type Margin = { train: Train; arr: number; /** Home with every delay from 1 to this many minutes; 15 is the most this page tries. */ safe: number };
 /** The browser's timetable file is complete for journeys that start at this time or later. */
 export const FIRST = "23:30";
 
@@ -140,3 +143,24 @@ export function more(feed: Feed, r: Ride): NonNullable<Ride["more"]> {
   return { ok, hold: { connection, minutes: best.minutes, newLosses, station: stationAt(feed, e), train: lastStation(feed, e.trip), last: isLastTrain(feed, date, e),
     until: feed.trips[e.trip].visits.find(v => v[0] === e.seq)![3] + best.minutes * 60 } };
 }
+
+/** The last trains that make the journey, each with the largest delay it survives. Works for every destination at once, so a count over all journeys is quick. */
+export function marginsFrom(feed: Feed, date: string, from: string, wait = 0, to?: string, most = 6): Map<string, Margin[]> {
+  const none = { trip: "", seq: 0, minutes: 0 }, sched = runs(feed, date, none, wait), all = departures(sched, from, seconds(FIRST)), out = new Map<string, Margin[]>();
+  for (let k = all.length - 1; k >= 0; k--) {
+    const train = all[k], on = routes(feed, sched, from, new Map([[train.trip, train.seq]]));
+    const open = [...on.keys()].filter(s => s !== from && (!to || s === to) && (out.get(s)?.length ?? 0) < most), safe = new Map(open.map(s => [s, 0]));
+    const starts = new Map(all.filter(t => t.departs >= train.departs).map(t => [t.trip, t.seq]));
+    let left = open;
+    for (let m = 1; m <= 15 && left.length; m++) {
+      const then = routes(feed, runs(feed, date, { trip: train.trip, seq: train.seq, minutes: m }, wait), from, starts);
+      left = left.filter(s => then.has(s)); for (const s of left) safe.set(s, m);
+    }
+    for (const s of open) out.set(s, [{ train, arr: on.get(s)!.arr, safe: safe.get(s)! }, ...out.get(s) ?? []]);
+    if (to && (out.get(to)?.length ?? 0) >= most) break;
+  }
+  return out;
+}
+export const margins = (feed: Feed, r: Ride): Margin[] => marginsFrom(feed, r.ask.date, r.ask.from, r.ask.wait ?? 0, r.ask.to).get(r.ask.to) ?? [];
+/** The train to be on: the latest that survives every delay this page tries, or else the one that survives most. */
+export const safest = (rows: Margin[]): Margin | undefined => rows.reduce<Margin | undefined>((a, b) => !a || b.safe >= a.safe ? b : a, undefined);

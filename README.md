@@ -6,7 +6,11 @@ A train runs late near midnight. Which journeys are no longer possible that nigh
 
 Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
-**Riding, not running it?** Under "Can I still get home?", press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. It starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
+**Riding, not running it?** Under "Can I still get home?", choose where you get on, where you are going and the night. The page names the train to be on: the latest one that still gets you home if it runs up to 15 minutes late. From the airport to Downtown Berkeley that is the 12:00 a.m.; the 12:15, the last, gets you there only if it is at most 4 minutes late. One button puts the train in your calendar, with a reminder 30 minutes before.
+
+Between two stations, the last train fails within 15 minutes of delay in 4,656 of 9,784 journeys (48%) on four January nights. In 4,372 of those (94%) another train after 11:30 p.m. does not, and it leaves a median of 11 minutes earlier ([count and assumptions](proof/cases/margins.txt)).
+
+**Already on a late train?** Press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. It starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
@@ -55,13 +59,14 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 |---|---|
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions |
+| `npm run margins` | Counts, over 9,784 journeys, how often the last train fails within 15 minutes of delay and how much earlier the train is that does not |
 | `WAIT=5 npm run benefit` | The same with trains waiting up to 5 minutes at MacArthur |
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
 | `npm run crosscheck` | P. Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
 | `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
 | `npm run build && node scripts/screens.mjs OUT` | C. Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
 | `npm run build && node scripts/controls.mjs` | C. Uses the app by keyboard, presses every control, checks reduced motion |
-| `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 22 inputs, good and bad, every control and both widths |
+| `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 26 inputs, good and bad, the train to be on, its calendar file, every control and both widths |
 | `npm run build && node scripts/tonight.mjs OUT` | C. Tries the live side with set clocks and [replies BART really sent](tests/last-transfer/boards/README.md), for the night cases with changed times and delays, and with failed requests (`REAL=1` also asks BART itself) |
 | `SITE=http://localhost:4400/ node scripts/desk.mjs` | C. Tries 20 inputs, good and bad, on the control desk's side of a served site |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
@@ -133,6 +138,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
 - It counts station pairs, never riders. We found no public count of riders on the last trains.
 - The rider's side covers journeys that start after 11:30 p.m., and assumes only the first train is late. Asking for a hold does not mean getting one.
+- The train to be on is chosen for one late train with every other train on time, for delays up to 15 minutes, by the published timetable. It is not a promise. An evening train before 11:30 p.m. may be safer still.
 - The control desk covers 11 January to 8 August 2027; the rider's side starts on 26 December 2026.
 - It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
 - Only journeys that start after a cutoff count: 12:05 a.m. in the first example, midnight in the second, 12:10 a.m. in the third. It can be changed under "What is counted".

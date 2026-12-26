@@ -5,8 +5,9 @@ import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
 import type { Job } from "./last-transfer/protocol.ts";
 import { MAIN_FROM, NEAREST, NOW_FROM, onBoard, pacific } from "./last-transfer/live.ts";
+import { Plan } from "./plan.tsx";
 import { Tonight } from "./tonight.tsx";
-import { type Ask, FIRST, type Leg, type Ride } from "./last-transfer/rider.ts";
+import { type Ask, FIRST, type Leg, type Margin, type Ride } from "./last-transfer/rider.ts";
 import { type Case, clockTime, dateRange, longDate, name, real, seconds } from "./last-transfer/timetable.ts";
 
 const START: Ask = { date: "2027-01-23", from: "OAKL", to: "DBRK", trip: "2049692", minutes: 7 };
@@ -17,6 +18,8 @@ export function rideFromHash(): Ask | undefined {
   if (m && real(m[1]) && +m[5] >= 1 && +m[5] <= 15) return { date: m[1], from: m[2], to: m[3], trip: m[4], minutes: +m[5] };
 }
 const day = (d: string) => longDate(d).replace(/^\w+ /, "");
+/** The plan depends on the journey, the night and the wait, not on the train or its delay, so it stays while those change. */
+const planKey = (r: Ride) => [r.ask.date, r.ask.from, r.ask.to, r.ask.wait ?? 0].join("/");
 const min = (n: number) => `${n} minute${n === 1 ? "" : "s"}`;
 /** Ends a sentence that may already end in "a.m." */
 const end = (s: string) => s.replace(/\.*$/, ".");
@@ -33,6 +36,7 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   const [actual, setActual] = useState<Actual | undefined>(() => rideFromHash() && location.hash.endsWith("/live") ? rideFromHash() : undefined);
   const simulated = !(actual && actual.date === ask.date && actual.minutes === minutes && (!actual.trip || actual.trip === ask.trip));
   const own = (n: number) => { setMinutes(n); if (ask.date === pacific(new Date()).date && !(actual?.trip === ask.trip && actual?.minutes === n)) setActual({ date: ask.date, minutes: n }); };
+  const rows = useRef<{ key: string; rows: Margin[] }>(undefined);
   const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false), waiting = useRef(wait);
   const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); send.current?.({ kind: "ride", ask: { ...a, wait: waiting.current } }); };
   useEffect(() => {
@@ -46,7 +50,7 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
       w = new Worker(new URL("./last-transfer/ride-worker.ts", import.meta.url), { type: "module" });
       w.onerror = () => { setBusy(false); setFailed(true); };
       send.current = client(w, r => {
-        if ("ride" in r) { setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
+        if ("ride" in r) { if (r.ride?.margins) rows.current = { key: planKey(r.ride), rows: r.ride.margins }; setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
         else if ("error" in r) { setBusy(false); setFailed(true); }
       });
       go(latest.current);
@@ -65,16 +69,18 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   const start = (from: string) => { const { date } = pacific(new Date()); setLive(true); setMoved(from !== ask.from); go({ ...ask, from, date: date < range.min ? range.min : date > range.max ? range.max : date, trip: undefined }); };
   return <section class="ride" ref={box} aria-labelledby="ride-title">
     <h2 id="ride-title" tabIndex={-1}>Can I still get home?</h2>
-    <p class="intro">Your train is late and it may be the last one. Put in your own journey, tonight or on any night from {day(range.min)} to {day(range.max)}.</p>
+    <p class="intro">Put in your own journey, tonight or on any night from {day(range.min)} to {day(range.max)}. See which late train to be on, and what to do if it runs late.</p>
     {stray && <p class="stray" role="status">That link does not match this timetable. Here is an example instead.</p>}
-    <Tonight until={range.max} on={live && ask.date === pacific(new Date()).date} from={ask.from} fromName={n(ask.from)} toName={n(ask.to)} endName={n} r={same || busy && r?.ask.from !== ask.from ? undefined : ride}
-      instead={near && (live || !chosen) ? n(NEAREST) : undefined} moved={moved} onInstead={() => start(NEAREST)} onBack={() => { setLive(false); setMoved(false); setChosen(false); go(START); }}
-      onStart={() => start(near && !chosen ? NEAREST : ask.from)} simulated={simulated} onTrain={(trip, minutes, onTheBoard) => { setActual(onTheBoard ? { date: ask.date, trip, minutes } : undefined); go({ ...ask, trip, minutes }); }} />
     <form class="journey" onSubmit={e => e.preventDefault()}>
       <label>I get on at {pick("from")}</label>
       <label>I am going to {pick("to")}</label>
       <label>Night of <input type="date" value={ask.date} min={range.min} max={range.max} required
         onChange={e => { const d = e.currentTarget; if (d.validity.valid && d.value) go({ ...ask, date: d.value }); }} /></label>
+      {!same && r !== null && !failed && <Plan feed={feed} r={r} rows={r && rows.current?.key === planKey(r) ? rows.current.rows : undefined} />}
+      <h3 class="already">Is your train already late?</h3>
+      <Tonight until={range.max} on={live && ask.date === pacific(new Date()).date} from={ask.from} fromName={n(ask.from)} toName={n(ask.to)} endName={n} r={same || busy && r?.ask.from !== ask.from ? undefined : ride}
+        instead={near && (live || !chosen) ? n(NEAREST) : undefined} moved={moved} onInstead={() => start(NEAREST)} onBack={() => { setLive(false); setMoved(false); setChosen(false); go(START); }}
+        onStart={() => start(near && !chosen ? NEAREST : ask.from)} simulated={simulated} onTrain={(trip, minutes, onTheBoard) => { setActual(onTheBoard ? { date: ask.date, trip, minutes } : undefined); go({ ...ask, trip, minutes }); }} />
       <label>My train <select disabled={!r} value={r ? r.ask.trip : ""} onChange={e => go({ ...ask, trip: e.currentTarget.value })}>
         {r ? r.trains.map((t, i) => <option key={t.trip} value={t.trip}>{clockTime(t.departs)} to {n(t.to)}{i === r.trains.length - 1 ? " (last)" : ""}</option>) : <option value="">No train to choose</option>}</select></label>
       <div class="howlate"><label for="late">It is {min(minutes)} late{simulated ? " (simulated delay)" : ""}</label>

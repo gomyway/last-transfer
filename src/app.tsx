@@ -157,7 +157,7 @@ export function App() {
   return <>
     <header>
       <p class="brand"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M8 10h28" /><circle cx="8" cy="10" r="6" class="on" /><circle cx="36" cy="10" r="6" /></svg>Last Transfer</p>
-      <p class="tag">Late at night, one late train can put stations out of reach. See how long to hold the train it meets.</p>
+      <p class="tag">Late at night, one late train can strand you. See which to take, and how long the next should wait.</p>
       <button class="toride" onClick={() => { const e = document.querySelector<HTMLElement>("#ride-title"); e?.scrollIntoView({ block: "start" }); e?.focus({ preventScroll: true }); }}><span>Riding? </span>Can I get home?</button>
     </header>
     <nav aria-label="Nights to try">
@@ -209,9 +209,9 @@ export function App() {
         </section>
       </>}
     </main>
-    {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
     {Rider && <Rider feed={feed} Pick={WaitPick} wait={wait} onWait={setWait} onDesk={(next, isActual) => { setActual(isActual ? delayKey(next) : ""); const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
     {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} simulated={delayKey(c) !== actual} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
+    {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
     <Dana />
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
     <footer>Control desk: the published timetable for {longDate(draft.date)}, with {delayKey(draft) === actual ? "the delay from your own journey" : "a simulated delay"}. {waitSays(wait)}</footer>

@@ -2,7 +2,7 @@
 import type { Feed } from "./engine.ts";
 import type { Reply, Request } from "./protocol.ts";
 import { fileFor } from "./live.ts";
-import { more, ride } from "./rider.ts";
+import { margins, more, ride } from "./rider.ts";
 
 let latest = 0;
 const feeds = new Map<string, Promise<Feed>>();
@@ -24,6 +24,6 @@ self.onmessage = async (e: MessageEvent<Request>) => {
     const r = ride(f, job.ask);
     reply({ id, ride: r ?? null });
     await new Promise(done => setTimeout(done)); // a newer question goes first
-    if (r && latest === id) reply({ id, ride: { ...r, more: more(f, r) } });
+    if (r && latest === id) reply({ id, ride: { ...r, margins: margins(f, r), more: more(f, r) } });
   } catch (x) { if (latest === id) reply({ id, error: x instanceof Error ? x.message : String(x) }); }
 };
