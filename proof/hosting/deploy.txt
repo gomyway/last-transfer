@@ -78,3 +78,17 @@ Upload 6
   check phone: ok, result in 0.8 s
   check desktop: ok, result in 0.7 s
   check not_found: ok, the error page, status 200
+
+Upload 7
+  app last-transfer, branch main, region us-east-2, job 7
+  finished 2026-12-26T20:50:48.163Z
+  commit 70e77742f1b045cc229edd17331db1736f170b3d
+  zip 317,432 bytes
+  zip SHA-256 4b59c847809a491c8bfc84c57975de2859cfc005522be26048ed8151d537b337
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 14 of 14 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 1.2 s
+  check desktop: ok, result in 1.5 s
+  check not_found: ok, the error page, status 200

@@ -1,4 +1,4 @@
-Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit de53994, 2026-12-26, 19:20 to 19:22 UTC
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit 70e7774, 2026-12-26, 21:10 to 21:11 UTC
 Every page was opened in a new Chrome without any login, at 390 and 1280 pixels.
 
 Three site checks fail, all known: Hosting answers an unknown address with our error page but status 200 (two checks), and customHttp.yml is not sent as built.
@@ -24,11 +24,11 @@ ok   same bytes: /404.html
 FAIL same bytes: /customHttp.yml 200
 ok   same bytes: /icon.svg 
 ok   same bytes: /index.html 
-ok   same bytes: /assets/index-DmA5eKbd.js 
+ok   same bytes: /assets/index-C-pM2PTT.js 
 ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   same bytes: /assets/ride-worker-DHqsDUYW.js 
-ok   same bytes: /assets/rider-BwrZovk-.js 
-ok   same bytes: /assets/rider-P0GU9T4p.css 
+ok   same bytes: /assets/ride-worker-N5GY5K45.js 
+ok   same bytes: /assets/rider-BbadRnoE.js 
+ok   same bytes: /assets/rider-IVRPmBV6.css 
 ok   same bytes: /assets/style-BOX96Sfi.css 
 ok   same bytes: /assets/worker-DpYLnKHe.js 
 ok   same bytes: /data/SOURCE.md 
@@ -38,17 +38,17 @@ ok   same bytes: /data/bart-v72.json
 ok   headers as in customHttp.yml: / 
 ok   headers as in customHttp.yml: /no/such/page 
 ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
-ok   headers as in customHttp.yml: /assets/index-DmA5eKbd.js 
+ok   headers as in customHttp.yml: /assets/index-C-pM2PTT.js 
 ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   headers as in customHttp.yml: /assets/ride-worker-DHqsDUYW.js 
-ok   headers as in customHttp.yml: /assets/rider-BwrZovk-.js 
-ok   headers as in customHttp.yml: /assets/rider-P0GU9T4p.css 
+ok   headers as in customHttp.yml: /assets/ride-worker-N5GY5K45.js 
+ok   headers as in customHttp.yml: /assets/rider-BbadRnoE.js 
+ok   headers as in customHttp.yml: /assets/rider-IVRPmBV6.css 
 ok   headers as in customHttp.yml: /assets/style-BOX96Sfi.css 
 ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
-38 of 41 pass {"files":["/","/data/bart-v72-evening.json","/assets/style-BOX96Sfi.css","/assets/index-DmA5eKbd.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/worker-DpYLnKHe.js","/icon.svg","/assets/rider-P0GU9T4p.css","/assets/rider-BwrZovk-.js"],"first_answer":238124,"with_whole_timetable":1374754}
+38 of 41 pass {"files":["/","/assets/style-BOX96Sfi.css","/assets/index-C-pM2PTT.js","/data/bart-v72-evening.json","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/worker-DpYLnKHe.js","/icon.svg","/assets/rider-IVRPmBV6.css","/assets/rider-BbadRnoE.js"],"first_answer":243175,"with_whole_timetable":1379805}
 
 == scripts/controls.mjs
-     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > 0 minutesup to 1 minuteup to 2 > See each wait > all four platforms fill with t > the others wait, Wikipedia say > Our exact rule for the wait > Use tonight's trains, live > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  >  > 0 minutesup to 1 minuteup to 2 > report, PDF > Save the picture > Copy the link > How holds and delays are count > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
+     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > 0 minutesup to 1 minuteup to 2 > See each wait > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > 0 minutesup to 1 minuteup to 2 > report, PDF > Save the picture > Copy the link > all four platforms fill with t > the others wait, Wikipedia say > Our exact rule for the wait > How holds and delays are count > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
 ok   every stop has a visible ring and is not under the bottom line 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
@@ -102,6 +102,12 @@ ok   no console errors |
 == scripts/rider.mjs
 ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
 ok     it asks for 3 minutes, until 12:36 | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of
+ok     the train to be on | Be on the 12:00 a.m. train, not the 12:15 a.m.It gets you to Downtown Berkeley at 12:43 a.m., or later the same night if it runs up to 15 minutes late. The last train, the 12:15 a.m., gets you there o
+ok     its calendar file, with a reminder | train-home-2027-01-23.ics
+ok     a journey whose last train is safe | You can wait for the last train, the 12:33 a.m.It gets you to Downtown Berkeley at 12:57 a.m., or later the same night i
+ok     a journey with one late train | You can wait for the last train, the 11:45 p.m.It gets you to Millbrae at 1:20 a.m., or later the same night if it runs 
+ok     no plan where no train goes | 
+ok     no plan to the same station | 
 ok   2 4 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   3 1 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   4 15 late | No. You miss the last Richmond train by 11 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.
@@ -190,4 +196,4 @@ ok   390 px: no sideways scroll |
 ok   390 px: buttons are at least 44 px high | 44,44
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
-ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 11:21 a.m.Richmondin 1 minon timeBerryessain 2 min2 min lateDaly Cityin 4 minon timeDublin/Pleasantonin 5 minon timeDaly Cityin 16 minon timeBerryessain 17 minon timeNone of these is a train after 11:30 p.m. that thi
+ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 1:11 p.m.Daly Cityin 6 minon timeBerryessain 7 minon timeBerryessain 11 minon timeRichmondin 11 minon timeDaly Cityin 16 min3 min lateDublin/Pleasantonin 17 min3 min lateNone of these is a train after 11:30 p.m. that

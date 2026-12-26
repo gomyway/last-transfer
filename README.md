@@ -83,15 +83,15 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 
 ## Close entries in this competition
 
-On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment.
+On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment. Each name links to the entry's own app, because the five posts did not open without a login on that day.
 
 | Entry | What it answers | What it shares with Last Transfer | What differs |
 |---|---|---|---|
-| [Car-Free Check](https://builder.aws.com/content/3NLn2xRJlcZgdH9KDUnwH6rZl5h) | Can I make this trip by bus or train in Mercer County, New Jersey, at this hour? | One person, one trip, a published timetable | It covers any address and compares with driving. It says nothing of a late train or of holding one. |
-| [Access Rehearsal](https://builder.aws.com/content/3NrakT18qdwO0IUiwtQrXHN5Dae) | Which step of a guest's route through a venue fails, for example when a lift is out? | Finds where a journey breaks | A venue, not a railway |
-| [Doorway Rehearsal](https://builder.aws.com/content/3Nvjb4QCDN1oANj58l6kcUxVAvj) | Does the whole evening still work when a cinema's lift is out? | One repair may not save the whole journey | One fictional cinema |
-| [Kavach](https://builder.aws.com/content/3NEa6LQtwlq1D5hFauhiJGiYuQo) | Is this phone call a scam? | Help while it is happening, and a message to family | It listens to a live call; ours reads a train's delay |
-| [Wahi Vaada](https://builder.aws.com/content/3NxYngvWl02fcWrsCpEHzglHkh6) | Does this job contract match what the agent promised? | Your own case in, words to send out | Contracts. It works in Hindi and English; ours is in English only |
+| [Car-Free Check](https://preview-dcan--car-free-check.amplify.app) | Can I make this trip by bus or train in Mercer County, New Jersey, at this hour? | One person, one trip, a published timetable | It covers any address and compares with driving. It says nothing of a late train or of holding one. |
+| [Access Rehearsal](https://main.d1jgwojy508694.amplifyapp.com/) | Which step of a guest's route through a venue fails, for example when a lift is out? | Finds where a journey breaks | A venue, not a railway |
+| [Doorway Rehearsal](https://doorway-rehearsal.amplify.app/) | Does the whole evening still work when a cinema's lift is out? | One repair may not save the whole journey | One fictional cinema |
+| [Kavach](https://kavach.amplify.app) | Is this phone call a scam? | Help while it is happening, and a message to family | It listens to a live call; ours reads a train's delay |
+| [Wahi Vaada](https://wahi-vaada.amplify.app) | Does this job contract match what the agent promised? | Your own case in, words to send out | Contracts. It works in Hindi and English; ours is in English only |
 
 A word search of all 249 texts found one other entry about public transport, Car-Free Check. In these five texts we found nothing that makes one train late, holds another, and shows every station pair that the choice saves or breaks. That is what we claim as new here, among these entries and on that date, and nothing wider.
 
