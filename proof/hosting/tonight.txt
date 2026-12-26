@@ -1,28 +1,43 @@
+ok   0 the example before the button: Oakland Airport, 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
+ok     it says beforehand where the live side starts, and why | Use tonight's trains, liveFinds your last way home tonight and asks BART how late the trains at your station are. BART is sent the station, nothing else, and only when you press. It starts at Coliseum: BART's live board does not cover Oakland Airport.
+ok   1 BART's own reply, unchanged, at the minute it was sent | Leaving Coliseum, from BART's live board at 8:33 a.m.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train after 11:30 p.m. that 
+ok     in the morning none is a train this page covers, and it says when to come back | Leaving Coliseum, from BART's live board at 8:33 a.m.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train after 11:30 p.m. that 
 ok   nothing is asked of BART before the button is pressed | 
-ok   1 airport at 12:09 a.m.: tonight is still Saturday the 26th | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.
-ok     the board shows the train, 7 minutes late | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Coliseumin 13 min7 min lateI am on this oneLook again
-ok     one request, with the station and nothing else | https://api.bart.gov/api/etd.aspx?cmd=etd&orig=OAKL&key=MW9S-E7SL-26DU-VV8V&json=y
-ok     its delay is taken over | No. You miss the last Richmond train by 3 minutes.
-ok     the request names tonight's train | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.Copy
-ok     no way to the desk, which does not have tonight's timetable | 
-ok   2 the same train on time | Yes, and at the time you planned.
-ok   3 more than 15 minutes late | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Coliseumin 26 min20 min lateToo late for this page: it tries up to 15 minutesLook again
-ok   4 cancelled | Leaving Oakland Airport, from BART's live board at 12:09 a.m.ColiseumcancelledLook again
-ok   5 a train we do not know | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Yardin 6 minon timeNone of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:15 a.m. to Coliseum, or try a delay below.Look again
-ok   6 the board is two hours old | BART's live board was last updated at 10:01 p.m., so it cannot say how late trains are now. The timetable still works: set the delay yourself.Look again
-ok   7 no trains listed | BART lists no train leaving Oakland Airport at 12:09 a.m. The timetable still works: set the delay yourself.Look again
-ok   8 BART answers with an error | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday the 26th | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
+ok     the board shows the train, 7 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneLook again
+ok     one request, with the station and nothing else | https://api.bart.gov/api/etd.aspx?cmd=etd&orig=COLS&key=MW9S-E7SL-26DU-VV8V&json=y
+ok     its delay is taken over | Yes, 7 minutes later than planned.
+ok     the message names tonight's train | I am on the 12:33 a.m. train from Coliseum, 7 minutes late. I should be at Downtown Berkeley at 1:04 a.m., not 12:57 a.m.Copy
+ok     the same train on time | Yes, 1 minute later than planned.
+ok   3 more than 15 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 24 min20 min lateToo late for this page: it tries up to 15 minutesLook again
+ok   4 cancelled | Leaving Coliseum, from BART's live board at 12:29 a.m.RichmondcancelledLook again
+ok   5 a train we do not know | Leaving Coliseum, from BART's live board at 12:29 a.m.Yardin 4 minon timeNone of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay below.Look again
+ok   6 the board is two hours old | BART's live board was last updated at 10:21 p.m., so it cannot say how late trains are now. The timetable still works: set the delay yourself.Look again
+ok   7 a station with no trains, as BART says it | BART lists no train leaving Coliseum at 12:29 a.m. The timetable still works: set the delay yourself.Look again
+ok   8 BART refuses the request, as it does | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok     the same words with status 200 | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok     a server error | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
 ok   9 BART answers with a web page | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
-ok   10 no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
-ok   11 markup in a name is shown as text | Leaving Oakland Airport, from BART's live board at 12:09 a.m.<img src=x>in 6 minon timeI am on this oneLook again
-ok   12 another station asks BART again | Saturday 26 December 2026: the last train from Dublin that gets you to Downtown Berkeley leaves at 11:45 p.m.
-ok   13 the same station twice | You are already there. Choose another station.
-ok   14 noon | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
-ok   15 New Year's Eve | Thursday 31 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
-ok   16 last night of the old timetable | Sunday 10 January 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
-ok   17 first night of the new one | Monday 11 January 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
-ok   18 a summer night | Thursday 1 July 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
-ok   19 after the last train, 2 a.m. | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   10 the request fails: no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   11 markup in a name is shown as text | Leaving Coliseum, from BART's live board at 12:29 a.m.<img src=x>in 4 minon timeI am on this oneLook again
+ok     after a failure, Look again finds the train | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneLook again
+ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live board does not cover Oakland Airport. Ask at the s
+ok     no Look again, no request to BART, and nothing about no train | 0
+ok     its own delay still works: 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
+ok     no way to the desk, which does not have tonight's timetable | 
+ok     its button goes to Coliseum, live | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
+ok     back to the airport example | No. You miss the last Richmond train by 3 minutes.
+ok     an airport the visitor chose stays when the button is pressed | BART's live board does not cover Oakland Airport. Ask at the station how late your train is, and set the delay below.Start at Coliseum, live
+ok     airport to Coliseum: no button to a journey of no length | BART's live board does not cover Oakland Airport. Ask at the station how late your train is, and set the delay below.
+ok     to the airport: it says the board does not list that train either | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneBART's live board does not list trains to Oakland Airport, so set the delay of the 1:16 a.m. yourself.Look again
+ok   13 another station asks BART again | Saturday 26 December 2026: the last train from Dublin that gets you to Downtown Berkeley leaves at 11:45 p.m.
+ok     the same station twice | You are already there. Choose another station.
+ok   14 noon | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
+ok   15 New Year's Eve | Thursday 31 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
+ok   16 last night of the old timetable | Sunday 10 January 2027: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
+ok   17 first night of the new one | Monday 11 January 2027: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
+ok   18 a summer night | Thursday 1 July 2027: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
+ok   19 after the last train, 2 a.m. | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
 ok     it says so | 
 ok   20 after the timetable ends | This timetable ended on Sunday 8 August 2027, so it cannot answer for tonight.
 ok   390 px: no sideways scroll | 

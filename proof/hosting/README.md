@@ -1,18 +1,18 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26 on our own machine from a new clone of the commit "Keep the header on one line at 1280 pixels too" (791e073) with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip was uploaded at 15:22 UTC and is the version now live: see the [deploy log](deploy.txt) and the [checks on the live address](live-address.txt).
+Built and tested 2026-12-26 on our own machine from a new clone of the commit "Start tonight's live trains at Coliseum" (a20a2ce) with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip is not uploaded yet. The [deploy log](deploy.txt) and the [checks on the live address](live-address.txt) are of the build before it, 791e073, whose live button started at the airport.
 
-- Zip 314,643 bytes, SHA-256 `06b02344814f33cf2d3a6ff41103990deb18af670f7b1b2dc7c988c866702b77`; two builds gave the same zip.
+- Zip 315,021 bytes, SHA-256 `21ae8b4f403b09117066746a55b7374df74b66612189ae41e1baf413274f57d1`; two builds gave the same zip.
 - Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
 - Sealed wait test (MacArthur): 1,920 of 1,920 fields; 1,600 of 1,600 again inside Chrome. The answers came from the second route finder and were committed before the engine had the rule.
-- Unit tests 39 of 39. Site checks 41 of 41. Keyboard and controls 26 of 26. 32 screens at 390 and 1280 pixels, none with a problem (the "timetable failed" screens log the failed download on purpose).
+- Unit tests 41 of 41. Site checks 41 of 41. Keyboard and controls 26 of 26. 32 screens at 390 and 1280 pixels, none with a problem (the "timetable failed" screens log the failed download on purpose).
 - Rider's side in Chrome: 41 of 41 checks. Desk: 21 of 21. Phone 10 of 10.
-- Tonight's trains, live: [31 of 31 checks](tonight.txt) with set clocks and simulated replies from BART. With BART's [real board](live-board.txt): 761 of 763 rows matched to the timetable, among them all 46 that were late.
-- First answer at phone speed: 1.4 s, median of 5 (1,434 to 1,471 ms), measured again after the full run ended.
+- Tonight's trains, live: [46 of 46 checks](tonight.txt) with set clocks and [replies BART really sent](../../tests/last-transfer/boards/README.md); the night cases change only the clock and one train. With BART's [real board](live-board.txt): 761 of 763 rows matched to the timetable, among them all 46 that were late.
+- First answer at phone speed: 1.7 s, median of 5 (1,654 to 1,895 ms), on a busy computer. Tried in turn afterwards under the same load, this build took 1.61 and 1.63 s and the build before it 1.59, 1.62 and 1.64 s, so the change did not slow it. The build before had 1.4 s when the computer was quieter.
 
-Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png). Tonight, with a simulated reply: [390](tonight-390.png), [1280](tonight-1280.png).
+Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png). Tonight at Coliseum, with a changed reply: [390](tonight-390.png), [1280](tonight-1280.png). The airport, which the board does not cover: [390](airport-390.png), [1280](airport-1280.png).
 
-Pictures, taken on the live address: [main at 390](main-390.png), [main at 1280](main-1280.png), [error page at 390](404-390.png), [error page at 1280](404-1280.png).
+Pictures of the same local copy: [main at 390](main-390.png), [main at 1280](main-1280.png). From the live address, build 791e073: [error page at 390](404-390.png), [error page at 1280](404-1280.png).
 
 ## One failure in an earlier build
 

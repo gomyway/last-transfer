@@ -13,3 +13,6 @@ Not covered: a real delay after 11:30 p.m., and delays longer than 4 minutes.
 
 Oakland Airport: asked 35 times from 4:21 to 7:07 a.m. and again at 7:59 a.m.; the board never listed a train there.
 At 8:00 a.m. the board of all stations (orig=ALL) had 49 stations; Oakland Airport was the one missing.
+
+Asked once more at 8:33 a.m.: the airport's reply had no trains, the board of all stations again had 49 stations, without the airport,
+and Coliseum had 12 trains, two of them late. Those replies are saved in tests/last-transfer/boards.
