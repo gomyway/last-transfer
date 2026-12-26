@@ -1,16 +1,17 @@
 // The worker's jobs, kept apart from the worker itself so tests can run them.
 import type { Feed } from "./engine.ts";
-import { type Option, type Result, best, better, type Missed, missedByHold, search, solve } from "./answer.ts";
+import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, search, solve } from "./answer.ts";
 import { type Case, type Connection, anyChange } from "./timetable.ts";
 
 export type Job =
   | { kind: "solve"; case: Case; options?: boolean }
   | { kind: "find"; case: Omit<Case, "connection"> }
-  | { kind: "verify"; case: Case };
+  | { kind: "verify"; case: Case }
+  | { kind: "closed"; case: Case; station: string; dir: "from" | "to" };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
 export type Request = { id: number; job: Job };
 export type Reply = { id: number } & (
-  { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
+  { closed: string[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 
@@ -41,6 +42,7 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
       }
       return env.reply({ id, answer });
     }
+    if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
     if (job.kind === "verify") {
       const full = await env.full(), t1 = env.now();
       const same = JSON.stringify(solve(full, job.case)) === JSON.stringify(solve(feed, job.case));

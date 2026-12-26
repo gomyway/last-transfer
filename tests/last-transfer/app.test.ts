@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { type Feed } from "../../src/last-transfer/engine.ts";
-import { best, groups, headline, missedByHold, outcome, search, solve } from "../../src/last-transfer/answer.ts";
+import { best, better, groups, headline, closedOnTime, missedByHold, outcome, search, solve } from "../../src/last-transfer/answer.ts";
 import { client } from "../../src/last-transfer/client.ts";
 import { EXAMPLES } from "../../src/last-transfer/examples.ts";
+import { BENEFIT } from "../../src/benefit.ts";
 import { type Reply, type Request, run } from "../../src/last-transfer/protocol.ts";
 import { anyChange, clockTime, lateTrips, longDate } from "../../src/last-transfer/timetable.ts";
 
@@ -27,14 +28,19 @@ test("LT-02: 35 lost, 3 minutes restores all, 4 minutes breaks 20 more", () => {
 });
 test("LT-10: the change needs 3 minutes, 1 restores every pair", () => {
   const r = solve(feed, lt10);
-  assert.deepEqual([r.lost.length, r.leastHoldForTransfer, r.leastHoldForNetwork], [18, 3, 1]);
+  assert.deepEqual([r.scheduledReachable, r.lost.length, r.leastHoldForTransfer, r.leastHoldForNetwork], [2033, 12, 3, 1]);
+  assert.deepEqual(counts(lt10), Array(5).fill([12, 0]));
+  assert.ok(r.lost.every(p => /^(SBRN|SSAN)>/.test(p)));
 });
-test("LT-07: 116 lost and no hold of any connecting train brings one back", () => {
-  assert.equal(solve(feed, lt07).lost.length, 116);
+test("LT-07: 116 lost, holding this train brings none back, holding another brings back 28", () => {
+  const r = solve(feed, lt07);
+  assert.deepEqual([r.scheduledReachable, r.lost.length, r.leastHoldForTransfer, r.leastHoldForNetwork], [1842, 116, null, null]);
+  assert.deepEqual(counts(lt07), Array(5).fill([0, 0]));
   const options = [...search(feed, lt07)].flatMap(s => s.option ? [s.option] : []);
   assert.ok(options.length > 5);
-  assert.ok(options.every(o => o.result.holds.every(h => !h.rescued.length)));
-  assert.equal(best(solve(feed, lt07)).kind, "none");
+  const top = options.sort(better)[0].best;
+  assert.deepEqual([top.minutes, top.rescued, top.newLosses], [3, 28, 0]);
+  assert.equal(best(r).kind, "none");
 });
 test("the evening file gives the same answers as the whole timetable", () => {
   for (const date of ["2027-01-13", "2027-01-18", "2027-01-23", "2027-01-24"]) for (const earliest of ["23:30", "24:05"]) {
@@ -70,4 +76,13 @@ test("times and dates read as a person says them", () => {
 test("the reason 4 minutes fails is a missed change that the engine confirms", () => {
   const m = missedByHold(feed, lt02, solve(feed, lt02));
   assert.deepEqual(m.map(x => [x.minutes, x.train, x.last]), [[4, "ANTC", true]]);
+});
+test("a lamp is lit only where the engine finds a journey on time", () => {
+  const closed = closedOnTime(feed, lt02, "OAKL", "from"), r = solve(feed, lt02);
+  assert.ok(r.lost.every(p => !closed.includes(p.split(">")[1])));
+  assert.equal(new Set([...closed, ...r.lost.map(p => p.split(">")[1])]).size, closed.length + 35);
+});
+test("the benefit figures on the page are the measured ones", () => {
+  const s = JSON.parse(readFileSync(new URL("../../proof/cases/summary.json", import.meta.url), "utf8"));
+  assert.deepEqual(BENEFIT, { cases: s.cases, holds: s.rule.holds, nothing: s.rule.bringNothingBack, harm: s.rule.breakOtherPairs, nights: s.nights.length });
 });

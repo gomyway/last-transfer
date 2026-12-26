@@ -12,7 +12,7 @@ export type LateTrip = { id: string; from: string; to: string; departs: number; 
 const SHORT: Record<string, string> = {
   "12TH": "12th St Oakland", "19TH": "19th St Oakland", "16TH": "16th St Mission", "24TH": "24th St Mission",
   MONT: "Montgomery", POWL: "Powell", CIVC: "Civic Center", DBRK: "Downtown Berkeley", PLZA: "El Cerrito Plaza",
-  DELN: "El Cerrito del Norte", PHIL: "Pleasant Hill", NCON: "North Concord", PITT: "Bay Point", PCTR: "Pittsburg Center",
+  DELN: "El Cerrito del Norte", PHIL: "Pleasant Hill", NCON: "North Concord", PITT: "Bay Point", PCTR: "Pittsburg Ctr",
   WDUB: "West Dublin", DUBL: "Dublin", SSAN: "South San Francisco", SFIA: "SF Airport", OAKL: "Oakland Airport",
   WARM: "Warm Springs", BERY: "Berryessa",
 };
@@ -56,6 +56,12 @@ export function lateTrips(feed: Feed, date: string, earliest: string): LateTrip[
   return active(feed, date).filter(([, t]) => t.visits.at(-1)![2] >= from).map(([id, t]) => ({
     id, route: t.route, from: feed.platforms[t.visits[0][1]], to: feed.platforms[t.visits.at(-1)![1]], departs: t.visits[0][3],
   })).sort((a, b) => a.departs - b.departs || a.id.localeCompare(b.id));
+}
+
+/** Where to look from when nothing is lost: the first stop the late train leaves after the cutoff, else its last stop. */
+export function vantage(feed: Feed, c: Case): { station: string; dir: "from" | "to" } {
+  const v = feed.trips[c.late.trip].visits, on = v.slice(0, -1).find(x => x[3] >= seconds(c.earliest));
+  return on ? { station: feed.platforms[on[1]], dir: "from" } : { station: feed.platforms[v.at(-1)![1]], dir: "to" };
 }
 
 /** Changes from the late trip, after the delay starts, to another line leaving within 20 minutes. */

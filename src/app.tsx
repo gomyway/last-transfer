@@ -4,10 +4,15 @@ import { at, best, groups, headline, outcome, scenario, trainName } from "./last
 import { client } from "./last-transfer/client.ts";
 import { EXAMPLES } from "./last-transfer/examples.ts";
 import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
-import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, stationAt, visitAt } from "./last-transfer/timetable.ts";
+import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, stationAt, vantage, visitAt } from "./last-transfer/timetable.ts";
+import { BENEFIT } from "./benefit.ts";
+import { Keep } from "./card.tsx";
 import { Bars, Change, Network } from "./pictures.tsx";
 
 const OWN = "own";
+const FEED_FAILED = "The timetable did not arrive.";
+const BAD_LINK = "This link does not match a train in the timetable.";
+const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
 const same = (a: Case, b: Case) => JSON.stringify(a) === JSON.stringify(b);
 const toHash = (c: Case, hold: number) =>
   "#" + [c.date, c.earliest, c.late.trip, c.late.seq, c.late.minutes, c.connection.from.trip, c.connection.from.seq, c.connection.to.trip, c.connection.to.seq, hold].join("/");
@@ -29,28 +34,32 @@ export function App() {
   const [progress, setProgress] = useState<[number, number]>();
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState<string>();
+  const [empty, setEmpty] = useState(false);
+  const [closed, setClosed] = useState<{ key: string; list: string[] }>();
   const [verified, setVerified] = useState<string>();
   const [copied, setCopied] = useState(false);
   const ask = useRef<(j: Job) => void>(undefined);
   const last = useRef<Job>(undefined);
+  const askClosed = useRef<(j: Job) => void>(undefined), wanted = useRef("");
 
   const send = (job: Job) => {
     last.current = job;
-    setError(undefined); setProgress(undefined); setVerified(job.kind === "verify" ? "Loading the whole timetable…" : undefined);
+    setError(undefined); setEmpty(false); setProgress(undefined); setVerified(job.kind === "verify" ? "Loading the whole timetable…" : undefined);
     if (job.kind !== "verify") setBusy(true);
     ask.current?.(job);
   };
   const loadFeed = () => fetch("/data/bart-v72-evening.json").then(r => { if (!r.ok) throw Error(`The timetable did not load (${r.status})`); return r.json(); })
-    .then(setFeed).catch(e => { setBusy(false); setError(e.message); });
+    .then(setFeed).catch(e => { setBusy(false); setError(plain(e.message)); });
   useEffect(() => {
     const worker = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
     worker.onerror = () => { setBusy(false); setError("The calculation could not start in this browser."); };
     ask.current = client(worker, (r: Reply) => {
+      if ("closed" in r) return;
       if ("progress" in r) return setProgress(r.progress);
       if ("verified" in r) return setVerified(r.verified.same
         ? `Same answer from all ${r.verified.trips.toLocaleString("en-GB")} trips in the timetable.` : "The whole timetable gives a different answer. Please report this case.");
       setBusy(false); setProgress(undefined);
-      if ("error" in r) return last.current?.kind === "verify" ? setVerified(r.error) : setError(r.error);
+      if ("error" in r) return last.current?.kind === "verify" ? setVerified("The whole timetable did not load. Try again.") : setError(plain(r.error));
       setAnswer(r.answer); setDraft(r.answer.case);
     });
     void loadFeed();
@@ -72,7 +81,7 @@ export function App() {
       const old = feed.trips[next.late.trip], was = old && { from: feed.platforms[old.visits[0][1]], to: lastStation(feed, next.late.trip), dep: old.visits[0][3] };
       const near = was && trips.filter(t => t.from === was.from && t.to === was.to).sort((a, b) => Math.abs(a.departs - was.dep) - Math.abs(b.departs - was.dep))[0];
       const trip = near ?? trips[0];
-      if (!trip) { setDraft(next); setAnswer(undefined); setError(`The timetable has no late trains on ${longDate(next.date)}.`); return; }
+      if (!trip) { setDraft(next); setTab(OWN); setAnswer(undefined); setError(undefined); setEmpty(true); return; }
       next.late = { ...next.late, trip: trip.id, seq: feed.trips[trip.id].visits[0][0] };
     }
     const { connection: _, ...rest } = next;
@@ -87,64 +96,121 @@ export function App() {
   const options = answer?.options ?? (answer && keep.current?.some(o => o.connection.from.trip === answer.case.late.trip) ? keep.current : undefined);
 
   const c = answer?.case, r = answer?.result;
-  const view = r && groups(r, hold), group = view?.find(g => g.station === focus) ?? view?.[0];
+  const view = r && groups(r, hold), group = view?.find(g => g.station === focus) ?? view?.[0]
+    ?? (feed && c && { ...vantage(feed, c), others: [], cut: 0 });
   const b = r && best(r);
   const someHelp = b?.kind === "none" && !!options?.some(o => o.kind !== "none");
+  // Which stations had no journey even on time: asked of a second worker, so it never delays an answer.
+  const closedKey = c && group ? JSON.stringify([c, group.station, group.dir]) : "";
+  useEffect(() => {
+    if (!closedKey || busy) return;
+    wanted.current = closedKey;
+    if (!askClosed.current) {
+      const w = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
+      askClosed.current = client(w, r => { if ("closed" in r) setClosed({ key: wanted.current, list: r.closed }); });
+    }
+    askClosed.current({ kind: "closed", case: c!, station: group!.station, dir: group!.dir });
+  }, [closedKey, busy]);
+  const shut = closed?.key === closedKey ? closed.list : undefined;
   const holdable = !!r && !answer?.noConnection;
   const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {});
 
+  const few = view && view.length > 3 ? 2 : 3;
+  const other = someHelp ? options![0] : undefined, title = r && c && feed && b ? answer.noConnection && r.lost.length ? "This train meets no train to hold."
+    : other ? `Not this train. Holding another brings back ${other.rescued}.` : headline(feed, c, r) : "";
+  // On a phone the map is below the controls: bring it into view so that the change of light is seen.
+  const holdFor = (m: number) => { setHold(m); if (matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() =>
+    document.querySelector(".map svg")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })); };
+  // The one button that plays the story: hold it, then see what one minute more does.
+  const net = (m: number) => { const x = r!.holds.find(h => h.minutes === m); return x ? x.rescued.length - x.newLosses.length : 0; };
+  const next = !r || !b || !holdable ? undefined : other ? { say: "Show the train that helps", go: () => connect(other.connection) }
+    : b.kind === "none" || b.kind === "unneeded" ? undefined
+    : hold !== b.minutes && !(hold === b.minutes + 1) ? { say: `Hold it ${b.minutes} minute${b.minutes > 1 ? "s" : ""}`, go: () => holdFor(b.minutes) }
+    : hold === b.minutes && b.minutes < 5 && net(hold + 1) < net(hold) ? { say: "Now hold it one minute more", go: () => holdFor(hold + 1) }
+    : { say: "Let it leave on time", go: () => holdFor(0) };
+
   return <>
     <header>
-      <p class="brand">Last Transfer</p>
-      <p class="tag">One late train can end the night for stations far down the line. Holding another train can fix that, or make it worse.</p>
+      <p class="brand"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M8 10h28" /><circle cx="8" cy="10" r="6" class="on" /><circle cx="36" cy="10" r="6" /></svg>Last Transfer</p>
+      <p class="tag">Late at night, one late train can put stations out of reach. See how long to hold the train it meets.</p>
     </header>
-    <nav aria-label="Cases">
+    <nav aria-label="Nights to try">
       {EXAMPLES.map(e => <button key={e.id} aria-pressed={tab === e.id} onClick={() => example(e.id)}><b>{e.label}</b><span>{e.note}</span></button>)}
-      <button aria-pressed={tab === OWN} disabled={!feed} onClick={() => { setTab(OWN); if (tab !== OWN) pick({}); }}><b>Pick your own</b><span>Any late train, delay and hold</span></button>
+      <button aria-pressed={tab === OWN} disabled={!feed} onClick={() => { setTab(OWN); if (tab !== OWN) pick({}); }}><b>Pick your own</b><span>Any late train and delay</span></button>
     </nav>
-    {tab === OWN && feed && <Picker feed={feed} draft={draft} onPick={pick} />}
-    {error && <p class="error" role="alert">{error} <button onClick={() => { if (!feed) void loadFeed(); if (last.current) send(last.current); }}>Try again</button></p>}
+    {tab === OWN && feed && (feed.trips[draft.late.trip] || empty) && <Picker feed={feed} draft={draft} onPick={pick} />}
     <main class={busy ? "busy" : ""} aria-busy={busy}>
-      <section class="answer">
-        {feed && r && c && b ? <>
-          <h1>{answer.noConnection && r.lost.length ? "This train meets no train to hold." : someHelp ? "Holding this train does not help. Another one does." : headline(feed, c, r)}</h1>
+      {error || empty ? <>
+        <section class="lead error" role="alert">
+          <h1>{empty ? "No trains this late." : error}</h1>
+          <p class="setup">{empty ? `The timetable has no train still running at the time you count from, on ${longDate(draft.date)}. Pick another night above, or go back to the first one.`
+            : error === FEED_FAILED ? "Every answer is worked out here in your browser, so nothing can be shown without it. Check your connection."
+            : error === BAD_LINK ? "It may have been cut short, or made for an older timetable. Every night above still works." : "Try it again, or pick one of the nights above."}</p>
+          <p class="go">{!empty && error !== BAD_LINK && <button class="primary" onClick={() => { if (!feed) void loadFeed(); if (last.current) send(last.current); }}>Try again</button>}
+            {(empty || error !== FEED_FAILED) && <button class={empty || error === BAD_LINK ? "primary" : ""} onClick={() => example(EXAMPLES[0].id)}>Go to the first night</button>}</p>
+        </section>
+        <section class="picture"><Network /></section>
+      </> : !(feed && r && c && b && group) ? <>
+        <section class="lead"><h1 class="wait">Checking the last trains…</h1><p class="setup">Reading the night's timetable. The stations light up when it is in.</p></section>
+        <section class="picture"><Network /></section>
+      </> : <>
+        <section class="lead">
           <Setup feed={feed} c={c} meets={holdable} lost={r.lost.length} />
-          {holdable && <>
-            <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={setHold} />
-            <p class="outcome" aria-live="polite">{outcome(feed, r, hold)}</p>
-            <Why feed={feed} c={c} answer={answer} tried={b.kind === "none" && !someHelp ? options?.length : undefined} />
-            <Change feed={feed} c={c} result={r} hold={hold} />
-          </>}
-          {!holdable && r.lost.length > 0 && <p class="outcome">{outcome(feed, r, 0)}</p>}
+          <h1>{title}</h1>
+          <p class="outcome" aria-live="polite">{outcome(feed, r, holdable ? hold : 0)}</p>
+          {holdable && <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={holdFor} />}
+          {next && <p class="go"><button class="primary" onClick={next.go}>{next.say}</button></p>}
+          {progress && <p class="progress" role="status">Trying each connecting train: {progress[0]} of {progress[1]}</p>}
+        </section>
+        <section class="picture" aria-label="Stations">
+          {view!.length > 1 ? <div class="groups" role="group" aria-label="Station to look from">
+            <span>{group.dir === "from" ? "Starting from" : "Going to"}</span>
+            {view!.slice(0, few).map(g => <button key={g.station} aria-pressed={g === group} onClick={() => setFocus(g.station)}>
+              {name(feed, g.station)} <b>{g.cut} dark</b></button>)}
+            {view!.length > few && <select aria-label="More stations" class={view!.indexOf(group) >= few ? "on" : ""} value={view!.indexOf(group) >= few ? group.station : ""} onChange={e => setFocus(e.currentTarget.value)}>
+              <option value="" disabled>{view!.length - few} more</option>
+              {view!.slice(few).map(g => <option value={g.station}>{name(feed, g.station)}: {g.cut} dark</option>)}</select>}
+          </div> : <p class="seen">{group.dir === "from" ? "Starting from" : "Going to"} <b>{name(feed, group.station)}</b> after {cutoffTime(c)}</p>}
+          <Network feed={feed} c={c} group={group} closed={shut} showHeld={holdable} />
+        </section>
+        <section class="more">
+          <Names feed={feed} group={group} />
+          {holdable && <><Why feed={feed} c={c} answer={answer} tried={b.kind === "none" && !someHelp ? options?.length : undefined} />
+            <Change feed={feed} c={c} result={r} hold={hold} /></>}
           {tab === OWN && options && options.length > 0 && <Held feed={feed} options={options} now={c.connection} onPick={connect} />}
-        </> : !error && <h1 class="wait">Checking the last trains…</h1>}
-        {progress && <p class="progress" role="status">Trying each connecting train: {progress[0]} of {progress[1]}</p>}
-      </section>
-      <section class="picture" aria-label="Stations">
-        {feed && r && c && <>
-          {view!.length > 1 && <div class="groups" role="group" aria-label="Station to show">
-            {view!.slice(0, 8).map(g => <button key={g.station} aria-pressed={g === group} onClick={() => setFocus(g.station)}>
-              {g.dir} {name(feed, g.station)} {g.cut > 0 && <b>{g.cut}</b>}</button>)}
-            {view!.length > 8 && <label>More <select value={view!.indexOf(group!) >= 8 ? group!.station : ""} onChange={e => setFocus(e.currentTarget.value)}>
-              <option value="" disabled>{view!.length - 8} stations</option>
-              {view!.slice(8).map(g => <option value={g.station}>{g.dir} {name(feed, g.station)}: {g.cut}</option>)}</select></label>}
-          </div>}
-          <Network feed={feed} c={c} group={group} showHeld={holdable} />
-          {group && <Names feed={feed} group={group} />}
-        </>}
-      </section>
+        </section>
+      </>}
     </main>
-    {feed && r && c && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })}
-      onCutoff={earliest => pick({ earliest })} onCopy={copy} copied={copied} />}
+    {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
+    <Dana />
+    {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
     <footer>From the published timetable for {longDate(draft.date)}. The delay is an example. BART may already hold trains in practice.</footer>
   </>;
+}
+const cutoffTime = (c: Case) => { const [h, m] = c.earliest.split(":").map(Number); return clockTime(h * 3600 + m * 60); };
+
+/** The benefit number, with its assumptions beside it. */
+function Dana() {
+  const p = Math.round(100 * BENEFIT.nothing / BENEFIT.holds), n = (x: number) => x.toLocaleString("en-GB");
+  return <section class="dana">
+    <div><h2>{p} of every 100 holds by habit bring nothing back</h2>
+      <svg viewBox="0 0 400 80" role="img" aria-label={`100 lamps: ${p} dark, ${100 - p} lit`}>
+        {Array.from({ length: 100 }, (_, i) => <circle cx={8 + (i % 25) * 16} cy={10 + Math.floor(i / 25) * 20} r="5.5" class={i < 100 - p ? "lit" : ""} />)}</svg>
+      <p>Dana runs the night desk. A train is late, and the habit is simple: hold the next one just long enough to make the change. Done every time, {n(BENEFIT.nothing)} of {n(BENEFIT.holds)} such holds bring back no station pair at all, and {BENEFIT.harm} put other pairs out of reach. Last Transfer shows that before the train is held.</p>
+      <p class="invented">Dana is invented. The trains and times are from the published timetable.</p></div>
+    <div class="assume"><h3>What the number assumes</h3><ul>
+      <li>{n(BENEFIT.cases)} example delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
+      <li>Each delay counts the same. Real delays are not spread evenly.</li>
+      <li>One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes.</li>
+      <li>We assumed this habit. It is not how BART says it works, and BART may already hold trains.</li>
+      <li>Station pairs are counted, never riders.</li></ul></div>
+  </section>;
 }
 
 function Setup({ feed, c, meets, lost }: { feed: Feed; c: Case; meets: boolean; lost: number }) {
   const v = feed.trips[c.late.trip].visits, at = name(feed, stationAt(feed, c.late)), first = c.late.seq === v[0][0];
-  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>,
-    starting at {at}{first ? ", its first stop" : ""}. {meets
-      ? <>At {name(feed, stationAt(feed, c.connection.to))} it meets {trainName(feed, c)}.</>
+  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>{first ? " from its first stop" : ` from ${at}`}. {meets
+      ? <>At {name(feed, stationAt(feed, c.connection.to))} it should meet {trainName(feed, c)}. How long should that train wait?</>
       : !lost && "Every journey that starts after the cutoff still has a way through."}</p>;
 }
 
@@ -160,8 +226,8 @@ function Names({ feed, group }: { feed: Feed; group: ReturnType<typeof groups>[n
   const list = (s: string) => group.others.filter(o => o.state === s).map(o => name(feed, o.station)).sort();
   const row = (s: string, title: string) => { const l = list(s); return l.length > 0 && <div class={s}><dt>{title} <b>{l.length}</b></dt><dd>{l.join(", ")}</dd></div>; };
   const who = name(feed, group.station);
-  const no = group.dir === "from" ? `Cannot be reached from ${who}` : `Cannot reach ${who}`;
-  return <dl class="names">{row("lost", no)}{row("new", `${no}, because of the hold`)}{row("back", group.dir === "from" ? `Back within reach of ${who}` : `Can reach ${who} again`)}</dl>;
+  const no = group.dir === "from" ? `Dark from ${who}` : `Cannot reach ${who}`;
+  return <dl class="names">{row("lost", no)}{row("new", `${no}, because of the hold`)}{row("back", group.dir === "from" ? `Lit again from ${who}` : `Can reach ${who} again`)}</dl>;
 }
 
 function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: Partial<Omit<Case, "connection">>) => void }) {
@@ -172,11 +238,12 @@ function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: 
   return <form class="picker" onSubmit={e => e.preventDefault()}>
     <label>Night of <input type="date" value={draft.date} min={range.min} max={range.max} required
       onChange={e => { const d = e.currentTarget; if (d.validity.valid && d.value) onPick({ date: d.value }); }} /></label>
-    <label class="wide">Late train <select value={late.trip} onChange={e => onPick({ late: { ...late, trip: e.currentTarget.value, seq: feed.trips[e.currentTarget.value].visits[0][0] } })}>
+    <label class="wide">Late train <select disabled={!trips.length} value={late.trip} onChange={e => onPick({ late: { ...late, trip: e.currentTarget.value, seq: feed.trips[e.currentTarget.value].visits[0][0] } })}>
+      {!trips.length && <option value={late.trip}>No trains this late</option>}
       {trips.map(t => <option key={t.id} value={t.id}>{clockTime(t.departs)} {name(feed, t.from)} to {name(feed, t.to)}</option>)}</select></label>
-    <label>Delay starts at <select value={late.seq} onChange={e => onPick({ late: { ...late, seq: +e.currentTarget.value } })}>
+    <label>Delay starts at <select disabled={!trips.length} value={late.seq} onChange={e => onPick({ late: { ...late, seq: +e.currentTarget.value } })}>
       {visits.slice(0, -1).map((v, i) => <option key={v[0]} value={v[0]}>{name(feed, feed.platforms[v[1]])}{i ? "" : " (first stop)"}</option>)}</select></label>
-    <label>Delay: {minutes} min <input type="range" min={1} max={15} value={minutes} onInput={e => setMinutes(+e.currentTarget.value)}
+    <label>Delay: {minutes} min <input type="range" disabled={!trips.length} min={1} max={15} value={minutes} onInput={e => setMinutes(+e.currentTarget.value)}
       onChange={e => onPick({ late: { ...late, minutes: +e.currentTarget.value } })} /></label>
   </form>;
 }
@@ -192,16 +259,16 @@ function Held({ feed, options, now, onPick }: { feed: Feed; options: NonNullable
 }
 
 const CUTOFFS = ["23:30", "23:45", "24:00", "24:05", "24:10", "24:15", "24:20", "24:30", "24:45"];
-function Details({ feed, answer, hold, verified, onVerify, onCutoff, onCopy, copied }: {
-  feed: Feed; answer: Answer; hold: number; verified?: string; onVerify: () => void; onCutoff: (e: string) => void; onCopy: () => void; copied: boolean;
+function Details({ feed, answer, hold, verified, onVerify, onCutoff }: {
+  feed: Feed; answer: Answer; hold: number; verified?: string; onVerify: () => void; onCutoff: (e: string) => void;
 }) {
   const { case: c, result: r } = answer, [h, m] = c.earliest.split(":").map(Number), now = at(r, hold);
   const cutoff = clockTime(h * 3600 + m * 60), list = (p: string[]) => p.map(x => x.split(">").map(s => name(feed, s)).join(" to ")).join("; ") || "None";
   return <section class="details">
     <h2>Check this answer</h2>
-    <div class="actions"><button onClick={onVerify}>Run it again on the whole timetable</button><button onClick={onCopy}>{copied ? "Link copied" : "Copy a link to this case"}</button>
+    <div class="actions"><button onClick={onVerify}>Run it again on the whole timetable</button>
       {verified && <span role="status">{verified}</span>}</div>
-    <details open><summary>What is counted</summary>
+    <details><summary>What is counted</summary>
       <p>Ordered station pairs, from one station to another, never riders. A pair is lost when no train or change of trains still makes the journey that night.
         Only journeys that start at <strong>{cutoff}</strong> or later by the timetable count.</p>
       <p>{r.scheduledReachable.toLocaleString("en-GB")} pairs have a journey after {cutoff} when every train is on time. With this delay, {r.delayedReachable.toLocaleString("en-GB")} do.</p>

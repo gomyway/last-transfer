@@ -23,6 +23,8 @@ npm test
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
 | `npm run crosscheck` | Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
 | `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
+| `npm run build && node scripts/screens.mjs OUT` | Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
+| `npm run build && node scripts/controls.mjs` | Uses the app by keyboard, presses every control, checks reduced motion |
 | `npm run build && npm run phone` | Times the app at phone speed and checks it in Chrome |
 
 ## How it works
@@ -40,14 +42,15 @@ npm test
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair: [assumptions](proof/cases/benefit.txt) |
-| First answer at phone speed | 1.3 s, median of 5 runs: [setting and limits](proof/cases/phone.json) |
+| First answer at phone speed | 1.4 s, median of 5 runs: [setting and limits](proof/cases/phone.json) |
 
 ## Limits
 
+- Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
 - It uses the published timetable, not live trains. The delays are examples. BART may already hold trains in practice.
 - It counts station pairs, never riders.
 - It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
-- Only journeys that start after a cutoff count: 12:05 a.m. by default, 12:10 a.m. in the third example. It can be changed under "What is counted".
+- Only journeys that start after a cutoff count: 12:05 a.m. in the first example, midnight in the second, 12:10 a.m. in the third. It can be changed under "What is counted".
 
 ## Data and licence
 

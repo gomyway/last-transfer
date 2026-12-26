@@ -8,14 +8,14 @@ export function Bars({ result, hold, best, onHold }: { result: Result; hold: num
   const all = [0, 1, 2, 3, 4, 5].map(m => at(result, m)), max = Math.max(1, ...all.map(a => a.cut));
   const h = (n: number) => `${(n / max) * 100}%`;
   return <fieldset class="bars">
-    <legend>Station pairs cut off, by length of hold</legend>
+    <legend>Station pairs left dark, by length of hold</legend>
     {all.map((a, m) => <label key={m} class={m === best ? "best" : ""}>
       <input type="radio" name="hold" checked={hold === m} onChange={() => onHold(m)}
-        aria-label={`${m ? `Hold ${m} minutes` : "No hold"}: ${a.cut} pairs cut off, ${a.fresh.length} of them because of the hold`} />
+        aria-label={`${m ? `Hold ${m} minutes` : "No hold"}: ${a.cut} pairs left dark, ${a.fresh.length} of them because of the hold`} />
       <span class="col"><b>{a.cut}</b><i class="fresh" style={{ height: h(a.fresh.length) }} /><i class="still" style={{ height: h(a.still.length) }} /></span>
       <span class="min">{m ? `${m} min` : "No hold"}</span>
     </label>)}
-    <p class="key"><span class="still">lost to the delay</span>{all.some(a => a.fresh.length) && <span class="fresh">lost to the hold</span>}</p>
+    <p class="key"><span class="still">dark from the delay</span>{all.some(a => a.fresh.length) && <span class="fresh">dark from the hold</span>}</p>
   </fieldset>;
 }
 
@@ -40,31 +40,47 @@ export function Change({ feed, c, result, hold }: { feed: Feed; c: Case; result:
   </figure>;
 }
 
-const U = 46, V = 38;
-const px = (s: string) => [SPOTS[s][0] * U, SPOTS[s][1] * V] as const;
+export const U = 46, V = 38;
+export const px = (s: string) => [SPOTS[s][0] * U, SPOTS[s][1] * V] as const;
+export const VIEW = { x: -46, y: -42, w: 17.9 * U + 60, h: 20.8 * V + 66 };
 const MAIN = new Set(["RICH", "ANTC", "DUBL", "BERY", "MLBR", "MCAR", "EMBR"]);
-export function Network({ feed, c, group, showHeld }: { feed: Feed; c: Case; group?: Group; showHeld: boolean }) {
-  const state = new Map(group?.others.map(o => [o.station, o.state]));
-  const run = (trip: string, seq: number) => feed.trips[trip].visits.filter(v => v[0] >= seq).map(v => px(feed.platforms[v[1]]).join(",")).join(" ");
-  const change = showHeld ? stationAt(feed, c.connection.to) : undefined;
-  const order = Object.keys(SPOTS).sort((a, b) => +state.has(a) - +state.has(b));
-  return <figure class="map">
-    <svg viewBox={`-46 -42 ${17.9 * U + 60} ${20.8 * V + 66}`} role="img" aria-label="Map of the stations. The same information is listed in words below it.">
-      {LINKS.map(([a, b]) => <line key={a + b} x1={px(a)[0]} y1={px(a)[1]} x2={px(b)[0]} y2={px(b)[1]} class="track" />)}
-      {showHeld && <polyline points={run(c.connection.to.trip, c.connection.to.seq)} class="held-run" />}
-      <polyline points={run(c.late.trip, c.late.seq)} class="late-run" />
-      {order.map(s => {
-        const [x, y] = px(s), st = state.get(s), here = s === group?.station, side = SPOTS[s][2];
+export type Lamp = "here" | "lit" | "lost" | "new" | "back" | "shut";
+/** A lamp is lit only if the engine finds a journey. "shut" had none even with every train on time. */
+export function lamps(group: Group, closed: string[] | undefined): (s: string) => Lamp {
+  const state = new Map(group.others.map(o => [o.station, o.state])), shut = new Set(closed);
+  return s => s === group.station ? "here" : state.get(s) ?? (!closed || shut.has(s) ? "shut" : "lit");
+}
+const DARK = new Set<Lamp>(["lost", "new", "shut"]);
+export const lampOff = (l: Lamp) => DARK.has(l);
+
+/** The network at night: one lamp per station. Without a group it is the unlit drawing used while loading or after an error. */
+export function Network({ feed, c, group, closed, showHeld }: { feed?: Feed; c?: Case; group?: Group; closed?: string[]; showHeld?: boolean }) {
+  const ready = feed && c && group, lamp = ready ? lamps(group, closed) : () => "shut" as Lamp;
+  const run = (trip: string, seq: number) => feed!.trips[trip].visits.filter(v => v[0] >= seq).map(v => px(feed!.platforms[v[1]]).join(",")).join(" ");
+  const change = ready && showHeld ? stationAt(feed, c.connection.to) : undefined, [ox, oy] = px(change ?? group?.station ?? "LAKE");
+  // Lamps change in order of distance from the change, so the light travels down the line.
+  const after = (s: string) => ({ transitionDelay: `${Math.round(Math.hypot(px(s)[0] - ox, px(s)[1] - oy) * .9)}ms` });
+  return <figure class={`map${ready ? "" : " unlit"}`}>
+    <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-label={ready ? "Map of the stations, lit or dark. The dark ones are listed in words below it." : "Map of the stations, all dark"}>
+      <defs><radialGradient id="glow"><stop offset="0" class="g0" /><stop offset=".35" class="g1" /><stop offset="1" class="g2" /></radialGradient></defs>
+      {LINKS.map(([a, b]) => <line key={a + b} x1={px(a)[0]} y1={px(a)[1]} x2={px(b)[0]} y2={px(b)[1]} class={`track${lampOff(lamp(a)) || lampOff(lamp(b)) ? "" : " on"}`} style={after(a)} />)}
+      {ready && showHeld && <polyline points={run(c.connection.to.trip, c.connection.to.seq)} class="held-run" />}
+      {ready && <polyline points={run(c.late.trip, c.late.seq)} class="late-run" />}
+      {Object.keys(SPOTS).map(s => {
+        const [x, y] = px(s), l = lamp(s), side = SPOTS[s][2];
         const gap = s === change ? 23 : 15, dx = side === "r" ? gap : side === "l" ? -gap : 0, dy = side === "t" ? -17 : side === "b" ? 32 : 5;
-        return <g key={s} class={`stop ${MAIN.has(s) ? "main " : ""}${here ? "here" : st ?? ""}`}>
+        return <g key={s} class={`stop ${MAIN.has(s) || s === change ? "main " : ""}${l}`} style={after(s)}>
+          <circle cx={x} cy={y} r="30" class="glow" />
           {s === change && <circle cx={x} cy={y} r="17" class="meet" />}
-          {here ? <rect x={x - 9} y={y - 9} width="18" height="18" rx="3" /> : <circle cx={x} cy={y} r={st ? 8.5 : 5} />}
-          {st === "new" && <path d={`M${x - 4} ${y - 4}l8 8m0 -8l-8 8`} />}
-          <text x={x + dx} y={y + dy} text-anchor={side === "r" ? "start" : side === "l" ? "end" : "middle"}>{name(feed, s)}</text>
+          {l === "here" ? <rect x={x - 9} y={y - 9} width="18" height="18" rx="3" /> : <circle cx={x} cy={y} r={l === "shut" ? 3.5 : 7.5} class="lamp" />}
+          {l === "new" && <path d={`M${x - 11} ${y - 11}l22 22m0 -22l-22 22`} />}
+          {feed && <text x={x + dx} y={y + dy} text-anchor={side === "r" ? "start" : side === "l" ? "end" : "middle"}>{name(feed, s)}</text>}
         </g>;
       })}
     </svg>
-    <figcaption><span class="k-late">late train</span>{showHeld && <><span class="k-held">held train</span><span class="k-meet">where they meet</span></>}
-      {group && <span class="k-here">{group.dir === "from" ? "starting" : "ending"} station</span>}<span class="k-lost">cut off</span><span class="k-back">back</span></figcaption>
+    {ready && <figcaption><span class="k-here">{group.dir === "from" ? "you start here" : "you end here"}</span><span class="k-lit">lit: still a way there</span>{group.others.some(o => o.state === "lost") && <span class="k-lost">dark: cut off</span>}
+      {group.others.some(o => o.state === "new") && <span class="k-new">dark because of the hold</span>}
+      {!!closed?.length && <span class="k-shut">no journey even on time</span>}
+      <span class="k-late">late train</span>{showHeld && <><span class="k-held">held train</span><span class="k-meet">where they meet</span></>}</figcaption>}
   </figure>;
 }

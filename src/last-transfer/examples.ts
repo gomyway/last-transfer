@@ -1,14 +1,14 @@
 import type { Case } from "./timetable.ts";
 
-const RICHMOND = "2061280", SATURDAY = "2027-01-23";
+// Inputs of three sealed scenarios. tests/last-transfer/app.test.ts checks each against its sealed answer.
 export const EXAMPLES: { id: string; label: string; note: string; case: Case }[] = [
   { id: "LT-02", label: "One minute too many", note: "Airport train, 7 min late", case: {
-    date: SATURDAY, earliest: "24:05", late: { trip: "2049692", seq: 0, minutes: 7 },
-    connection: { from: { trip: "2049692", seq: 1 }, to: { trip: RICHMOND, seq: 10 } } } },
+    date: "2027-01-23", earliest: "24:05", late: { trip: "2049692", seq: 0, minutes: 7 },
+    connection: { from: { trip: "2049692", seq: 1 }, to: { trip: "2061280", seq: 10 } } } },
   { id: "LT-10", label: "Less than you think", note: "Antioch train, 3 min late", case: {
-    date: SATURDAY, earliest: "24:05", late: { trip: "2061208", seq: 0, minutes: 3 },
-    connection: { from: { trip: "2061208", seq: 15 }, to: { trip: RICHMOND, seq: 14 } } } },
-  { id: "LT-07", label: "Too late to save", note: "Berryessa train, 11 min late", case: {
-    date: SATURDAY, earliest: "24:10", late: { trip: "2061338", seq: 0, minutes: 11 },
-    connection: { from: { trip: "2061338", seq: 13 }, to: { trip: "2061703", seq: 0 } } } },
+    date: "2027-05-24", earliest: "24:00", late: { trip: "2062489", seq: 4, minutes: 3 },
+    connection: { from: { trip: "2062489", seq: 15 }, to: { trip: "2062559", seq: 14 } } } },
+  { id: "LT-07", label: "The wrong train", note: "Berryessa train, 8 min late", case: {
+    date: "2027-06-25", earliest: "24:10", late: { trip: "2105845", seq: 2, minutes: 8 },
+    connection: { from: { trip: "2105845", seq: 13 }, to: { trip: "2106240", seq: 0 } } } },
 ];

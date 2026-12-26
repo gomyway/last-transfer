@@ -62,6 +62,12 @@ export function missedByHold(feed: Feed, c: Case, r: Result): Missed[] {
   return [...out.values()].filter(m => m.last);
 }
 
+/** Stations with no journey to or from this one even when every train is on time. The engine is asked pair by pair. */
+export function closedOnTime(feed: Feed, c: Case, station: string, dir: "from" | "to"): string[] {
+  return Object.keys(feed.stations).filter(s => s !== station &&
+    !analyze(feed, { ...scenario(c), holds: [1], od: dir === "from" ? [station, s] : [s, station] }).scheduledReachable);
+}
+
 export type State = "lost" | "back" | "new";
 export type Group = { station: string; dir: "from" | "to"; others: { station: string; state: State }[]; cut: number };
 export function at(r: Result, minutes: number) {
@@ -94,7 +100,7 @@ export function headline(feed: Feed, c: Case, r: Result): string {
   const b = best(r), last = isLastTrain(feed, c.date, c.connection.to);
   const train = last ? "the last train" : trainName(feed, c);
   if (b.kind === "unneeded") return "Nobody needs to hold a train.";
-  if (b.kind === "none") return "No hold saves these journeys.";
+  if (b.kind === "none") return "No hold brings these journeys back.";
   const next = r.holds.find(h => h.minutes === b.minutes + 1);
   const worse = !!next && next.rescued.length - next.newLosses.length < b.rescued - b.newLosses;
   if (b.kind === "all") {
