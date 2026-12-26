@@ -4,6 +4,8 @@ A train runs late near midnight. Which journeys are no longer possible that nigh
 
 Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back. A 4-minute hold cuts off 30 station pairs, 20 of which the delay alone had not touched.
 
+**Riding, not running it?** Under "Can I still get home?" put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
+
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
 ## Run it
@@ -25,12 +27,15 @@ npm test
 | `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
 | `npm run build && node scripts/screens.mjs OUT` | Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
 | `npm run build && node scripts/controls.mjs` | Uses the app by keyboard, presses every control, checks reduced motion |
+| `npm run build && node scripts/rider.mjs OUT` | Tries the rider's side with 22 inputs, good and bad, every control and both widths |
+| `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | Times the app at phone speed and checks it in Chrome |
 
 ## How it works
 
 - Everything is calculated in the browser, in a web worker. There is no backend, account, key or request per hold.
 - `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios.
+- `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. It runs in its own worker, started only when that part of the page comes near the screen.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
 
@@ -69,7 +74,9 @@ The checks of the zip are in [proof/hosting/](proof/hosting/README.md).
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
 - It uses the published timetable, not live trains. The delays are examples. BART may already hold trains in practice.
-- It counts station pairs, never riders.
+- It counts station pairs, never riders. We found no public count of riders on the last trains.
+- The rider's side covers journeys that start after 11:30 p.m., and assumes only the first train is late. Asking for a hold does not mean getting one.
+- The timetable runs from 11 January to 8 August 2027.
 - It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
 - Only journeys that start after a cutoff count: 12:05 a.m. in the first example, midnight in the second, 12:10 a.m. in the third. It can be changed under "What is counted".
 

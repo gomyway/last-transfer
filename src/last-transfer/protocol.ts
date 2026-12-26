@@ -2,16 +2,18 @@
 import type { Feed } from "./engine.ts";
 import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, search, solve } from "./answer.ts";
 import { type Case, type Connection, anyChange } from "./timetable.ts";
+import { type Ask, type Ride, more, ride } from "./rider.ts";
 
 export type Job =
   | { kind: "solve"; case: Case; options?: boolean }
   | { kind: "find"; case: Omit<Case, "connection"> }
   | { kind: "verify"; case: Case }
-  | { kind: "closed"; case: Case; station: string; dir: "from" | "to" };
+  | { kind: "closed"; case: Case; station: string; dir: "from" | "to" }
+  | { kind: "ride"; ask: Ask };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
 export type Request = { id: number; job: Job };
 export type Reply = { id: number } & (
-  { closed: string[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
+  { ride: Ride | null } | { closed: string[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 
@@ -41,6 +43,14 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
         answer.options = tried.map(listed);
       }
       return env.reply({ id, answer });
+    }
+    if (job.kind === "ride") {
+      const r = ride(feed, job.ask);
+      env.reply({ id, ride: r ?? null });
+      if (!r) return;
+      await env.pause();
+      if (env.latest() === id) env.reply({ id, ride: { ...r, more: more(feed, r) } });
+      return;
     }
     if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
     if (job.kind === "verify") {

@@ -80,6 +80,23 @@ h1 { font-weight: 800; font-size: clamp(2.3rem, 4.1vw, 3.5rem); line-height: 1.0
 .names { font-size: .97rem; display: grid; gap: 10px; } .names:empty { display: none; } .names dt { font-weight: 700; } .names dd { color: var(--soft); } .names .new dt { color: var(--tail); } .names .back dt { color: var(--lamp); }
 .why { max-width: 36em; }
 h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; } h3 { font-size: 1.05rem; }
+.toride { margin-left: auto; font-weight: 600; }
+.ride { border-top: 1px solid var(--edge); padding: 44px 0; } .ride h2 { scroll-margin-top: 20px; } .ride h2:focus { outline: none; } .stray { margin-bottom: 16px; color: var(--lamp); } .intro { margin: 6px 0 20px; color: var(--soft); }
+.ride a, .link { color: #8fc2ff; } .link { background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+.journey { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto minmax(0, 1.5fr); gap: 16px 18px; } .journey label { display: grid; gap: 4px; align-content: start; font-size: .92rem; font-weight: 600; }
+.journey select { width: 100%; font-weight: 400; text-overflow: ellipsis; } .journey input[type="date"] { font-weight: 400; }
+.howlate { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 420px) auto; gap: 0 28px; align-items: center; } .howlate > label, .howlate > input, .ticks { grid-column: 1; }
+.howlate > input { padding: 0; } .ticks { width: 100%; display: block; } .limit { grid-column: 2; grid-row: 3; font-weight: 500; }
+.ticks circle { fill: none; stroke: var(--dark); stroke-width: 1.6; } .ticks .lit { fill: var(--lamp); stroke: var(--lamp); } .ticks .out { stroke: var(--tail); }
+.reply { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 64px; margin-top: 30px; } .reply.busy { opacity: .6; }
+.reply h3 { font-size: 1.75rem; line-height: 1.15; text-wrap: balance; } .cando h3 { font-size: 1.3rem; } .reply h4 { margin: 0 0 4px; font-size: 1.05rem; }
+.line { list-style: none; margin: 20px 0 14px; padding: 0; } .line li { position: relative; display: grid; padding: 0 0 22px 34px; }
+.line li::before { content: ""; position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--lamp); background: var(--lamp); z-index: 1; }
+.line li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 18px; bottom: -4px; width: 2px; background: var(--lamp); }
+.line .out::before { border-color: var(--dark); background: var(--night); } .line .out:not(:last-child)::after { background: none; border-left: 2px dashed var(--dark); }
+.line span { color: var(--soft); } .line .miss { color: var(--tail); font-weight: 600; }
+.act { padding: 16px 0 0; } .act > p { max-width: 36em; } .cando blockquote { margin: 10px 0 8px; padding: 12px 14px; background: var(--wall); border-radius: 4px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; }
+.links, .who { margin-top: 20px; color: var(--soft); max-width: 44em; } .who { font-size: .92rem; }
 .keep, .dana, .details { border-top: 1px solid var(--edge); padding: 44px 0; }
 .keep { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 13fr); gap: 24px 48px; align-items: center; }
 .keep p { margin-top: 12px; max-width: 32em; color: var(--soft); } .keep canvas { width: 100%; height: auto; display: block; border: 1px solid var(--edge); }
@@ -104,6 +121,8 @@ noscript { display: block; padding: 40px 0; font-size: 1.2rem; }
   .primary { width: 100%; min-height: 48px; } .picture { margin-top: 14px; } .seen { min-height: 0; } .bars legend { padding-bottom: 2px; } .key { padding-top: 4px; }
   .map svg { max-height: none; }
   .map text { font-size: 27px; stroke-width: 7px; } .stop:not(.main, .here) text { display: none; } .lamp { r: 9px; } .shut .lamp { r: 5px; }
+  .toride { padding: 5px 10px; font-size: .9rem; } .toride span { display: none; } header { flex-wrap: nowrap; } .ride { padding: 32px 0; } .journey { grid-template-columns: minmax(0, 1fr); gap: 12px; } .howlate { display: block; } .reply { display: block; } .cando { margin-top: 26px; }
+  .cando blockquote { grid-template-columns: 1fr; } .cando blockquote button { justify-self: start; }
   .keep, .dana { display: block; padding: 32px 0; } .keep canvas { margin-top: 12px; } .assume { margin-top: 26px; } .details { padding: 32px 0; }
   footer { padding: 6px 18px; margin: 0 -18px; font-size: .82rem; line-height: 1.35; }
 }

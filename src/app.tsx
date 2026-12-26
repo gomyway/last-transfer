@@ -7,6 +7,7 @@ import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
 import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, stationAt, vantage, visitAt } from "./last-transfer/timetable.ts";
 import { BENEFIT } from "./benefit.ts";
 import { Keep } from "./card.tsx";
+import { Rider } from "./rider.tsx";
 import { Bars, Change, Network } from "./pictures.tsx";
 
 const OWN = "own";
@@ -54,7 +55,7 @@ export function App() {
     const worker = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
     worker.onerror = () => { setBusy(false); setError("The calculation could not start in this browser."); };
     ask.current = client(worker, (r: Reply) => {
-      if ("closed" in r) return;
+      if ("closed" in r || "ride" in r) return;
       if ("progress" in r) return setProgress(r.progress);
       if ("verified" in r) return setVerified(r.verified.same
         ? `Same answer from all ${r.verified.trips.toLocaleString("en-GB")} trips in the timetable.` : "The whole timetable gives a different answer. Please report this case.");
@@ -66,7 +67,8 @@ export function App() {
     send({ kind: "solve", case: draft, options: tab === OWN });
     return () => worker.terminate();
   }, []);
-  useEffect(() => { if (answer && !busy) history.replaceState(null, "", toHash(answer.case, hold)); }, [answer, hold, busy]);
+  // A rider's link stays in the address until the visitor changes something at the desk.
+  useEffect(() => { if (answer && !busy && !(location.hash.startsWith("#ride") && tab === EXAMPLES[0].id && !hold)) history.replaceState(null, "", toHash(answer.case, hold)); }, [answer, hold, busy]);
 
   const example = (id: string) => {
     const e = EXAMPLES.find(x => x.id === id)!;
@@ -133,6 +135,7 @@ export function App() {
     <header>
       <p class="brand"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M8 10h28" /><circle cx="8" cy="10" r="6" class="on" /><circle cx="36" cy="10" r="6" /></svg>Last Transfer</p>
       <p class="tag">Late at night, one late train can put stations out of reach. See how long to hold the train it meets.</p>
+      <button class="toride" onClick={() => { const e = document.querySelector<HTMLElement>("#ride-title"); e?.scrollIntoView({ block: "start" }); e?.focus({ preventScroll: true }); }}><span>Riding? </span>Can I get home?</button>
     </header>
     <nav aria-label="Nights to try">
       {EXAMPLES.map(e => <button key={e.id} aria-pressed={tab === e.id} onClick={() => example(e.id)}><b>{e.label}</b><span>{e.note}</span></button>)}
@@ -181,6 +184,7 @@ export function App() {
         </section>
       </>}
     </main>
+    <Rider feed={feed} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />
     {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     <Dana />
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
@@ -273,7 +277,7 @@ function Details({ feed, answer, hold, verified, onVerify, onCutoff }: {
         Only journeys that start at <strong>{cutoff}</strong> or later by the timetable count.</p>
       <p>{r.scheduledReachable.toLocaleString("en-GB")} pairs have a journey after {cutoff} when every train is on time. With this delay, {r.delayedReachable.toLocaleString("en-GB")} do.</p>
       <label>Count journeys from <select value={c.earliest} onChange={e => onCutoff(e.currentTarget.value)}>
-        {CUTOFFS.map(t => { const [a, b] = t.split(":").map(Number); return <option value={t}>{clockTime(a * 3600 + b * 60)}</option>; })}</select></label></details>
+        {[...new Set([...CUTOFFS, c.earliest])].sort().map(t => { const [a, b] = t.split(":").map(Number); return <option value={t}>{clockTime(a * 3600 + b * 60)}</option>; })}</select></label></details>
     <details><summary>Rules the calculation follows</summary>
       <p>Changing on the same platform needs no time. Another platform needs 1 minute, or longer where the timetable says so: 4 minutes between the airport train and the main platforms at Coliseum. Every route that night is allowed, not only the change shown.</p>
       <p>The delay stays the same to the end of the late train's run. The held train leaves the hold station late and stays that late to the end of its run. Trains do not make up time.</p></details>
