@@ -1,0 +1,157 @@
+{
+ "at": "2026-12-26T08:24:52.417Z",
+ "url": "http://localhost:4400/",
+ "passed": 34,
+ "failed": 0,
+ "visit_bytes_uncompressed": {
+  "files": [
+   "/",
+   "/data/bart-v72-evening.json",
+   "/assets/style-CsOHkh7B.css",
+   "/assets/index-BhAGkUTw.js",
+   "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
+   "/assets/worker-DxoHGCBI.js",
+   "/icon.svg"
+  ],
+  "first_answer": 206878,
+  "with_whole_timetable": 1343508
+ },
+ "checks": [
+  {
+   "name": "390: The headline says no hold is needed.",
+   "ok": true
+  },
+  {
+   "name": "390: The headline names the hold.",
+   "ok": true
+  },
+  {
+   "name": "390: All 35 stations are back.",
+   "ok": true
+  },
+  {
+   "name": "390: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "390: the whole timetable gives the same answer",
+   "ok": true
+  },
+  {
+   "name": "390: console is clean and nothing comes from another site",
+   "ok": true
+  },
+  {
+   "name": "390: an unknown address answers 404 with the error page",
+   "ok": true
+  },
+  {
+   "name": "390: its link leads to the app",
+   "ok": true
+  },
+  {
+   "name": "1280: The headline says no hold is needed.",
+   "ok": true
+  },
+  {
+   "name": "1280: The headline names the hold.",
+   "ok": true
+  },
+  {
+   "name": "1280: All 35 stations are back.",
+   "ok": true
+  },
+  {
+   "name": "1280: no sideways scroll",
+   "ok": true
+  },
+  {
+   "name": "1280: the whole timetable gives the same answer",
+   "ok": true
+  },
+  {
+   "name": "1280: console is clean and nothing comes from another site",
+   "ok": true
+  },
+  {
+   "name": "1280: an unknown address answers 404 with the error page",
+   "ok": true
+  },
+  {
+   "name": "1280: its link leads to the app",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /404.html",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /customHttp.yml",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /icon.svg",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /index.html",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/index-BhAGkUTw.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/style-CsOHkh7B.css",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/worker-DxoHGCBI.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/SOURCE.md",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/bart-v72-evening.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/bart-v72.json",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /no/such/page",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /data/bart-v72-evening.json",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/index-BhAGkUTw.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/style-CsOHkh7B.css",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/worker-DxoHGCBI.js",
+   "ok": true
+  }
+ ]
+}

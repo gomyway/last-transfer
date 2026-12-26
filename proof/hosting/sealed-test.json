@@ -1,0 +1,2096 @@
+{
+ "at": "2026-12-26T08:26:43.829Z",
+ "scenarios": 12,
+ "sealed_passed": 168,
+ "sealed_total": 168,
+ "in_browser_passed": 112,
+ "in_browser_total": 112,
+ "worker_file": "assets/worker-DxoHGCBI.js",
+ "worker_sha256": "1e2a080e6b92c458089e2b6d84a6e5c0724fd5c0321106d46f47b5022c49110f",
+ "timetable_sha256": "86d05c8b4cb0193fe13222e6d43eaac30c595b4e4a6acf3f55ae0cf5ea9c89ad",
+ "scenarios_sha256": "1f2fd4cdff5ba19cf6b4cf643fc079c89ddd6c1da41cecadc14272c5d8146aab",
+ "answers_sha256": "1c83121c2617ba8cf50f855e63b4a6495a10b24ab48c3dafdafc1890bed4e9d0",
+ "note": "Lists of station pairs are given as a count and the SHA-256 of the sorted list; the comparison was made on the full lists. in_browser is left out where the page's worker cannot be asked the sealed question.",
+ "record": [
+  {
+   "scenario": "LT-01",
+   "field": "baseline_pairs",
+   "expected": 2393,
+   "got": 2393,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "lost",
+   "expected": {
+    "pairs": 44,
+    "sha256": "0f84b929cf5ed2d869d15b43169fc6adb684a1a3a5e2eb3002cdee1d0eab2475"
+   },
+   "got": {
+    "pairs": 44,
+    "sha256": "0f84b929cf5ed2d869d15b43169fc6adb684a1a3a5e2eb3002cdee1d0eab2475"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "least_hold_for_named_transfer",
+   "expected": 2,
+   "got": 2,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "got": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "got": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "got": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "got": {
+    "pairs": 26,
+    "sha256": "80cc25453c846ca0d01173cc2ccd8e54c7d5b5cdc91d689309dead40de446040"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "19ac333f67e63d3cda03966b2f69bc903b5daeba8345aef3eec8c208214253fe"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-01",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": "none",
+   "got": "none",
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "baseline_pairs",
+   "expected": 1936,
+   "got": 1936,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "lost",
+   "expected": {
+    "pairs": 35,
+    "sha256": "02889e7e193402ff9cddb4aae8fca9b2af2b30350845c3475a71c5e52b757995"
+   },
+   "got": {
+    "pairs": 35,
+    "sha256": "02889e7e193402ff9cddb4aae8fca9b2af2b30350845c3475a71c5e52b757995"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "least_hold_for_named_transfer",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 35,
+    "sha256": "02889e7e193402ff9cddb4aae8fca9b2af2b30350845c3475a71c5e52b757995"
+   },
+   "got": {
+    "pairs": 35,
+    "sha256": "02889e7e193402ff9cddb4aae8fca9b2af2b30350845c3475a71c5e52b757995"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 25,
+    "sha256": "fcbf024f44c3a841007cfad2de58dc6540d4cb751435a0d368d3a104b24180ac"
+   },
+   "got": {
+    "pairs": 25,
+    "sha256": "fcbf024f44c3a841007cfad2de58dc6540d4cb751435a0d368d3a104b24180ac"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 20,
+    "sha256": "48b7b403ac243170032f47bc7c2bcceb97aee71531f1dbbf6c38656ab3c8c899"
+   },
+   "got": {
+    "pairs": 20,
+    "sha256": "48b7b403ac243170032f47bc7c2bcceb97aee71531f1dbbf6c38656ab3c8c899"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 25,
+    "sha256": "fcbf024f44c3a841007cfad2de58dc6540d4cb751435a0d368d3a104b24180ac"
+   },
+   "got": {
+    "pairs": 25,
+    "sha256": "fcbf024f44c3a841007cfad2de58dc6540d4cb751435a0d368d3a104b24180ac"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 20,
+    "sha256": "48b7b403ac243170032f47bc7c2bcceb97aee71531f1dbbf6c38656ab3c8c899"
+   },
+   "got": {
+    "pairs": 20,
+    "sha256": "48b7b403ac243170032f47bc7c2bcceb97aee71531f1dbbf6c38656ab3c8c899"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-02",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "baseline_pairs",
+   "expected": 1446,
+   "got": 1446,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "least_hold_for_named_transfer",
+   "expected": 0,
+   "got": 0,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-03",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 0,
+   "got": 0,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "baseline_pairs",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "least_hold_for_named_transfer",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "1594f3a5508783817d90cfe70434eeec15198fd0181d7e5d3f7401faabf208a7"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-04",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "baseline_pairs",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "least_hold_for_named_transfer",
+   "expected": 4,
+   "got": 4,
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "25ee012eab623e49453e423168070083a6fee27a167059da069eb629d7965d85"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-05",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 4,
+   "got": 4,
+   "pass": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "baseline_pairs",
+   "expected": 2033,
+   "got": 2033,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "lost",
+   "expected": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "got": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "least_hold_for_named_transfer",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "got": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "got": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "got": {
+    "pairs": 6,
+    "sha256": "2028a98d9b3e404b1d9916891d455a75ffeb0f39ecd16dabc9b26807672317d1"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-06",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "baseline_pairs",
+   "expected": 1842,
+   "got": 1842,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "lost",
+   "expected": {
+    "pairs": 116,
+    "sha256": "7c3a5c5e952e91fab863f9b4965605de201ccae89f89b397a7d65b809366a601"
+   },
+   "got": {
+    "pairs": 116,
+    "sha256": "7c3a5c5e952e91fab863f9b4965605de201ccae89f89b397a7d65b809366a601"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "least_hold_for_named_transfer",
+   "expected": "none",
+   "got": "none",
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-07",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": "none",
+   "got": "none",
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "baseline_pairs",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "3e23471b4e685b144d7971208952082a3f7db4c5f466af0a56a58da38b9fe27f"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "3e23471b4e685b144d7971208952082a3f7db4c5f466af0a56a58da38b9fe27f"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "least_hold_for_named_transfer",
+   "expected": "none",
+   "got": "none",
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-08",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": "none",
+   "got": "none",
+   "pass": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "baseline_pairs",
+   "expected": 2450,
+   "got": 2450,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "least_hold_for_named_transfer",
+   "expected": 0,
+   "got": 0,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-09",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 0,
+   "got": 0,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "baseline_pairs",
+   "expected": 2033,
+   "got": 2033,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "lost",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "least_hold_for_named_transfer",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "got": {
+    "pairs": 12,
+    "sha256": "6a3ac350dc4a3624d81c3cb457b4fdcc97155de334a0fb7caec1dde6d4c31cb4"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-10",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 1,
+   "got": 1,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "baseline_pairs",
+   "expected": 2444,
+   "got": 2444,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "lost",
+   "expected": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "got": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "least_hold_for_named_transfer",
+   "expected": 3,
+   "got": 3,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "got": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "got": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "got": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "got": {
+    "pairs": 3,
+    "sha256": "17d258ba92f2b5ecad25d1520b0d9a5717914cabc52c1bf9be73cbc582565c4e"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-11",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 2,
+   "got": 2,
+   "pass": true,
+   "in_browser": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "baseline_pairs",
+   "expected": 1,
+   "got": 1,
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "least_hold_for_named_transfer",
+   "expected": 3,
+   "got": 3,
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.1.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.1.newly_lost",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.2.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.2.newly_lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.3.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.3.newly_lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.4.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.4.newly_lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.5.rescued",
+   "expected": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "got": {
+    "pairs": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "holds.5.newly_lost",
+   "expected": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "got": {
+    "pairs": 1,
+    "sha256": "7ff60aa4aa53587fb66574eab4cadea402c40587f7cb61a9787ca6ebeb53379f"
+   },
+   "pass": true
+  },
+  {
+   "scenario": "LT-12",
+   "field": "least_hold_restoring_all_without_new_losses",
+   "expected": 0,
+   "got": 0,
+   "pass": true
+  }
+ ]
+}
