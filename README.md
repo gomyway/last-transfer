@@ -84,7 +84,7 @@ The checks of the zip are in [proof/hosting/](proof/hosting/README.md).
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
-| First answer at phone speed | 1.6 s, median of 5 runs on a busy machine: [setting and limits](proof/hosting/phone.json) |
+| First answer at phone speed | 1.4 s, median of 5 runs: [setting and limits](proof/hosting/phone.json) |
 
 ## Limits
 

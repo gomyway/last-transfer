@@ -1,13 +1,13 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26 on our own machine from a new clone of commit `bc32cb0d7871160a55cf2fd6253d606aa87d8567` with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. The version before this one (commit 12c7ce7) was uploaded on 2026-12-26.
+Built and tested 2026-12-26 on our own machine from a new clone of the commit "Let the visitor set how long the last trains wait at MacArthur" with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. An older version was uploaded on 2026-12-26.
 
-- Zip 294,385 bytes, SHA-256 `40e5387b0f133b66d2aac6c468031a23249771e5395fe3940c6d876713ecc04c`; two builds gave the same zip.
+- Zip 297,574 bytes, SHA-256 `ea48dffb6887467205ef25d0c37abbbde6bb4513707cd8f2f48610b46c648f7b`; two builds gave the same zip.
 - Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
-- Unit tests 27 of 27. Site checks 40 of 40. Keyboard and controls 24 of 24, three runs in a row. 28 screens at 390 and 1280 pixels, none with a problem.
-- Rider's side in Chrome: 41 of 41 checks, 22 of them inputs, bad ones included. Desk: 21 of 21, 20 of them inputs.
-- First answer at phone speed: 1.6 s, median of 5 (1,443 to 1,667 ms), while the machine was busy with other work. The old build gave 1.4 s.
-- One check failed at first: "save picture", in a run where the machine was slow and the check waited only 0.7 s. The check now waits up to 4.7 s. The app was not changed for it.
+- Sealed wait test (MacArthur): 1,920 of 1,920 fields; 1,600 of 1,600 again inside Chrome. The answers came from the second route finder and were committed before the engine had the rule.
+- Unit tests 32 of 32. Site checks 40 of 40. Keyboard and controls 26 of 26. 32 screens at 390 and 1280 pixels, none with a problem (the "timetable failed" screens log the failed download on purpose).
+- Rider's side in Chrome: 41 of 41 checks. Desk: 21 of 21. Phone 10 of 10.
+- First answer at phone speed: 1.4 s, median of 5 (1,403 to 1,449 ms).
 
 Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png).
 

@@ -1,22 +1,22 @@
 {
- "at": "2026-12-26T10:06:10.496Z",
+ "at": "2026-12-26T10:46:11.731Z",
  "url": "http://localhost:4400/",
  "passed": 40,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
-   "/assets/style-pnIFRgwK.css",
+   "/assets/style-CRc_ehdx.css",
    "/data/bart-v72-evening.json",
-   "/assets/index-D9axVgq4.js",
+   "/assets/index-BW1w5_Rr.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
-   "/assets/worker-BvPdIoMp.js",
    "/icon.svg",
+   "/assets/worker-DpYLnKHe.js",
    "/assets/rider-D6knHBLo.css",
-   "/assets/rider-BKd6mCop.js"
+   "/assets/rider-BlexF9ht.js"
   ],
-  "first_answer": 221869,
-  "with_whole_timetable": 1358499
+  "first_answer": 229765,
+  "with_whole_timetable": 1366395
  },
  "checks": [
   {
@@ -100,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-D9axVgq4.js",
+   "name": "same bytes: /assets/index-BW1w5_Rr.js",
    "ok": true
   },
   {
@@ -108,11 +108,11 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-uGMGuzSI.js",
+   "name": "same bytes: /assets/ride-worker-CNNtYhkj.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-BKd6mCop.js",
+   "name": "same bytes: /assets/rider-BlexF9ht.js",
    "ok": true
   },
   {
@@ -120,11 +120,11 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/style-pnIFRgwK.css",
+   "name": "same bytes: /assets/style-CRc_ehdx.css",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/worker-BvPdIoMp.js",
+   "name": "same bytes: /assets/worker-DpYLnKHe.js",
    "ok": true
   },
   {
@@ -152,7 +152,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-D9axVgq4.js",
+   "name": "headers as in customHttp.yml: /assets/index-BW1w5_Rr.js",
    "ok": true
   },
   {
@@ -160,11 +160,11 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-uGMGuzSI.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-CNNtYhkj.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-BKd6mCop.js",
+   "name": "headers as in customHttp.yml: /assets/rider-BlexF9ht.js",
    "ok": true
   },
   {
@@ -172,11 +172,11 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/style-pnIFRgwK.css",
+   "name": "headers as in customHttp.yml: /assets/style-CRc_ehdx.css",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/worker-BvPdIoMp.js",
+   "name": "headers as in customHttp.yml: /assets/worker-DpYLnKHe.js",
    "ok": true
   }
  ]

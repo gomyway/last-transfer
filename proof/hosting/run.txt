@@ -1,42 +1,42 @@
-2026-12-26T10:05:32Z
-bc32cb0d7871160a55cf2fd6253d606aa87d8567
+2026-12-26T10:44:57Z
+f479f06794ca4ba065ad7045ca044851780a21ac
   run `npm fund` for details
 
 found 0 vulnerabilities
-dist/assets/worker-BvPdIoMp.js                          9.71 kB
-dist/assets/ride-worker-uGMGuzSI.js                    10.87 kB
+dist/assets/worker-DpYLnKHe.js                         11.31 kB
+dist/assets/ride-worker-CNNtYhkj.js                    12.17 kB
 dist/assets/overpass-latin-wght-normal-CNJNDkcF.woff2  38.28 kB
 dist/assets/rider-D6knHBLo.css                          2.45 kB │ gzip:  0.99 kB
-dist/assets/style-pnIFRgwK.css                         11.21 kB │ gzip:  3.53 kB
-dist/assets/rider-BKd6mCop.js                           9.65 kB │ gzip:  4.18 kB
-dist/assets/index-D9axVgq4.js                          49.79 kB │ gzip: 20.03 kB
+dist/assets/style-CRc_ehdx.css                         12.37 kB │ gzip:  3.79 kB
+dist/assets/rider-BlexF9ht.js                          10.20 kB │ gzip:  4.41 kB
+dist/assets/index-BW1w5_Rr.js                          54.37 kB │ gzip: 21.62 kB
 
-[32m✓ built in 192ms[39m
-2026-12-26T10:05:36Z
+[32m✓ built in 116ms[39m
+2026-12-26T10:45:17Z
 14 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
-74c37c9198a8531e4ad9ffc48f2a660c9ccf04050e75a497442c233bd3f0ec4b 990 404.html
-991fb35163239383a77fb85bbff430a6807c5562fbfea1414bc4c24b3f183fc4 49792 assets/index-D9axVgq4.js
+9f6cc0ba770538d7cc0a6d97bc4486d91b016895bdf9118d512b351d3cc9ba35 990 404.html
+efc800113620babe570b14d1aa7d2c297d5f9bf3abd3a6c7b75c3e29201e8f6a 54375 assets/index-BW1w5_Rr.js
 7b9ece4ab921edce88af63e4e1625e7a277c4fad4ceb526c03dbed8544acb7d6 38280 assets/overpass-latin-wght-normal-CNJNDkcF.woff2
-5b88cfb96ad498ff90f7912ac8f8e78bab61a877085ef0a84d308093985ed08b 10873 assets/ride-worker-uGMGuzSI.js
-3eb6239ae0636fb2b31eddd25148fcba52133cd76e2c2bedd5bac7a7ec3f91fe 9656 assets/rider-BKd6mCop.js
+2e2bd2b72c92b28dbeee8576360a8ca0c03e3dc41352888ebeb4d898638a29c7 12179 assets/ride-worker-CNNtYhkj.js
+62cc5d266a9337bffe2d766eac2cdf53f23566879ad3f3ce0c9916851dd902fb 10203 assets/rider-BlexF9ht.js
 ada2568a9e3c38ba856dd8384928c23ee92aa35bba5927ba747546b9cc6d1554 2450 assets/rider-D6knHBLo.css
-8c23b80fc5902aa1dc3efb72f4f61c316f3bb769302884c5b364969ebfa20efb 11214 assets/style-pnIFRgwK.css
-cfc2130eb988f15515fc8e052b054d512142a436f5fafa2604dbab368dbe9177 9714 assets/worker-BvPdIoMp.js
+4cea40706fdf77b0bf870c21ad3a28551933c3520d4948d66cbe8d2a7554fc5d 12375 assets/style-CRc_ehdx.css
+cbe01974ab76c0325d16d47f933e7b8aac11ffd8cade58f291811f1ca5f44c99 11319 assets/worker-DpYLnKHe.js
 f9eb35ab1f763d530665d7a0d01fe06e876c246671edc428ba33d15eaa9d7fd8 978 customHttp.yml
 c44a6e8cee9411313e4410ac0f8085912b9d2b291940f6a345cb0a84c0a1536f 1323 data/SOURCE.md
 9943c5347ff998b650156a4f95144c220e6671e38011a582e8692d53baee2e2e 99250 data/bart-v72-evening.json
 86d05c8b4cb0193fe13222e6d43eaac30c595b4e4a6acf3f55ae0cf5ea9c89ad 1136630 data/bart-v72.json
 2f82cdf54541226bb946d52ed5f5878acc4b1847456442eb5da033cb89ef418d 304 icon.svg
-f178acb801bdea4098b9a22f616d6a5b7310aeeb2e3b5ab95bbc416c239d34ee 1209 index.html
-zip 40e5387b0f133b66d2aac6c468031a23249771e5395fe3940c6d876713ecc04c 294385 bytes
+a537bf31903560562198d4868587513a17ba6ce8a0e5199747e1825e6721a862 1209 index.html
+zip ea48dffb6887467205ef25d0c37abbbde6bb4513707cd8f2f48610b46c648f7b 297574 bytes
 second build gives the same zip
 unpacked zip equals dist
-eab5aec24782c1b092f6bcab8eb4edad288441f88980dc74f57d4519342eb2b5
+d664c2cae11cdf6b54a55da57c71eee721986577cc349c5dec657048ecaeb1c9
 eab5aec24782c1b092f6bcab8eb4edad288441f88980dc74f57d4519342eb2b5
 engine.ts: OK
 typecheck ok
-# tests 27
-# pass 27
+# tests 32
+# pass 32
 # fail 0
 http://localhost:4400/
 ok   390: The headline says no hold is needed. 
@@ -59,37 +59,36 @@ ok   same bytes: /404.html
 ok   same bytes: /customHttp.yml 
 ok   same bytes: /icon.svg 
 ok   same bytes: /index.html 
-ok   same bytes: /assets/index-D9axVgq4.js 
+ok   same bytes: /assets/index-BW1w5_Rr.js 
 ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   same bytes: /assets/ride-worker-uGMGuzSI.js 
-ok   same bytes: /assets/rider-BKd6mCop.js 
+ok   same bytes: /assets/ride-worker-CNNtYhkj.js 
+ok   same bytes: /assets/rider-BlexF9ht.js 
 ok   same bytes: /assets/rider-D6knHBLo.css 
-ok   same bytes: /assets/style-pnIFRgwK.css 
-ok   same bytes: /assets/worker-BvPdIoMp.js 
+ok   same bytes: /assets/style-CRc_ehdx.css 
+ok   same bytes: /assets/worker-DpYLnKHe.js 
 ok   same bytes: /data/SOURCE.md 
 ok   same bytes: /data/bart-v72-evening.json 
 ok   same bytes: /data/bart-v72.json 
 ok   headers as in customHttp.yml: / 
 ok   headers as in customHttp.yml: /no/such/page 
 ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
-ok   headers as in customHttp.yml: /assets/index-D9axVgq4.js 
+ok   headers as in customHttp.yml: /assets/index-BW1w5_Rr.js 
 ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   headers as in customHttp.yml: /assets/ride-worker-uGMGuzSI.js 
-ok   headers as in customHttp.yml: /assets/rider-BKd6mCop.js 
+ok   headers as in customHttp.yml: /assets/ride-worker-CNNtYhkj.js 
+ok   headers as in customHttp.yml: /assets/rider-BlexF9ht.js 
 ok   headers as in customHttp.yml: /assets/rider-D6knHBLo.css 
-ok   headers as in customHttp.yml: /assets/style-pnIFRgwK.css 
-ok   headers as in customHttp.yml: /assets/worker-BvPdIoMp.js 
-40 of 40 pass {"files":["/","/assets/style-pnIFRgwK.css","/data/bart-v72-evening.json","/assets/index-D9axVgq4.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/worker-BvPdIoMp.js","/icon.svg","/assets/rider-D6knHBLo.css","/assets/rider-BKd6mCop.js"],"first_answer":221869,"with_whole_timetable":1358499}
-CONTROLS FAILED
-23
-FAIL does something: save picture 
-28
+ok   headers as in customHttp.yml: /assets/style-CRc_ehdx.css 
+ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
+40 of 40 pass {"files":["/","/assets/style-CRc_ehdx.css","/data/bart-v72-evening.json","/assets/index-BW1w5_Rr.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-DpYLnKHe.js","/assets/rider-D6knHBLo.css","/assets/rider-BlexF9ht.js"],"first_answer":229765,"with_whole_timetable":1366395}
+26
+no control fails
+32
 390 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 1280 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
-phone 10 of 10 {"firstAnswer":1605,"workerMs":28,"tapToHold3":42,"ownSearch":305} [1667,1584,1443,1605,1677] 209459 0
+phone 10 of 10 {"firstAnswer":1421,"workerMs":13,"tapToHold3":36,"ownSearch":143} [1449,1426,1406,1403,1421] 229461 0
 41
 no rider check fails
 21
-sealed 168/168; in the browser 112/112
-2026-12-26T10:08:38Z
+sealed 168/168; in the browser 112/112; wait test 1920/1920, in the browser 1600/1600
+2026-12-26T10:48:56Z
 ALL DONE

@@ -31,7 +31,7 @@ ok     the link opens the same journey | #ride/2027-01-23/OAKL/DBRK/2049692/7
 ok   does something: the earlier train | 
 ok     the earlier train still gets there | Yes, and at the time you planned.
 ok   choosing the last train again | No. You miss the last Richmond train by 3 minutes.
-ok   the desk opens on this hold | Hold the last train 3 minutes. Not 4.
+ok   the desk opens on this hold | Hold the last train 3 minutes. 35 stations come back.
 ok   the button at the top leads here | 
 ok   link answers | https://www.bart.gov/guide/latenight 200
 ok   link answers | https://www.bart.gov/schedules/eta 200
