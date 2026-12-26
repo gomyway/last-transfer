@@ -38,3 +38,43 @@ Upload 3
   check phone: ok, result in 0.6 s
   check desktop: ok, result in 0.9 s
   check not_found: ok, the error page, status 200
+
+Upload 4
+  app last-transfer, branch main, region us-east-2, job 4
+  finished 2026-12-26T17:06:04.328Z
+  commit a20a2ce63a5afe953dd0a76e3afe199730d8d140
+  zip SHA-256 21ae8b4f403b09117066746a55b7374df74b66612189ae41e1baf413274f57d1
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 14 of 14 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.9 s
+  check desktop: ok, result in 1 s
+  check not_found: ok, the error page, status 200
+
+Upload 5
+  app last-transfer, branch main, region us-east-2, job 5
+  finished 2026-12-26T18:29:47.869Z
+  commit 6147ba756eb8930869e5a63b3b0002a185a69d02
+  zip SHA-256 b1dc38278e287afdd8b3b76345a463424f2e19ccdda38cb3675864a4b40e3785
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 14 of 14 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.9 s
+  check desktop: ok, result in 0.9 s
+  check not_found: ok, the error page, status 200
+
+Upload 6
+  app last-transfer, branch main, region us-east-2, job 6
+  finished 2026-12-26T19:05:19.198Z
+  commit de53994c10d3dcff12598fe116867213d471ead8
+  zip 315,455 bytes
+  zip SHA-256 574d8074c07fe3cfd3c7f404f5c00e821ed28b1e2694be6a0ef0e07126d2a5b5
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 14 of 14 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.8 s
+  check desktop: ok, result in 0.7 s
+  check not_found: ok, the error page, status 200

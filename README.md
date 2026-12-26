@@ -4,7 +4,7 @@
 
 A train runs late near midnight. Which journeys are no longer possible that night, and how long should the connecting train wait?
 
-Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
+Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
 **Riding, not running it?** Under "Can I still get home?", press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. It starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
@@ -126,7 +126,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 ## Limits
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
-- The control desk uses the published timetable, not live trains. Its delays are examples. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
+- The control desk uses the published timetable, not live trains. Its delays are simulated. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
 - BART's live board does not cover Oakland Airport: at every look on 26 December 2026 (4:21 to 8:33 a.m.) its reply for the airport was empty, and its full list had 49 stations, without the airport. So the live button starts at Coliseum. If you choose the airport, the page says this and you set the delay yourself, as in the first example.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.

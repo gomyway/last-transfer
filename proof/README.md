@@ -31,8 +31,8 @@ What the skill's answer changed, in commit d33b26f: the Vite build goes to `dist
 |---|---|---|
 | 08:10 to 08:14 | Skill used for `amplify.yml`: excerpt of the raw session log | [skill-session-3.txt](skill-session-3.txt) |
 | | The zip, tested as unpacked: file list, checks, sealed test field by field, screenshots | [hosting/](hosting/README.md) |
-| 09:58, 10:59, 15:22 | Three zip uploads to AWS Amplify Hosting | [hosting/deploy.txt](hosting/deploy.txt) |
-| 15:55 to 15:56 | Checks on the live address, build 791e073, without a login | [hosting/live-address.txt](hosting/live-address.txt) |
+| 09:58, 10:59, 15:22, 17:06, 18:29, 19:05 | Six zip uploads to AWS Amplify Hosting | [hosting/deploy.txt](hosting/deploy.txt) |
+| 19:20 to 19:22 | Checks on the live address, build de53994, without a login | [hosting/live-address.txt](hosting/live-address.txt) |
 
 The skill recommends Gen 3; choosing Amplify Hosting was our decision. From the skill came the shape of `amplify.yml` (without its backend phase, because this app has no backend) and `dist` as the output folder. It does not cover uploading a zip to Hosting, `customHttp.yml` or redirect rules. Those come from the Amplify Hosting User Guide: [manual deploys](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html), [custom headers](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html), [redirect examples](https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html).
 
