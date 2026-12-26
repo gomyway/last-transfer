@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:57:25.959Z",
+ "at": "2026-12-26T18:43:55.592Z",
  "url": "http://localhost:4400/",
  "passed": 41,
  "failed": 0,
@@ -7,16 +7,16 @@
   "files": [
    "/",
    "/data/bart-v72-evening.json",
-   "/assets/index-B6k8IStm.js",
    "/assets/style-BOX96Sfi.css",
+   "/assets/index-DmA5eKbd.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
    "/assets/worker-DpYLnKHe.js",
    "/assets/rider-P0GU9T4p.css",
-   "/assets/rider-Ci31hqfh.js"
+   "/assets/rider-BwrZovk-.js"
   ],
-  "first_answer": 238057,
-  "with_whole_timetable": 1374687
+  "first_answer": 238124,
+  "with_whole_timetable": 1374754
  },
  "checks": [
   {
@@ -100,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-B6k8IStm.js",
+   "name": "same bytes: /assets/index-DmA5eKbd.js",
    "ok": true
   },
   {
@@ -112,7 +112,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-Ci31hqfh.js",
+   "name": "same bytes: /assets/rider-BwrZovk-.js",
    "ok": true
   },
   {
@@ -156,7 +156,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-B6k8IStm.js",
+   "name": "headers as in customHttp.yml: /assets/index-DmA5eKbd.js",
    "ok": true
   },
   {
@@ -168,7 +168,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-Ci31hqfh.js",
+   "name": "headers as in customHttp.yml: /assets/rider-BwrZovk-.js",
    "ok": true
   },
   {

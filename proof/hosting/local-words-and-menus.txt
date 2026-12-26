@@ -1,12 +1,13 @@
+ok   0 15 of 15 addresses serve commit de53994c10d3dcff12598fe116867213d471ead8 []
 ok   1 390 page is the build under test | 
 ok   1 390 finished result reached | 
 ok   1 390 BART not asked before the press | 
 ok   1 390 button "Use tonight's trains, live" is there | 
 ok   1 390 finished result reached | 
 ok   1 390 starts at Coliseum | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
-ok   1 390 board rows equal the reply the page got | {"page":[["Berryessa","leaving now","on time"],["Daly City","in 1 min","4 min late"],["Richmond","in 3 min","2 min late"],["Berryessa","in 4 min","2 min late"],["Daly City","in 5 min","on time"],["Dublin/Pleasanton","in 7 min","on time"]],"reply":{"time":"10:00:18 AM PST","l":[["Berryessa","leaving now","on time"],["Daly City","in 1 min","4 min late"],["Richmond","in 3 min","2 min late"],["Berryessa","in 4 min","2 mi
-ok   1 390 the separate BART reply of the same minute agrees | {"at":"2026-12-26T18:00:29.394Z","time":"10:00:17 AM PST","l":[["Berryessa","leaving now","on time"],["Daly City","in 1 min","4 min late"],["Richmond","in 3 min","2 min late"],["Berryessa","in 4 min","2 min late"],["Daly City","in 5 min","on time"],["Dublin/Pleasanton","in 7 min","on time"]]}
-ok   1 390 board text | Leaving Coliseum, from BART's live board at 10:00 a.m. / Berryessa / leaving now / on time / Daly City / in 1 min / 4 min late / Richmond / in 3 min / 2 min late / Berryessa / in 4 min / 2 min late / Daly City / in 5 min / on time / Dublin/Pleasanton / in 7 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay bel
+ok   1 390 board rows equal the reply the page got | {"page":[["Daly City","leaving now","2 min late"],["Dublin/Pleasanton","leaving now","on time"],["Daly City","in 11 min","on time"],["Berryessa","in 12 min","on time"],["Richmond","in 15 min","on time"],["Berryessa","in 16 min","on time"]],"reply":{"time":"10:46:48 AM PST","l":[["Daly City","leaving now","2 min late"],["Dublin/Pleasanton","leaving now","on time"],["Daly City","in 11 min","on time"],["Berryessa","in 1
+ok   1 390 the separate BART reply of the same minute agrees | {"at":"2026-12-26T18:47:04.317Z","time":"10:47:03 AM PST","l":[["Daly City","leaving now","2 min late"],["Dublin/Pleasanton","leaving now","on time"],["Daly City","in 10 min","on time"],["Berryessa","in 12 min","on time"],["Berryessa","in 15 min","on time"],["Richmond","in 15 min","on time"]]}
+ok   1 390 board text | Leaving Coliseum, from BART's live board at 10:46 a.m. / Daly City / leaving now / 2 min late / Dublin/Pleasanton / leaving now / on time / Daly City / in 11 min / on time / Berryessa / in 12 min / on time / Richmond / in 15 min / on time / Berryessa / in 16 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay be
 ok   1 390 scheduled answer finished | Yes, 7 minutes later than planned.
 ok   1 390 live: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   1 390 button "Look again" is there | 
@@ -104,15 +105,39 @@ ok   5 390 picture: a live delay is not called simulated | Last Transfer Saturda
 ok   5 390 finished result reached | 
 ok   5 390 rider: a live delay is not called simulated | It is 7 minutes late
 ok   5 390 console clean | 
+ok   6 390 page is the build under test | 
+ok   6 390 finished result reached | 
+ok   6 390 two messages to copy | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight. || I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   6 390 message 1 is copied whole and says so | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.
+ok   6 390 message 2 is copied whole and says so | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   6 390 button "Copy a link to this journey" is there | 
+ok   6 390 journey link copied | http://localhost:4400/#ride/2027-01-23/OAKL/DBRK/2049692/7
+ok   6 390 journey link opens the same answer | No. You miss the last Richmond train by 3 minutes.
+ok   6 390 button "Check it with the same delay" is there | 
+ok   6 390 finished result reached | 
+ok   6 390 earlier train is tried | Yes, and at the time you planned.
+ok   6 390 button "Save the picture" is there | 
+ok   6 390 picture saved as a PNG | last-transfer-2027-06-25.png Picture saved.
+ok   6 390 saved picture says simulated | 
+ok   6 390 button "Copy the link" is there | 
+ok   6 390 case link copied | http://localhost:4400/#2027-06-25/24:10/2105845/2/8/2105845/13/2106240/0/0
+ok   6 390 case link opens the same case | Not this train. Holding another brings back 28.
+ok   6 390 tab 1, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 390 tab 2, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 390 tab 3, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 390 tab 4, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 390 every link answers | 200 https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m (@bart.gov on Bluesky) ; 200 https://en.wikipedia.org/wiki/MacArthur_station_(BART) (MacArthur station (BART) - Wikipedia) ; 200 https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m (@bart.gov on Bluesky) ; 200 https://www.bart.gov/schedules/eta (Real Time Departures | Bay Area Rapid Transit) ; 200 https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_
+ok   6 390 a pressed outside link opens BART | https://www.bart.gov/schedules/eta
+ok   6 390 console clean | 
 ok   1 1280 page is the build under test | 
 ok   1 1280 finished result reached | 
 ok   1 1280 BART not asked before the press | 
 ok   1 1280 button "Use tonight's trains, live" is there | 
 ok   1 1280 finished result reached | 
 ok   1 1280 starts at Coliseum | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
-ok   1 1280 board rows equal the reply the page got | {"page":[["Berryessa","leaving now","on time"],["Daly City","leaving now","4 min late"],["Richmond","in 2 min","2 min late"],["Berryessa","in 3 min","2 min late"],["Daly City","in 4 min","on time"],["Dublin/Pleasanton","in 7 min","on time"]],"reply":{"time":"10:01:03 AM PST","l":[["Berryessa","leaving now","on time"],["Daly City","leaving now","4 min late"],["Richmond","in 2 min","2 min late"],["Berryessa","in 3 min"
-ok   1 1280 the separate BART reply of the same minute agrees | {"at":"2026-12-26T18:01:11.767Z","time":"10:01:03 AM PST","l":[["Berryessa","leaving now","on time"],["Daly City","leaving now","4 min late"],["Richmond","in 2 min","2 min late"],["Berryessa","in 3 min","2 min late"],["Daly City","in 4 min","on time"],["Dublin/Pleasanton","in 7 min","on time"]]}
-ok   1 1280 board text | Leaving Coliseum, from BART's live board at 10:01 a.m. / Berryessa / leaving now / on time / Daly City / leaving now / 4 min late / Richmond / in 2 min / 2 min late / Berryessa / in 3 min / 2 min late / Daly City / in 4 min / on time / Dublin/Pleasanton / in 7 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay 
+ok   1 1280 board rows equal the reply the page got | {"page":[["Daly City","in 10 min","on time"],["Berryessa","in 11 min","on time"],["Richmond","in 14 min","on time"],["Berryessa","in 15 min","on time"],["Daly City","in 18 min","on time"],["Dublin/Pleasanton","in 19 min","on time"]],"reply":{"time":"10:47:48 AM PST","l":[["Daly City","in 10 min","on time"],["Berryessa","in 11 min","on time"],["Richmond","in 14 min","on time"],["Berryessa","in 15 min","on time"],["Dal
+ok   1 1280 the separate BART reply of the same minute agrees | {"at":"2026-12-26T18:47:57.205Z","time":"10:47:48 AM PST","l":[["Daly City","in 10 min","on time"],["Berryessa","in 11 min","on time"],["Richmond","in 14 min","on time"],["Berryessa","in 15 min","on time"],["Daly City","in 18 min","on time"],["Dublin/Pleasanton","in 19 min","on time"]]}
+ok   1 1280 board text | Leaving Coliseum, from BART's live board at 10:47 a.m. / Daly City / in 10 min / on time / Berryessa / in 11 min / on time / Richmond / in 14 min / on time / Berryessa / in 15 min / on time / Daly City / in 18 min / on time / Dublin/Pleasanton / in 19 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay below. / 
 ok   1 1280 scheduled answer finished | Yes, 7 minutes later than planned.
 ok   1 1280 live: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   1 1280 button "Look again" is there | 
@@ -210,17 +235,44 @@ ok   5 1280 picture: a live delay is not called simulated | Last Transfer Saturd
 ok   5 1280 finished result reached | 
 ok   5 1280 rider: a live delay is not called simulated | It is 7 minutes late
 ok   5 1280 console clean | 
-1 390 2026-12-26T18:00:27.690Z pass
-2a 390 2026-12-26T18:00:32.206Z pass
-2b 390 2026-12-26T18:00:36.518Z pass
-3a 390 2026-12-26T18:00:41.201Z pass
-3b 390 2026-12-26T18:00:44.623Z pass
-4 390 2026-12-26T18:00:50.902Z pass
-5 390 2026-12-26T18:01:05.502Z pass
-1 1280 2026-12-26T18:01:09.559Z pass
-2a 1280 2026-12-26T18:01:15.270Z pass
-2b 1280 2026-12-26T18:01:19.589Z pass
-3a 1280 2026-12-26T18:01:24.392Z pass
-3b 1280 2026-12-26T18:01:27.900Z pass
-4 1280 2026-12-26T18:01:34.645Z pass
-5 1280 2026-12-26T18:01:47.258Z pass
+ok   6 1280 page is the build under test | 
+ok   6 1280 finished result reached | 
+ok   6 1280 two messages to copy | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight. || I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   6 1280 message 1 is copied whole and says so | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.
+ok   6 1280 message 2 is copied whole and says so | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   6 1280 button "Copy a link to this journey" is there | 
+ok   6 1280 journey link copied | http://localhost:4400/#ride/2027-01-23/OAKL/DBRK/2049692/7
+ok   6 1280 journey link opens the same answer | No. You miss the last Richmond train by 3 minutes.
+ok   6 1280 button "Check it with the same delay" is there | 
+ok   6 1280 finished result reached | 
+ok   6 1280 earlier train is tried | Yes, and at the time you planned.
+ok   6 1280 button "Save the picture" is there | 
+ok   6 1280 picture saved as a PNG | last-transfer-2027-06-25.png Picture saved.
+ok   6 1280 saved picture says simulated | 
+ok   6 1280 button "Copy the link" is there | 
+ok   6 1280 case link copied | http://localhost:4400/#2027-06-25/24:10/2105845/2/8/2105845/13/2106240/0/0
+ok   6 1280 case link opens the same case | Not this train. Holding another brings back 28.
+ok   6 1280 tab 1, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 1280 tab 2, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 1280 tab 3, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 1280 tab 4, all opened: no cut text, no sideways scroll | {"cut":[],"side":0}
+ok   6 1280 every link answers | 200 https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m (@bart.gov on Bluesky) ; 200 https://en.wikipedia.org/wiki/MacArthur_station_(BART) (MacArthur station (BART) - Wikipedia) ; 200 https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m (@bart.gov on Bluesky) ; 200 https://www.bart.gov/schedules/eta (Real Time Departures | Bay Area Rapid Transit) ; 200 https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_
+ok   6 1280 a pressed outside link opens BART | https://www.bart.gov/schedules/eta
+ok   6 1280 console clean | 
+0 any 2026-12-26T18:47:02.531Z pass
+1 390 2026-12-26T18:47:02.673Z pass
+2a 390 2026-12-26T18:47:07.005Z pass
+2b 390 2026-12-26T18:47:11.114Z pass
+3a 390 2026-12-26T18:47:15.718Z pass
+3b 390 2026-12-26T18:47:19.060Z pass
+4 390 2026-12-26T18:47:25.036Z pass
+5 390 2026-12-26T18:47:35.146Z pass
+6 390 2026-12-26T18:47:38.447Z pass
+1 1280 2026-12-26T18:47:55.294Z pass
+2a 1280 2026-12-26T18:47:59.860Z pass
+2b 1280 2026-12-26T18:48:04.166Z pass
+3a 1280 2026-12-26T18:48:08.810Z pass
+3b 1280 2026-12-26T18:48:12.102Z pass
+4 1280 2026-12-26T18:48:18.152Z pass
+5 1280 2026-12-26T18:48:28.204Z pass
+6 1280 2026-12-26T18:48:31.549Z pass
