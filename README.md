@@ -2,15 +2,15 @@
 
 **Live:** https://main.dxhd9ikc9lrcl.amplifyapp.com (on AWS Amplify Hosting) · **Code:** https://github.com/gomyway/last-transfer
 
-A train runs late near midnight. Which journeys are no longer possible that night, and how long should the connecting train wait?
+Late at night, one late train can strand you. Which train should you be on, is home still possible, and how long should the connecting train wait?
 
-Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
-
-**Riding, not running it?** Under "Can I still get home?", choose where you get on, where you are going and the night. The page names the train to be on: the latest one that still gets you home if it runs up to 15 minutes late. From the airport to Downtown Berkeley that is the 12:00 a.m.; the 12:15, the last, gets you there only if it is at most 4 minutes late. One button puts the train in your calendar, with a reminder 30 minutes before.
+**Going home late?** Under "Can I still get home?", choose where you get on, where you are going and the night. The page names the train to be on: the latest one that still gets you home if it runs up to 15 minutes late. From the airport to Downtown Berkeley that is the 12:00 a.m.; the 12:15, the last, gets you there only if it is at most 4 minutes late. One button puts the train in your calendar, with a reminder 30 minutes before.
 
 Between two stations, the last train fails within 15 minutes of delay in 4,656 of 9,784 journeys (48%) on four January nights. In 4,372 of those (94%) another train after 11:30 p.m. does not, and it leaves a median of 11 minutes earlier ([count and assumptions](proof/cases/margins.txt)).
 
 **Already on a late train?** Press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. It starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
+
+**At the control desk.** Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
@@ -126,7 +126,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
-| First answer at phone speed | 1.4 s, median of 5 runs on a shared computer; earlier builds took 1.4 to 1.7 s, depending on its load: [setting and limits](proof/hosting/phone.json) |
+| First answer at phone speed | 1.6 s, median of 5 runs on a shared computer; earlier builds took 1.4 to 1.7 s, depending on its load: [setting and limits](proof/hosting/phone.json) |
 
 ## Limits
 

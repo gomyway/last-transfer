@@ -1,9 +1,11 @@
-Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit 70e7774, 2026-12-26, 21:10 to 21:11 UTC
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit 8379fb2, 2026-12-26, 22:20 to 22:27 UTC
 Every page was opened in a new Chrome without any login, at 390 and 1280 pixels.
 
 Three site checks fail, all known: Hosting answers an unknown address with our error page but status 200 (two checks), and customHttp.yml is not sent as built.
 
-== scripts/live.mjs
+One run did not finish: the first run of live.mjs, at 22:20, waited 30 seconds for a first answer and stopped. The cause is not known. Three repeats at 22:25 and 22:26 finished with the same 38 of 41. Then the page was opened 60 more times with an empty cache: answers 60 of 60, without 0 median ms 219 slowest 280.
+
+== scripts/live.mjs (the last of three repeats, 22:26)
 ok   390: The headline says no hold is needed. 
 ok   390: The headline names the hold. 
 ok   390: All 35 stations are back. 
@@ -24,12 +26,12 @@ ok   same bytes: /404.html
 FAIL same bytes: /customHttp.yml 200
 ok   same bytes: /icon.svg 
 ok   same bytes: /index.html 
-ok   same bytes: /assets/index-C-pM2PTT.js 
+ok   same bytes: /assets/index-DwwMp_mA.js 
 ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
 ok   same bytes: /assets/ride-worker-N5GY5K45.js 
-ok   same bytes: /assets/rider-BbadRnoE.js 
+ok   same bytes: /assets/rider-CvvwmJ5n.js 
 ok   same bytes: /assets/rider-IVRPmBV6.css 
-ok   same bytes: /assets/style-BOX96Sfi.css 
+ok   same bytes: /assets/style-BBvu559Y.css 
 ok   same bytes: /assets/worker-DpYLnKHe.js 
 ok   same bytes: /data/SOURCE.md 
 ok   same bytes: /data/bart-to-2027-01-10-evening.json 
@@ -38,21 +40,26 @@ ok   same bytes: /data/bart-v72.json
 ok   headers as in customHttp.yml: / 
 ok   headers as in customHttp.yml: /no/such/page 
 ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
-ok   headers as in customHttp.yml: /assets/index-C-pM2PTT.js 
+ok   headers as in customHttp.yml: /assets/index-DwwMp_mA.js 
 ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
 ok   headers as in customHttp.yml: /assets/ride-worker-N5GY5K45.js 
-ok   headers as in customHttp.yml: /assets/rider-BbadRnoE.js 
+ok   headers as in customHttp.yml: /assets/rider-CvvwmJ5n.js 
 ok   headers as in customHttp.yml: /assets/rider-IVRPmBV6.css 
-ok   headers as in customHttp.yml: /assets/style-BOX96Sfi.css 
+ok   headers as in customHttp.yml: /assets/style-BBvu559Y.css 
 ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
-38 of 41 pass {"files":["/","/assets/style-BOX96Sfi.css","/assets/index-C-pM2PTT.js","/data/bart-v72-evening.json","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/worker-DpYLnKHe.js","/icon.svg","/assets/rider-IVRPmBV6.css","/assets/rider-BbadRnoE.js"],"first_answer":243175,"with_whole_timetable":1379805}
+38 of 41 pass {"files":["/","/assets/style-BBvu559Y.css","/assets/index-DwwMp_mA.js","/data/bart-v72-evening.json","/assets/worker-DpYLnKHe.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/rider-IVRPmBV6.css","/icon.svg","/assets/rider-CvvwmJ5n.js"],"first_answer":244061,"with_whole_timetable":1380691}
 
 == scripts/controls.mjs
-     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > 0 minutesup to 1 minuteup to 2 > See each wait > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > 0 minutesup to 1 minuteup to 2 > report, PDF > Save the picture > Copy the link > all four platforms fill with t > the others wait, Wikipedia say > Our exact rule for the wait > How holds and delays are count > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
+     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > No wait at MacArthur. Change t > Station names: 35 dark > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > No wait at MacArthur. Change t > report, PDF > Save the picture > Copy the link > What the number assumes > BART's last trains already mee > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
 ok   every stop has a visible ring and is not under the bottom line 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
 ok   and once more lets it leave on time 
+ok   opens with one press: the wait at MacArthur 
+ok   opens with one press: the station names 
+ok   opens with one press: what the number assumes 
+ok   opens with one press: the rider's wait 
+ok   opens with one press: the table of waits, by its link 
 ok   a 2-minute wait at MacArthur makes the 4-minute hold harmless, and the link keeps it 
 ok   the rider's side uses the same wait 
 ok   does something: station button 
@@ -196,4 +203,4 @@ ok   390 px: no sideways scroll |
 ok   390 px: buttons are at least 44 px high | 44,44
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
-ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 1:11 p.m.Daly Cityin 6 minon timeBerryessain 7 minon timeBerryessain 11 minon timeRichmondin 11 minon timeDaly Cityin 16 min3 min lateDublin/Pleasantonin 17 min3 min lateNone of these is a train after 11:30 p.m. that
+ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 2:22 p.m.Berryessain 3 min3 min lateRichmondin 3 min3 min lateDaly Cityin 5 min2 min lateDublin/Pleasantonin 5 minon timeDaly Cityin 15 minon timeBerryessain 17 minon timeNone of these is a train after 11:30 p.m. tha

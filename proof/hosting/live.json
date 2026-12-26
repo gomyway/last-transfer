@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T20:21:59.484Z",
+ "at": "2026-12-26T22:03:47.072Z",
  "url": "http://localhost:4400/",
  "passed": 41,
  "failed": 0,
@@ -7,16 +7,16 @@
   "files": [
    "/",
    "/data/bart-v72-evening.json",
-   "/assets/style-BOX96Sfi.css",
-   "/assets/index-C-pM2PTT.js",
+   "/assets/style-BBvu559Y.css",
+   "/assets/index-DwwMp_mA.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
    "/assets/worker-DpYLnKHe.js",
    "/assets/rider-IVRPmBV6.css",
-   "/assets/rider-BbadRnoE.js"
+   "/assets/rider-CvvwmJ5n.js"
   ],
-  "first_answer": 243175,
-  "with_whole_timetable": 1379805
+  "first_answer": 244061,
+  "with_whole_timetable": 1380691
  },
  "checks": [
   {
@@ -100,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-C-pM2PTT.js",
+   "name": "same bytes: /assets/index-DwwMp_mA.js",
    "ok": true
   },
   {
@@ -112,7 +112,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-BbadRnoE.js",
+   "name": "same bytes: /assets/rider-CvvwmJ5n.js",
    "ok": true
   },
   {
@@ -120,7 +120,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/style-BOX96Sfi.css",
+   "name": "same bytes: /assets/style-BBvu559Y.css",
    "ok": true
   },
   {
@@ -156,7 +156,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-C-pM2PTT.js",
+   "name": "headers as in customHttp.yml: /assets/index-DwwMp_mA.js",
    "ok": true
   },
   {
@@ -168,7 +168,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-BbadRnoE.js",
+   "name": "headers as in customHttp.yml: /assets/rider-CvvwmJ5n.js",
    "ok": true
   },
   {
@@ -176,7 +176,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/style-BOX96Sfi.css",
+   "name": "headers as in customHttp.yml: /assets/style-BBvu559Y.css",
    "ok": true
   },
   {

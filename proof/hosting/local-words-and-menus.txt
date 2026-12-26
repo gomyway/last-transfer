@@ -1,13 +1,13 @@
-ok   0 15 of 15 addresses serve commit 70e77742f1b045cc229edd17331db1736f170b3d []
+ok   0 15 of 15 addresses serve commit 8379fb29c51ee0af260d311fc45c885e2dd83959 []
 ok   1 390 page is the build under test | 
 ok   1 390 finished result reached | 
 ok   1 390 BART not asked before the press | 
 ok   1 390 button "Use tonight's trains, live" is there | 
 ok   1 390 finished result reached | 
 ok   1 390 starts at Coliseum | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
-ok   1 390 board rows equal the reply the page got | {"page":[["Berryessa","in 3 min","6 min late"],["Dublin/Pleasanton","in 4 min","2 min late"],["Daly City","in 5 min","5 min late"],["Daly City","in 13 min","on time"],["Berryessa","in 14 min","on time"],["Richmond","in 17 min","on time"]],"reply":{"time":"12:24:48 PM PST","l":[["Berryessa","in 3 min","6 min late"],["Dublin/Pleasanton","in 4 min","2 min late"],["Daly City","in 5 min","5 min late"],["Daly City","in 13 
-ok   1 390 the separate BART reply of the same minute agrees | {"at":"2026-12-26T20:24:57.419Z","time":"12:24:48 PM PST","l":[["Berryessa","in 3 min","6 min late"],["Dublin/Pleasanton","in 4 min","2 min late"],["Daly City","in 5 min","5 min late"],["Daly City","in 13 min","on time"],["Berryessa","in 14 min","on time"],["Richmond","in 17 min","on time"]]}
-ok   1 390 board text | Leaving Coliseum, from BART's live board at 12:24 p.m. / Berryessa / in 3 min / 6 min late / Dublin/Pleasanton / in 4 min / 2 min late / Daly City / in 5 min / 5 min late / Daly City / in 13 min / on time / Berryessa / in 14 min / on time / Richmond / in 17 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay bel
+ok   1 390 board rows equal the reply the page got | {"page":[["Daly City","in 1 min","3 min late"],["Dublin/Pleasanton","in 1 min","2 min late"],["Daly City","in 11 min","on time"],["Berryessa","in 12 min","on time"],["Berryessa","in 16 min","on time"],["Richmond","in 16 min","on time"]],"reply":{"time":"02:06:32 PM PST","l":[["Daly City","in 1 min","3 min late"],["Dublin/Pleasanton","in 1 min","2 min late"],["Daly City","in 11 min","on time"],["Berryessa","in 12 min"
+ok   1 390 the separate BART reply of the same minute agrees | {"at":"2026-12-26T22:06:47.889Z","time":"02:06:32 PM PST","l":[["Daly City","in 1 min","3 min late"],["Dublin/Pleasanton","in 1 min","2 min late"],["Daly City","in 11 min","on time"],["Berryessa","in 12 min","on time"],["Berryessa","in 16 min","on time"],["Richmond","in 16 min","on time"]]}
+ok   1 390 board text | Leaving Coliseum, from BART's live board at 2:06 p.m. / Daly City / in 1 min / 3 min late / Dublin/Pleasanton / in 1 min / 2 min late / Daly City / in 11 min / on time / Berryessa / in 12 min / on time / Berryessa / in 16 min / on time / Richmond / in 16 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay below.
 ok   1 390 scheduled answer finished | Yes, 7 minutes later than planned.
 ok   1 390 live: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   1 390 button "Look again" is there | 
@@ -60,7 +60,7 @@ ok   3a 390 finished result reached |
 ok   3a 390 airport example, 7 minutes late | It is 7 minutes late (simulated delay)
 ok   3a 390 finished result | No. You miss the last Richmond train by 3 minutes. / What you can do / These messages use the simulated delay of 7 minutes. / Ask for a 3-minute hold / Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. / I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond 
 ok   3a 390 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   3a 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   3a 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   3a 390 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   3a 390 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   3a 390 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
@@ -76,16 +76,16 @@ ok   3b 390 All 35 stations are back. | Held 3 minutes: all 35 are back, and no 
 ok   3b 390 desk: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   3b 390 finished result reached | 
 ok   3b 390 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   3b 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   3b 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   3b 390 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   3b 390 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   3b 390 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
-ok   3b 390 the word simulated is on the page |  train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop || It is 7 minutes late (simulated delay) || These messages use the simulated delay of 7 minutes || Dana is invented || 2,160 simulated delays: every train still running at 12:05 a || Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay
+ok   3b 390 the word simulated is on the page |  train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop || It is 7 minutes late (simulated delay) || These messages use the simulated delay of 7 minutes || Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay
 ok   3b 390 console clean | 
 ok   4 390 page is the build under test | 
 ok   4 390 finished result reached | 
 ok   4 390 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   4 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   4 390 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   4 390 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   4 390 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   4 390 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
@@ -93,14 +93,14 @@ ok   4 390 finished result reached |
 ok   4 390 finished result reached | 
 ok   4 390 finished result reached | 
 ok   4 390 finished result reached | 
-ok   4 390 My train, every start: every option of 196 menus fits | 1431 options, widest 193,12:09 a.m. to Oakland Airport,324
+ok   4 390 My train, every start: every option of 240 menus fits | 2135 options, widest 193,12:09 a.m. to Oakland Airport,324
 ok   4 390 Delay starts at, every late train: every option of 36 menus fits | 607 options, widest 178,Oakland Airport (first stop),324
 ok   4 390 Train to hold, every late train: every option of 7 menus fits | 100 options, widest 300,Oakland Airport 1:16, Coliseum: 2 min, 13 back,324
 ok   4 390 console clean | 
 ok   5 390 page is the build under test | 
 ok   5 390 desk link keeps its mark | http://localhost:4400/#2027-01-23/24:05/2049692/0/7/2049692/1/2061280/10/0/live
 ok   5 390 top: a live delay is not called simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   5 390 bar: a live delay is not called simulated | Control desk: the published timetable for Saturday 23 January 2027, with the delay from your own journey. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   5 390 bar: a live delay is not called simulated | Control desk: the published timetable for Saturday 23 January 2027, with the delay from your own journey.
 ok   5 390 picture: a live delay is not called simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late. It is due to meet the train to Richmond at Colis
 ok   5 390 finished result reached | 
 ok   5 390 rider: a live delay is not called simulated | It is 7 minutes late
@@ -135,9 +135,9 @@ ok   1 1280 BART not asked before the press |
 ok   1 1280 button "Use tonight's trains, live" is there | 
 ok   1 1280 finished result reached | 
 ok   1 1280 starts at Coliseum | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
-ok   1 1280 board rows equal the reply the page got | {"page":[["Berryessa","in 2 min","6 min late"],["Dublin/Pleasanton","in 3 min","2 min late"],["Daly City","in 4 min","5 min late"],["Daly City","in 12 min","on time"],["Berryessa","in 13 min","on time"],["Richmond","in 16 min","on time"]],"reply":{"time":"12:25:48 PM PST","l":[["Berryessa","in 2 min","6 min late"],["Dublin/Pleasanton","in 3 min","2 min late"],["Daly City","in 4 min","5 min late"],["Daly City","in 12 
-ok   1 1280 the separate BART reply of the same minute agrees | {"at":"2026-12-26T20:25:51.499Z","time":"12:25:47 PM PST","l":[["Berryessa","in 2 min","6 min late"],["Dublin/Pleasanton","in 3 min","2 min late"],["Daly City","in 4 min","5 min late"],["Daly City","in 12 min","on time"],["Berryessa","in 13 min","on time"],["Richmond","in 16 min","on time"]]}
-ok   1 1280 board text | Leaving Coliseum, from BART's live board at 12:25 p.m. / Berryessa / in 2 min / 6 min late / Dublin/Pleasanton / in 3 min / 2 min late / Daly City / in 4 min / 5 min late / Daly City / in 12 min / on time / Berryessa / in 13 min / on time / Richmond / in 16 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay bel
+ok   1 1280 board rows equal the reply the page got | {"page":[["Daly City","leaving now","3 min late"],["Dublin/Pleasanton","leaving now","2 min late"],["Daly City","in 10 min","on time"],["Berryessa","in 11 min","on time"],["Berryessa","in 15 min","on time"],["Richmond","in 15 min","on time"]],"reply":{"time":"02:07:33 PM PST","l":[["Daly City","leaving now","3 min late"],["Dublin/Pleasanton","leaving now","2 min late"],["Daly City","in 10 min","on time"],["Berryessa"
+ok   1 1280 the separate BART reply of the same minute agrees | {"at":"2026-12-26T22:07:42.501Z","time":"02:07:32 PM PST","l":[["Daly City","leaving now","3 min late"],["Dublin/Pleasanton","leaving now","2 min late"],["Daly City","in 10 min","on time"],["Berryessa","in 11 min","on time"],["Berryessa","in 15 min","on time"],["Richmond","in 15 min","on time"]]}
+ok   1 1280 board text | Leaving Coliseum, from BART's live board at 2:07 p.m. / Daly City / leaving now / 3 min late / Dublin/Pleasanton / leaving now / 2 min late / Daly City / in 10 min / on time / Berryessa / in 11 min / on time / Berryessa / in 15 min / on time / Richmond / in 15 min / on time / None of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay 
 ok   1 1280 scheduled answer finished | Yes, 7 minutes later than planned.
 ok   1 1280 live: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   1 1280 button "Look again" is there | 
@@ -190,7 +190,7 @@ ok   3a 1280 finished result reached |
 ok   3a 1280 airport example, 7 minutes late | It is 7 minutes late (simulated delay)
 ok   3a 1280 finished result | No. You miss the last Richmond train by 3 minutes. / What you can do / These messages use the simulated delay of 7 minutes. / Ask for a 3-minute hold / Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. / I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond 
 ok   3a 1280 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   3a 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   3a 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   3a 1280 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   3a 1280 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   3a 1280 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
@@ -206,16 +206,16 @@ ok   3b 1280 All 35 stations are back. | Held 3 minutes: all 35 are back, and no
 ok   3b 1280 desk: no cut text, no sideways scroll | {"cut":[],"side":0}
 ok   3b 1280 finished result reached | 
 ok   3b 1280 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   3b 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   3b 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   3b 1280 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   3b 1280 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   3b 1280 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
-ok   3b 1280 the word simulated is on the page | Airport train, 7 min late (simulated) || Antioch train, 3 min late (simulated) || Berryessa train, 8 min late (simulated) ||  train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop || It is 7 minutes late (simulated delay) || These messages use the simulated delay of 7 minutes || Dana is invented || 2,160 simulated delays: every train still running at 12:05 a || Control desk: the
+ok   3b 1280 the word simulated is on the page | Airport train, 7 min late (simulated) || Antioch train, 3 min late (simulated) || Berryessa train, 8 min late (simulated) ||  train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop || It is 7 minutes late (simulated delay) || These messages use the simulated delay of 7 minutes || Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay
 ok   3b 1280 console clean | 
 ok   4 1280 page is the build under test | 
 ok   4 1280 finished result reached | 
 ok   4 1280 top: says simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   4 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   4 1280 bar: says simulated | Control desk: the published timetable for Saturday 23 January 2027, with a simulated delay.
 ok   4 1280 rider's label: says simulated | It is 7 minutes late (simulated delay)
 ok   4 1280 rider's messages: says simulated | What you can do These messages use the simulated delay of 7 minutes. Ask for a 3-minute hold Show this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's. I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berke
 ok   4 1280 picture: says simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late (simulated delay). It is due to meet the train to Richmond at Coliseum. Leaves on time 35 station pairs cut off Held 3 minutes 0 station pairs cut off Held 4 minutes 30 station pa
@@ -223,14 +223,14 @@ ok   4 1280 finished result reached |
 ok   4 1280 finished result reached | 
 ok   4 1280 finished result reached | 
 ok   4 1280 finished result reached | 
-ok   4 1280 My train, every start: every option of 196 menus fits | 1431 options, widest 205,12:09 a.m. to Oakland Airport,258
+ok   4 1280 My train, every start: every option of 240 menus fits | 2135 options, widest 205,12:09 a.m. to Oakland Airport,258
 ok   4 1280 Delay starts at, every late train: every option of 36 menus fits | 607 options, widest 189,Oakland Airport (first stop),258
 ok   4 1280 Train to hold, every late train: every option of 7 menus fits | 100 options, widest 319,Oakland Airport 1:16, Coliseum: 2 min, 13 back,478
 ok   4 1280 console clean | 
 ok   5 1280 page is the build under test | 
 ok   5 1280 desk link keeps its mark | http://localhost:4400/#2027-01-23/24:05/2049692/0/7/2049692/1/2061280/10/0/live
 ok   5 1280 top: a live delay is not called simulated | The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?
-ok   5 1280 bar: a live delay is not called simulated | Control desk: the published timetable for Saturday 23 January 2027, with the delay from your own journey. BART's last trains wait for each other at MacArthur; here that wait is set to 0.
+ok   5 1280 bar: a live delay is not called simulated | Control desk: the published timetable for Saturday 23 January 2027, with the delay from your own journey.
 ok   5 1280 picture: a live delay is not called simulated | Last Transfer Saturday 23 January 2027 Hold the last train 3 minutes. 35 stations come back. The 12:15 a.m. train from Oakland Airport runs 7 min late. It is due to meet the train to Richmond at Colis
 ok   5 1280 finished result reached | 
 ok   5 1280 rider: a live delay is not called simulated | It is 7 minutes late
@@ -259,20 +259,20 @@ ok   6 1280 tab 4, all opened: no cut text, no sideways scroll | {"cut":[],"side
 ok   6 1280 every link answers | 200 https://www.bart.gov/schedules/eta (Real Time Departures | Bay Area Rapid Transit) ; 200 https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_050225.pdf (application/pdf) ; 200 https://bsky.app/profile/bart.gov/post/3mb5f4rvrgk2m (@bart.gov on Bluesky) ; 200 https://en.wikipedia.org/wiki/MacArthur_station_(BART) (MacArthur station (BART) - Wikipedia) ; 200 https://bsky.app/profile/bart.gov/post/3mb5f7fl
 ok   6 1280 a pressed outside link opens BART | https://www.bart.gov/schedules/eta
 ok   6 1280 console clean | 
-0 any 2026-12-26T20:24:55.598Z pass
-1 390 2026-12-26T20:24:55.756Z pass
-2a 390 2026-12-26T20:25:00.110Z pass
-2b 390 2026-12-26T20:25:04.201Z pass
-3a 390 2026-12-26T20:25:08.868Z pass
-3b 390 2026-12-26T20:25:12.105Z pass
-4 390 2026-12-26T20:25:18.007Z pass
-5 390 2026-12-26T20:25:28.952Z pass
-6 390 2026-12-26T20:25:32.320Z pass
-1 1280 2026-12-26T20:25:49.463Z pass
-2a 1280 2026-12-26T20:25:54.166Z pass
-2b 1280 2026-12-26T20:25:58.223Z pass
-3a 1280 2026-12-26T20:26:02.751Z pass
-3b 1280 2026-12-26T20:26:06.020Z pass
-4 1280 2026-12-26T20:26:12.079Z pass
-5 1280 2026-12-26T20:26:22.723Z pass
-6 1280 2026-12-26T20:26:26.138Z pass
+0 any 2026-12-26T22:06:45.951Z pass
+1 390 2026-12-26T22:06:46.154Z pass
+2a 390 2026-12-26T22:06:50.680Z pass
+2b 390 2026-12-26T22:06:54.808Z pass
+3a 390 2026-12-26T22:06:59.333Z pass
+3b 390 2026-12-26T22:07:02.607Z pass
+4 390 2026-12-26T22:07:08.507Z pass
+5 390 2026-12-26T22:07:20.452Z pass
+6 390 2026-12-26T22:07:23.795Z pass
+1 1280 2026-12-26T22:07:40.898Z pass
+2a 1280 2026-12-26T22:07:45.168Z pass
+2b 1280 2026-12-26T22:07:49.187Z pass
+3a 1280 2026-12-26T22:07:53.690Z pass
+3b 1280 2026-12-26T22:07:56.965Z pass
+4 1280 2026-12-26T22:08:03.004Z pass
+5 1280 2026-12-26T22:08:14.340Z pass
+6 1280 2026-12-26T22:08:17.652Z pass

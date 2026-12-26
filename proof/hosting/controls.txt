@@ -1,8 +1,13 @@
-     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > 0 minutesup to 1 minuteup to 2 > See each wait > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > 0 minutesup to 1 minuteup to 2 > report, PDF > Save the picture > Copy the link > all four platforms fill with t > the others wait, Wikipedia say > Our exact rule for the wait > How holds and delays are count > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
+     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > No wait at MacArthur. Change t > Station names: 35 dark > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > No wait at MacArthur. Change t > report, PDF > Save the picture > Copy the link > What the number assumes > BART's last trains already mee > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
 ok   every stop has a visible ring and is not under the bottom line 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
 ok   and once more lets it leave on time 
+ok   opens with one press: the wait at MacArthur 
+ok   opens with one press: the station names 
+ok   opens with one press: what the number assumes 
+ok   opens with one press: the rider's wait 
+ok   opens with one press: the table of waits, by its link 
 ok   a 2-minute wait at MacArthur makes the 4-minute hold harmless, and the link keeps it 
 ok   the rider's side uses the same wait 
 ok   does something: station button 
