@@ -137,7 +137,8 @@ export function App() {
   const shut = closed?.key === closedKey ? closed.list : undefined;
   const holdable = !!r && !answer?.noConnection;
   const rows = c && waits?.key === waitsKey(c) ? waits.rows : undefined;
-  const copy = () => navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {});
+  // The address may hold a rider's link, so the desk writes its own case first.
+  const copy = () => { if (answer) history.replaceState(null, "", toHash(answer.case, hold, delayKey(answer.case) === actual)); return navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {}); };
 
   const few = view && view.length > 3 ? 2 : 3;
   const other = someHelp ? options![0] : undefined, title = r && c && feed && b ? answer.noConnection && r.lost.length ? "This train meets no train to hold."
