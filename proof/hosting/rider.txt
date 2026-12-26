@@ -1,5 +1,11 @@
 ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
 ok     it asks for 3 minutes, until 12:36 | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of
+ok     the train to be on | Be on the 12:00 a.m. train, not the 12:15 a.m.It gets you to Downtown Berkeley at 12:43 a.m., or later the same night if it runs up to 15 minutes late. The last train, the 12:15 a.m., gets you there o
+ok     its calendar file, with a reminder | train-home-2027-01-23.ics
+ok     a journey whose last train is safe | You can wait for the last train, the 12:33 a.m.It gets you to Downtown Berkeley at 12:57 a.m., or later the same night i
+ok     a journey with one late train | You can wait for the last train, the 11:45 p.m.It gets you to Millbrae at 1:20 a.m., or later the same night if it runs 
+ok     no plan where no train goes | 
+ok     no plan to the same station | 
 ok   2 4 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   3 1 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
 ok   4 15 late | No. You miss the last Richmond train by 11 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.

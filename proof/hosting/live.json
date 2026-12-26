@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T18:43:55.592Z",
+ "at": "2026-12-26T20:21:59.484Z",
  "url": "http://localhost:4400/",
  "passed": 41,
  "failed": 0,
@@ -8,15 +8,15 @@
    "/",
    "/data/bart-v72-evening.json",
    "/assets/style-BOX96Sfi.css",
-   "/assets/index-DmA5eKbd.js",
+   "/assets/index-C-pM2PTT.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
    "/assets/worker-DpYLnKHe.js",
-   "/assets/rider-P0GU9T4p.css",
-   "/assets/rider-BwrZovk-.js"
+   "/assets/rider-IVRPmBV6.css",
+   "/assets/rider-BbadRnoE.js"
   ],
-  "first_answer": 238124,
-  "with_whole_timetable": 1374754
+  "first_answer": 243175,
+  "with_whole_timetable": 1379805
  },
  "checks": [
   {
@@ -100,7 +100,7 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-DmA5eKbd.js",
+   "name": "same bytes: /assets/index-C-pM2PTT.js",
    "ok": true
   },
   {
@@ -108,15 +108,15 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-DHqsDUYW.js",
+   "name": "same bytes: /assets/ride-worker-N5GY5K45.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-BwrZovk-.js",
+   "name": "same bytes: /assets/rider-BbadRnoE.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-P0GU9T4p.css",
+   "name": "same bytes: /assets/rider-IVRPmBV6.css",
    "ok": true
   },
   {
@@ -156,7 +156,7 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-DmA5eKbd.js",
+   "name": "headers as in customHttp.yml: /assets/index-C-pM2PTT.js",
    "ok": true
   },
   {
@@ -164,15 +164,15 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-DHqsDUYW.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-N5GY5K45.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-BwrZovk-.js",
+   "name": "headers as in customHttp.yml: /assets/rider-BbadRnoE.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-P0GU9T4p.css",
+   "name": "headers as in customHttp.yml: /assets/rider-IVRPmBV6.css",
    "ok": true
   },
   {
