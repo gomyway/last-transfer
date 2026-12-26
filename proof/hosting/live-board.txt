@@ -1,0 +1,12 @@
+BART's live board against the timetable in force, 26 December 2026, 4:46 to 7:00 a.m. Pacific time.
+
+Asked: api.bart.gov, a few stations every 5 minutes from a script, then 12 stations once. Read and matched with the app's own
+src/last-transfer/live.ts, on the whole day's trips of BART's archive google_transit_20260810-20270108_v06.zip.
+
+Rows on the board:                          763, from repeated looks, so one train is counted more than once
+Matched to a train in the timetable:        761
+Not matched (the page says so):               2
+Rows at least 1 minute late:                 46, the latest 3 min 54 s; all 46 matched
+Usual gap between board and timetable:      about 60 seconds, the board gives whole minutes
+
+Not covered: a real delay after 11:30 p.m., and delays longer than 4 minutes.

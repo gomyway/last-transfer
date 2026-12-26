@@ -108,7 +108,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
 - The control desk uses the published timetable, not live trains. Its delays are examples. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
-- The live board helps from about 11:30 p.m., when the trains this page covers appear on it. We have not used it on a platform during a real delay.
+- The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
 - It counts station pairs, never riders. We found no public count of riders on the last trains.
