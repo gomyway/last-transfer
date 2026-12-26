@@ -55,9 +55,23 @@ npm test
 - Everything is calculated in the browser, in a web worker. There is no backend or account, and no request per hold. The one outside request is to BART's live board, after you press the button for it.
 - `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios. The wait at MacArthur was added later, with a second sealed test: 1,920 of 1,920 fields in 96 cases. Its [answers](tests/last-transfer/wait-test/answers.json) came from the [second route finder](tests/last-transfer/meet_route.py) and were committed before the engine had the rule. At a wait of 0 the engine gives its old answers.
 - `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. Its code is fetched after the first answer, and its worker starts only when that part of the page comes near the screen.
-- `src/last-transfer/live.ts` picks tonight's timetable and reads BART's live board. A train on the board counts as a train in the timetable only if both end at the same station and the due times are within 2.5 minutes. Its delay is rounded up to whole minutes. If the board is more than 5 minutes old, or does not answer, the page says so and you set the delay.
+- `src/last-transfer/live.ts` picks tonight's timetable and reads BART's live board. A train on the board counts as a train in the timetable only if both end at the same station and the due times are within 3 minutes. Its delay is rounded up to whole minutes. If the board is more than 5 minutes old, or does not answer, the page says so and you set the delay.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is the whole timetable. The app loads a 99 KB cut with the evening's trips; "Run it again on the whole timetable" repeats the case on the full file.
+
+## Close entries in this competition
+
+On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment.
+
+| Entry | What it answers | What it shares with Last Transfer | What differs |
+|---|---|---|---|
+| [Car-Free Check](https://builder.aws.com/content/3NLn2xRJlcZgdH9KDUnwH6rZl5h) | Can I make this trip by bus or train in Mercer County, New Jersey, at this hour? | One person, one trip, a published timetable | It covers any address and compares with driving. It says nothing of a late train or of holding one. |
+| [Access Rehearsal](https://builder.aws.com/content/3NrakT18qdwO0IUiwtQrXHN5Dae) | Which step of a guest's route through a venue fails, for example when a lift is out? | Finds where a journey breaks | A venue, not a railway |
+| [Doorway Rehearsal](https://builder.aws.com/content/3Nvjb4QCDN1oANj58l6kcUxVAvj) | Does the whole evening still work when a cinema's lift is out? | One repair may not save the whole journey | One fictional cinema |
+| [Kavach](https://builder.aws.com/content/3NEa6LQtwlq1D5hFauhiJGiYuQo) | Is this phone call a scam? | Help while it is happening, and a message to family | It listens to a live call; ours reads a train's delay |
+| [Wahi Vaada](https://builder.aws.com/content/3NxYngvWl02fcWrsCpEHzglHkh6) | Does this job contract match what the agent promised? | Your own case in, words to send out | Contracts. It works in Hindi and English; ours is in English only |
+
+A word search of all 249 texts found one other entry about public transport, Car-Free Check. In these five texts we found nothing that makes one train late, holds another, and shows every station pair that the choice saves or breaks. That is what we claim as new here, among these entries and on that date, and nothing wider.
 
 ## Hosting
 

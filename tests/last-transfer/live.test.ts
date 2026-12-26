@@ -53,3 +53,11 @@ test("the current timetable: the route finder and the engine agree on who gets h
   }
   assert.ok(n > 150 && lost > 20, `${n} journeys, ${lost} lost`);
 });
+test("late trains to one last station are far enough apart to be told apart by due time", () => {
+  let least = Infinity;
+  for (const [feed, date] of [[now, "2026-12-26"], [now, "2026-12-30"], [now, "2026-12-31"], [main, "2027-01-23"], [main, "2027-01-24"], [main, "2027-02-10"]] as const) for (const from of Object.keys(feed.stations)) {
+    const r = ride(feed, { date, from, to: from === "MCAR" ? "OAKL" : "MCAR", minutes: 1 }), byEnd = new Map<string, number>();
+    for (const t of r?.trains ?? []) { const e = t.to === "SFIA" ? "MLBR" : t.to, was = byEnd.get(e); if (was !== undefined) least = Math.min(least, t.departs - was); byEnd.set(e, t.departs); }
+  }
+  assert.ok(least >= 360, `${least} seconds`);
+});

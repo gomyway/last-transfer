@@ -41,10 +41,11 @@ export const apart = (a: Moment, b: Moment) => Math.abs((Date.parse(a.date) - Da
 
 // One line ends at both, and the board may name either.
 const end = (s: string) => s === "SFIA" ? "MLBR" : s;
-/** The timetable's train for a row of the board: same last station, and due within 2.5 minutes of the time the row implies. */
+/** The timetable's train for a row of the board: same last station, and due within 3 minutes of the time the row implies.
+ * The board gives whole minutes, so real rows are off by up to 107 seconds. Trains to one last station are at least 6 minutes apart at night, so 3 cannot name the wrong one. */
 export function sameTrain(b: Board, x: Leaving, trains: Train[]): Train | undefined {
   const due = b.time.at + x.in * 60 - x.late, off = (t: Train) => Math.abs(t.departs - due);
-  return trains.filter(t => end(t.to) === end(x.to) && off(t) <= 150).sort((a, b) => off(a) - off(b))[0];
+  return trains.filter(t => end(t.to) === end(x.to) && off(t) <= 180).sort((a, b) => off(a) - off(b))[0];
 }
 /** Whole minutes late, rounded up: saying "yes" to someone who then misses the change is the worse mistake. */
 export const minutesLate = (x: Leaving) => Math.ceil(x.late / 60);
