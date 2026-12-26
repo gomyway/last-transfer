@@ -29,31 +29,13 @@ What the skill's answer changed, in commit d33b26f: the Vite build goes to `dist
 
 | When | What | File |
 |---|---|---|
-| 08:10 | Skill used for `amplify.yml`. What it does not cover (a zip upload, headers, redirects) is listed with the source used instead | [skill-session-3.txt](skill-session-3.txt) |
+| 08:10 to 08:14 | Skill used for `amplify.yml`: excerpt of the raw session log | [skill-session-3.txt](skill-session-3.txt) |
 | | The zip, tested as unpacked: file list, checks, sealed test field by field, screenshots | [hosting/](hosting/README.md) |
-| 09:58, 10:59 | Two zip uploads to AWS Amplify Hosting | [hosting/deploy.txt](hosting/deploy.txt) |
-| 11:07 to 11:08 | Checks on the live address | [hosting/live-address.txt](hosting/live-address.txt) |
+| 09:58, 10:59, 15:22 | Three zip uploads to AWS Amplify Hosting | [hosting/deploy.txt](hosting/deploy.txt) |
+| 15:55 to 15:56 | Checks on the live address, build 791e073, without a login | [hosting/live-address.txt](hosting/live-address.txt) |
 
-## Commit hashes, old and new
+The skill recommends Gen 3; choosing Amplify Hosting was our decision. From the skill came the shape of `amplify.yml` (without its backend phase, because this app has no backend) and `dist` as the output folder. It does not cover uploading a zip to Hosting, `customHttp.yml` or redirect rules. Those come from the Amplify Hosting User Guide: [manual deploys](https://docs.aws.amazon.com/amplify/hosting/userguide/manual-deploys.html), [custom headers](https://docs.aws.amazon.com/amplify/hosting/userguide/setting-custom-headers.html), [redirect examples](https://docs.aws.amazon.com/amplify/hosting/userguide/redirect-rewrite-examples.html).
 
-A private e-mail address was removed from the history; dates, messages and files are the same. Session excerpts and terminal logs are left as they were; only the commit line of hosting/run.txt was changed to the new hash.
+## Commit hashes in the logs
 
-| Old | New | Commit |
-|---|---|---|
-| 30cf359 | 2007283 | Add README |
-| aca0e21 | 9c69d41 | Add empty Gen 3 skeleton from aws-amplify skill: local init |
-| e4f0cc3 | d33b26f | Build the working core of Last Transfer |
-| fa14d3b | ceb51c2 | Name the commit that used the skill in the proof log |
-| 6a0b398 | 79a26ca | Design: stations go dark and light up with the hold; correct LT-07 and LT-10 to the sealed inputs |
-| 58ed133 | 4633a7b | Prepare for AWS Amplify Hosting: build settings, headers, error page, zip and its checks |
-| 12c7ce7 | 5578ca0 | Phone check: wait for the page to stop scrolling before the next click |
-| b5efb1d | 0737acb | Add the checks of the Amplify Hosting zip |
-| a04ecf5 | d006a92 | Add the rider's side: can I still get home, where it breaks, and what to ask for |
-| 7417180 | ef68f50 | Show the focus ring on the date field's calendar button; follow the longer tab order in the check |
-| b01ad3e | 6d094f0 | Do not hand a date that does not exist to the date field; add the desk input check |
-| 6ebe3fd | e9cb043 | Fetch the rider's side after the first answer, so that answer stays as fast as before |
-| bc32cb0 | 874c710 | Keep the journey's lamps under the bottom line |
-| 8419c96 | 96432db | Proof of the build with the rider's side; let the picture check wait on a busy machine |
-| f00fdaa | be8f45a | Add a sealed test for the wait at MacArthur, answered by the second route finder before the engine knows the rule |
-| f479f06 | 13661cc | Let the visitor set how long the last trains wait at MacArthur, show every wait, and use a headline that holds at each |
-| c7fc989 | f2251fd | Proof of the build with the wait at MacArthur |
+A private e-mail address was removed from the history on 26 December 2026, which gave the commits before 1ec3b85 new hashes; dates, messages and files stayed the same. Session excerpts and terminal logs are left word for word, so a hash inside them can be one from before. Find the commit by its message.

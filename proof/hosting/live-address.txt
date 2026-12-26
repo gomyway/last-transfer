@@ -1,4 +1,5 @@
-Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, 2026-12-26, 11:07 to 11:08 UTC
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit 791e073, 2026-12-26, 15:55 to 15:56 UTC
+Every page was opened in a new Chrome without any login, at 390 and 1280 pixels.
 
 Three site checks fail, all known: Hosting answers an unknown address with our error page but status 200 (two checks), and customHttp.yml is not sent as built.
 
@@ -23,27 +24,28 @@ ok   same bytes: /404.html
 FAIL same bytes: /customHttp.yml 200
 ok   same bytes: /icon.svg 
 ok   same bytes: /index.html 
-ok   same bytes: /assets/index-BW1w5_Rr.js 
+ok   same bytes: /assets/index-CcEAm1vT.js 
 ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   same bytes: /assets/ride-worker-CNNtYhkj.js 
-ok   same bytes: /assets/rider-BlexF9ht.js 
-ok   same bytes: /assets/rider-D6knHBLo.css 
+ok   same bytes: /assets/ride-worker-DHqsDUYW.js 
+ok   same bytes: /assets/rider-BkUqwWKV.js 
+ok   same bytes: /assets/rider-P0GU9T4p.css 
 ok   same bytes: /assets/style-CRc_ehdx.css 
 ok   same bytes: /assets/worker-DpYLnKHe.js 
-ok   same bytes: <path> 
-ok   same bytes: <path> 
-ok   same bytes: <path> 
+ok   same bytes: /data/SOURCE.md 
+ok   same bytes: /data/bart-to-2027-01-10-evening.json 
+ok   same bytes: /data/bart-v72-evening.json 
+ok   same bytes: /data/bart-v72.json 
 ok   headers as in customHttp.yml: / 
 ok   headers as in customHttp.yml: /no/such/page 
-ok   headers as in customHttp.yml: <path> 
-ok   headers as in customHttp.yml: /assets/index-BW1w5_Rr.js 
+ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
+ok   headers as in customHttp.yml: /assets/index-CcEAm1vT.js 
 ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   headers as in customHttp.yml: /assets/ride-worker-CNNtYhkj.js 
-ok   headers as in customHttp.yml: /assets/rider-BlexF9ht.js 
-ok   headers as in customHttp.yml: /assets/rider-D6knHBLo.css 
+ok   headers as in customHttp.yml: /assets/ride-worker-DHqsDUYW.js 
+ok   headers as in customHttp.yml: /assets/rider-BkUqwWKV.js 
+ok   headers as in customHttp.yml: /assets/rider-P0GU9T4p.css 
 ok   headers as in customHttp.yml: /assets/style-CRc_ehdx.css 
 ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
-37 of 40 pass {"files":["/","/assets/style-CRc_ehdx.css","<path>
+38 of 41 pass {"files":["/","/data/bart-v72-evening.json","/assets/style-CRc_ehdx.css","/assets/index-CcEAm1vT.js","/assets/worker-DpYLnKHe.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/rider-BkUqwWKV.js","/assets/rider-P0GU9T4p.css"],"first_answer":235862,"with_whole_timetable":1372492}
 
 == scripts/desk.mjs
 ok   1 the first case | Hold the last train 3 minutes. 35 stations come back.
@@ -110,3 +112,37 @@ ok   link answers | https://www.bart.gov/sites/default/files/2025-05/CS2024_Repo
 ok   390 px: no sideways scroll | 
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
+
+== scripts/tonight.mjs (REAL=1)
+ok   nothing is asked of BART before the button is pressed | 
+ok   1 airport at 12:09 a.m.: tonight is still Saturday the 26th | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.
+ok     the board shows the train, 7 minutes late | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Coliseumin 13 min7 min lateI am on this oneLook again
+ok     one request, with the station and nothing else | https://api.bart.gov/api/etd.aspx?cmd=etd&orig=OAKL&key=MW9S-E7SL-26DU-VV8V&json=y
+ok     its delay is taken over | No. You miss the last Richmond train by 3 minutes.
+ok     the request names tonight's train | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.Copy
+ok     no way to the desk, which does not have tonight's timetable | 
+ok   2 the same train on time | Yes, and at the time you planned.
+ok   3 more than 15 minutes late | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Coliseumin 26 min20 min lateToo late for this page: it tries up to 15 minutesLook again
+ok   4 cancelled | Leaving Oakland Airport, from BART's live board at 12:09 a.m.ColiseumcancelledLook again
+ok   5 a train we do not know | Leaving Oakland Airport, from BART's live board at 12:09 a.m.Yardin 6 minon timeNone of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:15 a.m. to Coliseum, or try a delay below.Look again
+ok   6 the board is two hours old | BART's live board was last updated at 10:01 p.m., so it cannot say how late trains are now. The timetable still works: set the delay yourself.Look again
+ok   7 no trains listed | BART lists no train leaving Oakland Airport at 12:09 a.m. The timetable still works: set the delay yourself.Look again
+ok   8 BART answers with an error | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   9 BART answers with a web page | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   10 no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   11 markup in a name is shown as text | Leaving Oakland Airport, from BART's live board at 12:09 a.m.<img src=x>in 6 minon timeI am on this oneLook again
+ok   12 another station asks BART again | Saturday 26 December 2026: the last train from Dublin that gets you to Downtown Berkeley leaves at 11:45 p.m.
+ok   13 the same station twice | You are already there. Choose another station.
+ok   14 noon | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   15 New Year's Eve | Thursday 31 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   16 last night of the old timetable | Sunday 10 January 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   17 first night of the new one | Monday 11 January 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   18 a summer night | Thursday 1 July 2027: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok   19 after the last train, 2 a.m. | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m. / No. You miss the last Richmond train by 3 minutes.
+ok     it says so | 
+ok   20 after the timetable ends | This timetable ended on Sunday 8 August 2027, so it cannot answer for tonight.
+ok   390 px: no sideways scroll | 
+ok   390 px: buttons are at least 44 px high | 44,44
+ok   320 px: no sideways scroll | 
+ok   no console errors | 
+ok   BART itself answers this page | BART lists no train leaving Oakland Airport at 7:56 a.m. The timetable still works: set the delay yourself.Look again

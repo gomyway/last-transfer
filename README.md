@@ -26,29 +26,46 @@ What Last Transfer adds: trains that meet anywhere else, such as the airport tra
 
 ## Run it
 
-Needs Node.js 22.6 or later.
+Needs Node.js 22.6 or later and nothing else. In a clone of this repository, install, test and check that the app starts. This ends by itself:
 
 ```sh
 npm ci
-npm start          # then open the address it prints
 npm test
+npm run build
+npm start -- --host 127.0.0.1 --port 4399 --strictPort & sleep 8
+node -e "fetch('http://127.0.0.1:4399/').then(r => { console.log('the app answers', r.status); process.exit(r.ok ? 0 : 1) })"
+kill $!
 ```
+
+To use the app on your computer, start it and open the address it prints. It runs until you press Ctrl+C:
+
+```text
+npm start
+```
+
+The benefit number below, worked out again from the timetable (one to a few minutes, no install needed):
+
+```sh
+npm run benefit
+```
+
+Rows marked P in this table also need Python 3, rows marked C need Chrome (set `CHROME` to its path if it is not `/usr/bin/google-chrome`).
 
 | Command | What it does |
 |---|---|
 | `npm run build` | Builds the static site into `dist/` |
-| `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions (about a minute) |
+| `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions |
 | `WAIT=5 npm run benefit` | The same with trains waiting up to 5 minutes at MacArthur |
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
-| `npm run crosscheck` | Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
+| `npm run crosscheck` | P. Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
 | `npm run case -- tests/last-transfer/macarthur.json` | Runs one case on the whole timetable |
-| `npm run build && node scripts/screens.mjs OUT` | Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
-| `npm run build && node scripts/controls.mjs` | Uses the app by keyboard, presses every control, checks reduced motion |
-| `npm run build && node scripts/rider.mjs OUT` | Tries the rider's side with 22 inputs, good and bad, every control and both widths |
-| `npm run build && node scripts/tonight.mjs OUT` | Tries the live side with 20 clocks and replies from BART, good and bad (`REAL=1` also asks BART itself) |
-| `SITE=http://localhost:4400/ node scripts/desk.mjs` | Tries 20 inputs, good and bad, on the control desk's side of a served site |
+| `npm run build && node scripts/screens.mjs OUT` | C. Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
+| `npm run build && node scripts/controls.mjs` | C. Uses the app by keyboard, presses every control, checks reduced motion |
+| `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 22 inputs, good and bad, every control and both widths |
+| `npm run build && node scripts/tonight.mjs OUT` | C. Tries the live side with 20 clocks and replies from BART, good and bad (`REAL=1` also asks BART itself) |
+| `SITE=http://localhost:4400/ node scripts/desk.mjs` | C. Tries 20 inputs, good and bad, on the control desk's side of a served site |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
-| `npm run build && npm run phone` | Times the app at phone speed and checks it in Chrome |
+| `npm run build && npm run phone` | C. Times the app at phone speed and checks it in Chrome |
 
 ## How it works
 
@@ -84,7 +101,9 @@ The site is plain files. It runs on AWS Amplify Hosting at https://main.dxhd9ikc
 | `redirects.json` | The rule that shows `404.html` for an unknown address. It is not read from a zip: set it on the app |
 | `amplify.jsonc` | Settings for the other route, Amplify Gen 3. Amplify Hosting does not use it |
 
-```sh
+To make the zip and try it on your own computer you need Python 3, `unzip` and Chrome. `serve.mjs` runs until you press Ctrl+C, so run `live.mjs` in a second terminal:
+
+```text
 npm ci && npm run build
 python3 scripts/pack.py dist site.zip              # stops if a key, private path or source map is inside
 mkdir site && unzip -q site.zip -d site
@@ -108,6 +127,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
 - The control desk uses the published timetable, not live trains. Its delays are examples. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
+- Oakland Airport is an exception so far: at every look on 26 December 2026 (4:21 to 8:00 a.m.) BART's live board showed no train from there, and its full list had 49 stations, without the airport. So for the first example you set the delay yourself.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
@@ -119,9 +139,9 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 
 ## Data and licence
 
-The code is under the [MIT licence](LICENSE). The timetable is not: see [its source, receipt and terms](public/data/SOURCE.md). To rebuild it from the archive named there (the import stops if the archive's SHA-256 differs):
+The code is under the [MIT licence](LICENSE). The timetable is not: see [its source, receipt and terms](public/data/SOURCE.md). To rebuild it you need Python 3 and the archive named there, `google_transit.zip`, which is not in this repository. The import stops if the archive's SHA-256 differs:
 
-```sh
+```text
 python3 scripts/import_feed.py google_transit.zip public/data/bart-v72.json
 python3 scripts/make_evening.py public/data/bart-v72.json public/data/bart-v72-evening.json
 ```

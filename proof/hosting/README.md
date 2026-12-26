@@ -1,6 +1,6 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26 on our own machine from a new clone of the commit "Keep the header on one line at 1280 pixels too" (791e073) with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. When this was written the zip was not uploaded yet. The [deploy log](deploy.txt) and the [checks on the live address](live-address.txt) are of the version before it, commit 13661cc.
+Built and tested 2026-12-26 on our own machine from a new clone of the commit "Keep the header on one line at 1280 pixels too" (791e073) with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip was uploaded at 15:22 UTC and is the version now live: see the [deploy log](deploy.txt) and the [checks on the live address](live-address.txt).
 
 - Zip 314,643 bytes, SHA-256 `06b02344814f33cf2d3a6ff41103990deb18af670f7b1b2dc7c988c866702b77`; two builds gave the same zip.
 - Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
@@ -12,7 +12,7 @@ Built and tested 2026-12-26 on our own machine from a new clone of the commit "K
 
 Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png). Tonight, with a simulated reply: [390](tonight-390.png), [1280](tonight-1280.png).
 
-Pictures: [main at 390](main-390.png), [main at 1280](main-1280.png), [error page at 390](404-390.png), [error page at 1280](404-1280.png).
+Pictures, taken on the live address: [main at 390](main-390.png), [main at 1280](main-1280.png), [error page at 390](404-390.png), [error page at 1280](404-1280.png).
 
 ## One failure in an earlier build
 
