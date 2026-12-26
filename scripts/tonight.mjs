@@ -46,6 +46,7 @@ check("2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday 
 check("  the board shows the train, 7 minutes late", /Richmond.*in 11 min.*7 min late/.test(await text(p, ".board")), await text(p, ".board"));
 check("  one request, with the station and nothing else", p.asked.length === 1 && /orig=COLS&key=[\w-]+&json=y$/.test(p.asked[0]), p.asked);
 await press(p, ".board li button"); check("  its delay is taken over", /7 minutes late/.test(await text(p, ".howlate label")) && /^Yes, 7 minutes later/.test(await title(p)), await title(p));
+check("  a delay from the board is never called simulated", !/simulat/i.test(await text(p, ".ride")), await text(p, ".howlate label"));
 check("  the message names tonight's train", /12:33 a\.m\. train from Coliseum, 7 minutes late/.test(await text(p, ".cando blockquote")), await text(p, ".cando blockquote"));
 await shot(p, "tonight-1280");
 p.reply = board(D, T, 4, 0); await press(p, ".board > button"); await press(p, ".board li button");

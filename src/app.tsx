@@ -14,12 +14,15 @@ const FEED_FAILED = "The timetable did not arrive.";
 const BAD_LINK = "This link does not match a train in the timetable.";
 const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Wait must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
 const same = ({ wait: _, ...a }: Case, { wait: __, ...b }: Case) => JSON.stringify(a) === JSON.stringify(b);
-const toHash = (c: Case, hold: number) =>
-  "#" + [c.date, c.earliest, c.late.trip, c.late.seq, c.late.minutes, c.connection.from.trip, c.connection.from.seq, c.connection.to.trip, c.connection.to.seq, hold, ...(c.wait ? [c.wait] : [])].join("/");
-function fromHash(): { case: Case; hold: number } | undefined {
-  const p = location.hash.slice(1).split("/");
+/** A delay from BART's live board, or one a rider sets for tonight, is not simulated. Links to such a case end in "/live". */
+const delayKey = (c: Omit<Case, "connection">) => [c.date, c.late.trip, c.late.minutes].join("/");
+const toHash = (c: Case, hold: number, actual: boolean) =>
+  "#" + [c.date, c.earliest, c.late.trip, c.late.seq, c.late.minutes, c.connection.from.trip, c.connection.from.seq, c.connection.to.trip, c.connection.to.seq, hold, ...(c.wait ? [c.wait] : []), ...(actual ? ["live"] : [])].join("/");
+function fromHash(): { case: Case; hold: number; actual: boolean } | undefined {
+  const p = location.hash.slice(1).split("/"), actual = p.at(-1) === "live";
+  if (actual) p.pop();
   if ((p.length !== 10 && p.length !== 11) || !/^\d{4}-\d\d-\d\d$/.test(p[0]) || !/^\d\d:\d\d$/.test(p[1]) || !p.slice(2).every(x => /^\d+$/.test(x))) return;
-  return { hold: Math.min(5, +p[9]), case: { date: p[0], earliest: p[1], late: { trip: p[2], seq: +p[3], minutes: +p[4] },
+  return { actual, hold: Math.min(5, +p[9]), case: { date: p[0], earliest: p[1], late: { trip: p[2], seq: +p[3], minutes: +p[4] },
     connection: { from: { trip: p[5], seq: +p[6] }, to: { trip: p[7], seq: +p[8] } }, ...(+(p[10] ?? 0) ? { wait: +p[10] } : {}) } };
 }
 
@@ -28,6 +31,7 @@ export function App() {
   const [feed, setFeed] = useState<Feed>();
   const [tab, setTab] = useState(linked ? EXAMPLES.find(e => same(e.case, linked.case))?.id ?? OWN : EXAMPLES[0].id);
   const [draft, setDraft] = useState<Case>(linked?.case ?? EXAMPLES[0].case);
+  const [actual, setActual] = useState(linked?.actual ? delayKey(linked.case) : "");
   const [answer, setAnswer] = useState<Answer>();
   const [hold, setHold] = useState(linked?.hold ?? 0);
   const [focus, setFocus] = useState<string>();
@@ -71,7 +75,7 @@ export function App() {
   // The rider's side is fetched after the first answer, so it never delays it.
   useEffect(() => { if (answer || error) import("./rider.tsx").then(m => setRider(() => m.Rider), () => {}); }, [!answer && !error]);
   // A rider's link stays in the address until the visitor changes something at the desk.
-  useEffect(() => { if (answer && !busy && !(location.hash.startsWith("#ride") && tab === EXAMPLES[0].id && !hold)) history.replaceState(null, "", toHash(answer.case, hold)); }, [answer, hold, busy]);
+  useEffect(() => { if (answer && !busy && !(location.hash.startsWith("#ride") && tab === EXAMPLES[0].id && !hold)) history.replaceState(null, "", toHash(answer.case, hold, delayKey(answer.case) === actual)); }, [answer, hold, busy]);
 
   const example = (id: string) => {
     const e = EXAMPLES.find(x => x.id === id)!;
@@ -176,7 +180,7 @@ export function App() {
         <section class="picture"><Network /></section>
       </> : <>
         <section class="lead">
-          <Setup feed={feed} c={c} meets={holdable} lost={r.lost.length} />
+          <Setup feed={feed} c={c} simulated={delayKey(c) !== actual} meets={holdable} lost={r.lost.length} />
           <h1>{title.split(/(?<=\.) (?=\d)/).map((x, i) => i ? <> <span class="nb">{x}</span></> : x)}</h1>
           <p class="outcome" aria-live="polite">{outcome(feed, r, holdable ? hold : 0)}</p>
           {holdable && <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={holdFor} />}
@@ -205,11 +209,11 @@ export function App() {
       </>}
     </main>
     {feed && r && c && !error && !empty && <Meet rows={rows} wait={wait} c={c} feed={feed} meets={holdable} />}
-    {Rider && <Rider feed={feed} Pick={WaitPick} wait={wait} onWait={setWait} onDesk={next => { const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
-    {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
+    {Rider && <Rider feed={feed} Pick={WaitPick} wait={wait} onWait={setWait} onDesk={(next, isActual) => { setActual(isActual ? delayKey(next) : ""); const e = document.querySelector("main"); setTab(OWN); setHold(0); setFocus(undefined); setDraft(next); send({ kind: "solve", case: next, options: true }); e?.scrollIntoView({ block: "start" }); }} />}
+    {feed && r && c && b && group && !error && !empty && <Keep feed={feed} c={c} simulated={delayKey(c) !== actual} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net(b.minutes + 1) < net(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     <Dana />
     {feed && r && c && !error && !empty && <Details feed={feed} answer={answer} hold={hold} verified={verified} onVerify={() => send({ kind: "verify", case: c })} onCutoff={earliest => pick({ earliest })} />}
-    <footer>Control desk: the published timetable for {longDate(draft.date)}, with an example delay. {waitSays(wait)}</footer>
+    <footer>Control desk: the published timetable for {longDate(draft.date)}, with {delayKey(draft) === actual ? "the delay from your own journey" : "a simulated delay"}. {waitSays(wait)}</footer>
   </>;
 }
 const waitsKey = ({ wait: _, ...c }: Case) => JSON.stringify(c);
@@ -253,16 +257,16 @@ function Dana() {
       <p>Dana runs the night desk. A train is late, and the habit is simple: hold the next one just long enough to make the change. Done every time, {n(BENEFIT.nothing)} of {n(BENEFIT.holds)} such holds bring back no station pair at all, and {BENEFIT.harm} put other pairs out of reach. Last Transfer shows that before the train is held.</p>
       <p class="invented">Dana is invented. The trains and times are from the published timetable.</p></div>
     <div class="assume"><h3>What the number assumes</h3><ul>
-      <li>{n(BENEFIT.cases)} example delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
+      <li>{n(BENEFIT.cases)} simulated delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
       <li>We assumed this habit. It is not how BART says it works. No train waits at MacArthur in this count. With waits of 1, 2, 5 or 10 minutes there, it is 80 to 86 of every 100.</li>
       </ul><details><summary>How holds and delays are counted</summary>
       <p>Each delay counts the same; real delays are not spread evenly. One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes. Station pairs are counted, never riders.</p></details></div>
   </section>;
 }
 
-function Setup({ feed, c, meets, lost }: { feed: Feed; c: Case; meets: boolean; lost: number }) {
+function Setup({ feed, c, simulated, meets, lost }: { feed: Feed; c: Case; simulated: boolean; meets: boolean; lost: number }) {
   const v = feed.trips[c.late.trip].visits, at = name(feed, stationAt(feed, c.late)), first = c.late.seq === v[0][0];
-  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>{first ? " from its first stop" : ` from ${at}`}. {meets
+  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>{simulated && " (simulated delay)"}{first ? " from its first stop" : ` from ${at}`}. {meets
       ? <>At {name(feed, stationAt(feed, c.connection.to))} it should meet {trainName(feed, c)}. How long should that train wait?</>
       : !lost && "Every journey that starts after the cutoff still has a way through."}</p>;
 }
@@ -294,7 +298,7 @@ function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: 
     <label class="wide">Late train <select disabled={!trips.length} value={late.trip} onChange={e => onPick({ late: { ...late, trip: e.currentTarget.value, seq: feed.trips[e.currentTarget.value].visits[0][0] } })}>
       {!trips.length && <option value={late.trip}>No trains this late</option>}
       {trips.map(t => <option key={t.id} value={t.id}>{clockTime(t.departs)} {name(feed, t.from)} to {name(feed, t.to)}</option>)}</select></label>
-    <label>Delay starts at <select disabled={!trips.length} value={late.seq} onChange={e => onPick({ late: { ...late, seq: +e.currentTarget.value } })}>
+    <label class="wide">Delay starts at <select disabled={!trips.length} value={late.seq} onChange={e => onPick({ late: { ...late, seq: +e.currentTarget.value } })}>
       {visits.slice(0, -1).map((v, i) => <option key={v[0]} value={v[0]}>{name(feed, feed.platforms[v[1]])}{i ? "" : " (first stop)"}</option>)}</select></label>
     <label>Delay: {minutes} min <input type="range" disabled={!trips.length} min={1} max={15} value={minutes} onInput={e => setMinutes(+e.currentTarget.value)}
       onChange={e => onPick({ late: { ...late, minutes: +e.currentTarget.value } })} /></label>
@@ -303,11 +307,11 @@ function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: 
 
 function Held({ feed, options, now, onPick }: { feed: Feed; options: NonNullable<Answer["options"]>; now: Connection; onPick: (c: Connection) => void }) {
   const key = (x: Connection) => `${x.from.seq}/${x.to.trip}/${x.to.seq}`;
-  const says = (o: (typeof options)[number]) => o.kind === "none" ? "no hold helps" : `${o.minutes} min brings back ${o.rescued}${o.newLosses ? `, loses ${o.newLosses}` : ""}`;
-  return <label class="held">Train to hold. We tried {options.length}; the best is first.
+  const says = (o: (typeof options)[number]) => o.kind === "none" ? "no help" : o.newLosses ? `${o.minutes} min, +${o.rescued} −${o.newLosses}` : `${o.minutes} min, ${o.rescued} back`;
+  return <label class="held">Train to hold. We tried {options.length}; the best is first.{options.some(o => o.newLosses) && " + is pairs back, − is pairs lost."}
     <select value={key(now)} onChange={e => onPick(options.find(o => key(o.connection) === e.currentTarget.value)!.connection)}>
       {options.map(o => { const e = o.connection.to; return <option key={key(o.connection)} value={key(o.connection)}>
-        {name(feed, lastStation(feed, e.trip))} train, {clockTime(visitAt(feed, e)[3])} at {name(feed, stationAt(feed, e))}: {says(o)}</option>; })}
+        {name(feed, lastStation(feed, e.trip))} {clockTime(visitAt(feed, e)[3]).slice(0, -5)}, {name(feed, stationAt(feed, e)).replace(" St Oakland", " St")}: {says(o)}</option>; })}
     </select></label>;
 }
 
