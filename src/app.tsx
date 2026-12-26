@@ -7,7 +7,7 @@ import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
 import { type Case, type Connection, clockTime, dateRange, lastStation, lateTrips, longDate, name, stationAt, vantage, visitAt } from "./last-transfer/timetable.ts";
 import { BENEFIT } from "./benefit.ts";
 import { Keep } from "./card.tsx";
-import { Rider } from "./rider.tsx";
+import { Rider, real } from "./rider.tsx";
 import { Bars, Change, Network } from "./pictures.tsx";
 
 const OWN = "own";
@@ -240,7 +240,7 @@ function Picker({ feed, draft, onPick }: { feed: Feed; draft: Case; onPick: (c: 
   useEffect(() => setMinutes(draft.late.minutes), [draft.late.minutes]);
   const late = draft.late;
   return <form class="picker" onSubmit={e => e.preventDefault()}>
-    <label>Night of <input type="date" value={draft.date} min={range.min} max={range.max} required
+    <label>Night of <input type="date" value={real(draft.date) ? draft.date : ""} min={range.min} max={range.max} required
       onChange={e => { const d = e.currentTarget; if (d.validity.valid && d.value) onPick({ date: d.value }); }} /></label>
     <label class="wide">Late train <select disabled={!trips.length} value={late.trip} onChange={e => onPick({ late: { ...late, trip: e.currentTarget.value, seq: feed.trips[e.currentTarget.value].visits[0][0] } })}>
       {!trips.length && <option value={late.trip}>No trains this late</option>}

@@ -5,7 +5,7 @@ import type { Job } from "./last-transfer/protocol.ts";
 import { type Ask, FIRST, type Leg, type Ride } from "./last-transfer/rider.ts";
 import { type Case, clockTime, dateRange, longDate, name, seconds } from "./last-transfer/timetable.ts";
 
-const real = (d: string) => { const t = new Date(d + "T12:00:00Z"); return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === d; };
+export const real = (d: string) => { const t = new Date(d + "T12:00:00Z"); return !Number.isNaN(+t) && t.toISOString().slice(0, 10) === d; };
 const START: Ask = { date: "2027-01-23", from: "OAKL", to: "DBRK", trip: "2049692", minutes: 7 };
 export function rideFromHash(): Ask | undefined {
   const m = /^#ride\/(\d{4}-\d\d-\d\d)\/(\w{4})\/(\w{4})\/(\d+)\/(\d{1,2})$/.exec(location.hash);
