@@ -58,6 +58,8 @@ for (let i = 0; i < runs; i++) {
     requestAnimationFrame(() => setTimeout(() => done(performance.now() - t)));
   })));
   if (!i) check("hold 3 restores all 35", (await text(p, ".outcome")).includes("all 35 are back"), await text(p, ".outcome"));
+  // A hold scrolls the map into view. Wait until the page stands still, or the click lands beside the button.
+  await p.waitForFunction(() => { const y = scrollY, still = window.lastY === y; window.stillFor = still ? (window.stillFor ?? 0) + 1 : 0; window.lastY = y; return window.stillFor >= 5; }, { polling: 100 });
   const t = performance.now();
   await p.click("nav button:nth-child(4)"); await p.waitForSelector("main:not(.busy) .held select");
   times.ownSearch.push(performance.now() - t);
