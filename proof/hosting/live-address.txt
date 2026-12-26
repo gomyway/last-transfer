@@ -1,0 +1,112 @@
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, 2026-12-26, 11:07 to 11:08 UTC
+
+Three site checks fail, all known: Hosting answers an unknown address with our error page but status 200 (two checks), and customHttp.yml is not sent as built.
+
+== scripts/live.mjs
+ok   390: The headline says no hold is needed. 
+ok   390: The headline names the hold. 
+ok   390: All 35 stations are back. 
+ok   390: no sideways scroll 
+ok   390: the whole timetable gives the same answer 
+ok   390: console is clean and nothing comes from another site 
+FAIL 390: an unknown address answers 404 with the error page 200
+ok   390: its link leads to the app 
+ok   1280: The headline says no hold is needed. 
+ok   1280: The headline names the hold. 
+ok   1280: All 35 stations are back. 
+ok   1280: no sideways scroll 
+ok   1280: the whole timetable gives the same answer 
+ok   1280: console is clean and nothing comes from another site 
+FAIL 1280: an unknown address answers 404 with the error page 304
+ok   1280: its link leads to the app 
+ok   same bytes: /404.html 
+FAIL same bytes: /customHttp.yml 200
+ok   same bytes: /icon.svg 
+ok   same bytes: /index.html 
+ok   same bytes: /assets/index-BW1w5_Rr.js 
+ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
+ok   same bytes: /assets/ride-worker-CNNtYhkj.js 
+ok   same bytes: /assets/rider-BlexF9ht.js 
+ok   same bytes: /assets/rider-D6knHBLo.css 
+ok   same bytes: /assets/style-CRc_ehdx.css 
+ok   same bytes: /assets/worker-DpYLnKHe.js 
+ok   same bytes: <path> 
+ok   same bytes: <path> 
+ok   same bytes: <path> 
+ok   headers as in customHttp.yml: / 
+ok   headers as in customHttp.yml: /no/such/page 
+ok   headers as in customHttp.yml: <path> 
+ok   headers as in customHttp.yml: /assets/index-BW1w5_Rr.js 
+ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
+ok   headers as in customHttp.yml: /assets/ride-worker-CNNtYhkj.js 
+ok   headers as in customHttp.yml: /assets/rider-BlexF9ht.js 
+ok   headers as in customHttp.yml: /assets/rider-D6knHBLo.css 
+ok   headers as in customHttp.yml: /assets/style-CRc_ehdx.css 
+ok   headers as in customHttp.yml: /assets/worker-DpYLnKHe.js 
+37 of 40 pass {"files":["/","/assets/style-CRc_ehdx.css","<path>
+
+== scripts/desk.mjs
+ok   1 the first case | Hold the last train 3 minutes. 35 stations come back.
+ok   2 held 4 in the link | Hold the last train 3 minutes. 35 stations come back.
+ok   3 one minute late | Nobody needs to hold a train.
+ok   4 fifteen late | No hold brings these journeys back.
+ok   5 delay of 0 | This link does not match a train in the timetable.
+ok   6 delay of 99 | This link does not match a train in the timetable.
+ok   7 a train that does not exist | This link does not match a train in the timetable.
+ok   8 a night before the timetable | This link does not match a train in the timetable.
+ok   9 a night after it | This link does not match a train in the timetable.
+ok   10 a date that does not exist | This link does not match a train in the timetable.
+ok   11 a cutoff of 99:99 | This link does not match a train in the timetable.
+ok   12 a link cut short | Hold the last train 3 minutes. 35 stations come back.
+ok   13 plain words after the # | Hold the last train 3 minutes. 35 stations come back.
+ok   14 a weekday | Hold the last train 3 minutes. 35 stations come back.
+ok   15 a Sunday, 12 late | No hold brings these journeys back.
+ok   16 the last train on the list | Nobody needs to hold a train.
+ok   17 a holiday | Nobody needs to hold a train.
+ok   18 a Saturday, first train, 15 late | Nobody needs to hold a train.
+ok   19 an empty date | Nobody needs to hold a train.
+ok   20 a date years away | Nobody needs to hold a train.
+ok   no console errors | 
+
+== scripts/rider.mjs
+ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
+ok     it asks for 3 minutes, until 12:36 | What you can doAsk for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision is BART's.I am on the 12:15 a.m
+ok   2 4 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   3 1 late | Yes, and at the time you planned. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   4 15 late | No. You miss the last Richmond train by 11 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   5 same station | You are already there. Choose another station. / no lamps
+ok   6 back to a real one | No. You miss the last Richmond train by 3 minutes. / You get there if it is up to 4 minutes late. From 5, you do not.
+ok   7 Antioch to the airport, 5 late | No. You miss the last Berryessa train by 2 minutes. / You get there if it is up to 3 minutes late. From 4, you do not.
+ok   8 Dublin to Richmond, 9 late | Yes, and at the time you planned. / You get there with any delay up to 15 minutes.
+ok   9 Berryessa to SF Airport, no train | No train gets you there that late. / no lamps
+ok   10 one stop | Yes, 5 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   11 a weekday | Yes, 8 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   12 a Sunday | No. You miss the last Berryessa train by 10 minutes. / You do not get there if it is late at all.
+ok   13 a holiday | Yes, and at the time you planned. / You get there if it is up to 13 minutes late. From 14, you do not.
+ok   14 first night of the timetable | No. You miss the last Millbrae train by 1 minute. / You get there if it is up to 5 minutes late. From 6, you do not.
+ok   15 last night | Yes, 6 minutes later than planned. / You get there with any delay up to 15 minutes.
+ok   16 an empty date is left alone | Yes, 6 minutes later than planned.
+ok   17 a date outside the timetable is left alone | Yes, 6 minutes later than planned.
+ok   18 a link with a wrong station | No. You miss the last Richmond train by 3 minutes.
+ok   19 a link cut short | No. You miss the last Richmond train by 3 minutes.
+ok   20 a link with an unknown train | No. You miss the last Richmond train by 3 minutes.
+ok   21 a link with a date that does not exist | No. You miss the last Richmond train by 3 minutes.
+ok   22 a link with a delay of 99 | No. You miss the last Richmond train by 3 minutes.
+ok   does something: copy the request | 
+ok     the request is on the clipboard | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.
+ok   does something: copy the message | 
+ok     the message is on the clipboard | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. No train gets me to Downtown Berkeley after that. I can get as far as Coliseum, at 12:32 a.m. Can you meet me there?
+ok   does something: stations out of reach | 
+ok   does something: copy a link | 
+ok     the link opens the same journey | #ride/2027-01-23/OAKL/DBRK/2049692/7
+ok   does something: the earlier train | 
+ok     the earlier train still gets there | Yes, and at the time you planned.
+ok   choosing the last train again | No. You miss the last Richmond train by 3 minutes.
+ok   the desk opens on this hold | Hold the last train 3 minutes. 35 stations come back.
+ok   the button at the top leads here | 
+ok   link answers | https://www.bart.gov/guide/latenight 200
+ok   link answers | https://www.bart.gov/schedules/eta 200
+ok   link answers | https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_050225.pdf 200
+ok   390 px: no sideways scroll | 
+ok   320 px: no sideways scroll | 
+ok   no console errors | 

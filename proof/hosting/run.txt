@@ -1,5 +1,5 @@
 2026-12-26T10:44:57Z
-f479f06794ca4ba065ad7045ca044851780a21ac
+13661ccb9c3b4f900c4990f9ee85ba699a7bfc77
   run `npm fund` for details
 
 found 0 vulnerabilities

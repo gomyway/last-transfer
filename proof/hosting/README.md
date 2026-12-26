@@ -1,6 +1,6 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26 on our own machine from a new clone of the commit "Let the visitor set how long the last trains wait at MacArthur" with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. An older version was uploaded on 2026-12-26.
+Built and tested 2026-12-26 on our own machine from a new clone of the commit "Let the visitor set how long the last trains wait at MacArthur" with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip is live at https://main.dxhd9ikc9lrcl.amplifyapp.com since 2026-12-26 10:59 UTC: [deploy log](deploy.txt), [checks on the live address](live-address.txt).
 
 - Zip 297,574 bytes, SHA-256 `ea48dffb6887467205ef25d0c37abbbde6bb4513707cd8f2f48610b46c648f7b`; two builds gave the same zip.
 - Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
@@ -15,7 +15,7 @@ Pictures: [main at 390](main-390.png), [main at 1280](main-1280.png), [error pag
 
 ## One failure in an earlier build
 
-In the first run (commit 58ed133) the phone check stopped: it could not open "Pick your own". The app was not at fault. A hold scrolls the map into view, and on a busy machine the check clicked while the page was still moving, beside the button. It happened once in 170 traced repeats. The check now waits until the page stands still. The site's files did not change.
+In the first run (commit 4633a7b) the phone check stopped: it could not open "Pick your own". The app was not at fault. A hold scrolls the map into view, and on a busy machine the check clicked while the page was still moving, beside the button. It happened once in 170 traced repeats. The check now waits until the page stands still. The site's files did not change.
 
 ## Features that need a server
 

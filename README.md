@@ -1,5 +1,7 @@
 # Last Transfer
 
+**Live:** https://main.dxhd9ikc9lrcl.amplifyapp.com (on AWS Amplify Hosting) · **Code:** https://github.com/gomyway/last-transfer
+
 A train runs late near midnight. Which journeys are no longer possible that night, and how long should the connecting train wait?
 
 Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
@@ -57,7 +59,7 @@ npm test
 
 ## Hosting
 
-Every feature runs in the browser, so the site is plain files. It is prepared for AWS Amplify Hosting as a zip of the contents of `dist/`.
+Every feature runs in the browser, so the site is plain files. It runs on AWS Amplify Hosting at https://main.dxhd9ikc9lrcl.amplifyapp.com, uploaded as a zip of the contents of `dist/`.
 
 | File | Purpose |
 |---|---|
@@ -74,7 +76,7 @@ node scripts/serve.mjs site 4400                   # the same headers and error 
 node scripts/live.mjs http://localhost:4400 out site   # also takes the live address
 ```
 
-The checks of the zip are in [proof/hosting/](proof/hosting/README.md).
+The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [checks on the live address](proof/hosting/live-address.txt) are in [proof/hosting/](proof/hosting/README.md).
 
 ## What was measured
 

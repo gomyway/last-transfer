@@ -1,0 +1,27 @@
+AWS Amplify Hosting: zip uploads of Last Transfer, 2026-12-26 (UTC). Written from the upload job's records.
+
+Upload 1
+  app last-transfer, branch main, region us-east-2, job 1
+  finished 2026-12-26T09:58:05.383Z
+  commit 5578ca02668b100d67b323fe4e3d91c2a1459ddd
+  zip SHA-256 1549ec301e7b825986750cbc55b1773fe5065e05c28131f3ef6479ee44de93c1
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 10 of 10 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 1.3 s
+  check desktop: ok, result in 1 s
+  check not_found: ok, the error page, status 200
+
+Upload 2
+  app last-transfer, branch main, region us-east-2, job 2
+  finished 2026-12-26T10:59:48.460Z
+  commit 13661ccb9c3b4f900c4990f9ee85ba699a7bfc77
+  zip SHA-256 ea48dffb6887467205ef25d0c37abbbde6bb4513707cd8f2f48610b46c648f7b
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 13 of 13 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.7 s
+  check desktop: ok, result in 0.7 s
+  check not_found: ok, the error page, status 200
