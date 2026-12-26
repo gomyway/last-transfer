@@ -181,6 +181,7 @@ export function App() {
           <p class="outcome" aria-live="polite">{outcome(feed, r, holdable ? hold : 0)}</p>
           {holdable && <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={holdFor} />}
           {next && <p class="go"><button class="primary" onClick={next.go}>{next.say}</button></p>}
+          <p class="pairword">Station pair: from one station to another.</p>
           <Wait wait={wait} rows={rows} onWait={setWait} />
           {progress && <p class="progress" role="status">Trying each connecting train: {progress[0]} of {progress[1]}</p>}
         </section>
@@ -237,7 +238,7 @@ function Meet({ rows, wait, c, feed, meets }: { rows?: WaitRow[]; wait: number; 
       <thead><tr><th scope="col">Wait at MacArthur</th>{(meets ? [0, 1, 2, 3, 4, 5] : [0]).map(m => <th key={m} scope="col">{m ? `${m} min` : "No hold"}</th>)}<th scope="col">Best hold</th></tr></thead>
       <tbody>{rows.map(x => <tr key={x.from} class={wait >= x.from && wait <= x.to ? "now" : ""}><th scope="row">{span(x)}</th>
         {(meets ? x.dark : x.dark.slice(0, 1)).map((n, m) => <td key={m} class={n ? "" : "none"}>{n}</td>)}<td class="say">{advice(x)}</td></tr>)}</tbody></table></div>
-      <p class="rule">Our rule for the wait: the last train of each line at MacArthur waits for the other line's last trains if their riders can board within the time you set, and otherwise leaves. It stays that much later to the end of its run, so a wait can also cost a change further on. No train waits at other stations here. BART has <a href="https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m">timed last trains at Bay Fair</a> too, on New Year's Eve; we found nothing on a wait there.</p></>}</div>
+      <details><summary>Our exact rule for the wait</summary><p>The last train of each line at MacArthur waits for the other line's last trains if their riders can board within the time you set, and otherwise leaves. It stays that much later to the end of its run, so a wait can also cost a change further on. No train waits at other stations here. BART has <a href="https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m">timed last trains at Bay Fair</a> too, on New Year's Eve; we found nothing on a wait there.</p></details></>}</div>
   </section>;
 }
 const cutoffTime = (c: Case) => { const [h, m] = c.earliest.split(":").map(Number); return clockTime(h * 3600 + m * 60); };
@@ -253,10 +254,9 @@ function Dana() {
       <p class="invented">Dana is invented. The trains and times are from the published timetable.</p></div>
     <div class="assume"><h3>What the number assumes</h3><ul>
       <li>{n(BENEFIT.cases)} example delays: every train still running at 12:05 a.m. on {BENEFIT.nights} service days in January 2027, each 1 to 15 minutes late from its first stop.</li>
-      <li>Each delay counts the same. Real delays are not spread evenly.</li>
-      <li>One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes.</li>
       <li>We assumed this habit. It is not how BART says it works. No train waits at MacArthur in this count. With waits of 1, 2, 5 or 10 minutes there, it is 80 to 86 of every 100.</li>
-      <li>Station pairs are counted, never riders.</li></ul></div>
+      </ul><details><summary>How holds and delays are counted</summary>
+      <p>Each delay counts the same; real delays are not spread evenly. One train is held at a time, for 1 to 5 minutes, for a change to another line within 20 minutes. Station pairs are counted, never riders.</p></details></div>
   </section>;
 }
 

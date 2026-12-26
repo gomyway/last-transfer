@@ -23,6 +23,11 @@ export type Leaving = { to: string; name: string; /** Minutes until it leaves. *
 export type Board = { time: Moment; trains: Leaving[] };
 export const boardUrl = (station: string) => `https://api.bart.gov/api/etd.aspx?cmd=etd&orig=${station}&key=MW9S-E7SL-26DU-VV8V&json=y`;
 
+/** BART's live board has no trains from or to Oakland Airport: on 26 December 2026 its reply for the airport was always empty, and the airport was the one station missing from its list of all stations. */
+export const onBoard = (station: string) => station !== "OAKL";
+/** Where the live side starts instead: the airport train ends there, and BART's board covers it. */
+export const NEAREST = "COLS";
+
 const whole = (x: unknown) => typeof x === "string" && /^-?\d+$/.test(x) ? +x : undefined;
 /** Reads BART's reply. Throws when it is not a board; a row that cannot be read is left out. */
 export function readBoard(reply: any): Board {

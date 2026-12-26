@@ -113,7 +113,7 @@ noscript { display: block; padding: 40px 0; font-size: 1.2rem; }
 #app.missing { padding-block: 18vh; display: grid; gap: 18px; } .missing a { display: inline-block; justify-self: start; text-decoration: none; border-radius: 4px; margin-top: 8px; }
 
 .waitpick { margin-top: 16px; font-size: .97rem; } .waitpick label { margin-right: 6px; } .waitpick p { margin-top: 4px; color: var(--soft); }
-.meet-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px 48px; align-items: start; } .meet-part p { margin-top: 10px; } .meet-part .rule { font-size: .93rem; color: var(--soft); }
+.meet-part { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 20px 48px; align-items: start; } .meet-part p { margin-top: 10px; } .pairword { margin-top: 14px; font-size: .93rem; color: var(--soft); }
 .meet-part table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; } .meet-part caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
 .meet-part th, .meet-part td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--edge); font-weight: 400; } .meet-part th:first-child, .meet-part .say, .meet-part th:last-child { text-align: left; } .meet-part thead th { color: var(--soft); font-size: .9rem; vertical-align: bottom; }
 .meet-part td.none { color: var(--lamp); font-weight: 700; } .meet-part tr.now { background: #2b2b25; } .meet-part tr.now th { font-weight: 700; } .meet-part .say { padding-left: 14px; }

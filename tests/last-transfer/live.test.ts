@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import type { Feed } from "../../src/last-transfer/engine.ts";
-import { apart, fileFor, minutesLate, pacific, readBoard, sameTrain } from "../../src/last-transfer/live.ts";
+import { apart, fileFor, minutesLate, NEAREST, onBoard, pacific, readBoard, sameTrain } from "../../src/last-transfer/live.ts";
 import { more, ride } from "../../src/last-transfer/rider.ts";
 import { servicesOn } from "../../src/last-transfer/timetable.ts";
 
@@ -60,4 +60,16 @@ test("late trains to one last station are far enough apart to be told apart by d
     for (const t of r?.trains ?? []) { const e = t.to === "SFIA" ? "MLBR" : t.to, was = byEnd.get(e); if (was !== undefined) least = Math.min(least, t.departs - was); byEnd.set(e, t.departs); }
   }
   assert.ok(least >= 360, `${least} seconds`);
+});
+test("replies saved from BART: trains, a station with none, and a refusal", () => {
+  const sent = (f: string) => JSON.parse(readFileSync(new URL(`boards/${f}.json`, import.meta.url), "utf8")), at = { date: "2026-12-26", at: 8 * 3600 + 33 * 60 + 33 };
+  const cols = readBoard(sent("COLS")); assert.deepEqual(cols.time, at);
+  assert.deepEqual(cols.trains.filter(x => x.late).map(x => [x.to, x.in, minutesLate(x)]), [["RICH", 10, 2], ["DALY", 13, 2]]);
+  assert.equal(cols.trains.length, sent("COLS").root.station[0].etd.flatMap((e: any) => e.estimate).length);
+  assert.deepEqual(readBoard(sent("OAKL")), { time: at, trains: [] });
+  assert.throws(() => readBoard(sent("refused")));
+});
+test("the live side starts at a station BART's board covers", () => {
+  assert.equal(onBoard("OAKL"), false); assert.equal(onBoard(NEAREST), true);
+  assert.deepEqual(Object.keys(now.stations).filter(s => !onBoard(s)), ["OAKL"]);
 });

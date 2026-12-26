@@ -4,7 +4,7 @@ import type { ComponentType } from "preact";
 import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
 import type { Job } from "./last-transfer/protocol.ts";
-import { MAIN_FROM, NOW_FROM, pacific } from "./last-transfer/live.ts";
+import { MAIN_FROM, NEAREST, NOW_FROM, onBoard, pacific } from "./last-transfer/live.ts";
 import { Tonight } from "./tonight.tsx";
 import { type Ask, FIRST, type Leg, type Ride } from "./last-transfer/rider.ts";
 import { type Case, clockTime, dateRange, longDate, name, real, seconds } from "./last-transfer/timetable.ts";
@@ -26,6 +26,8 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   const [ride, setRide] = useState<Ride | null>(), [busy, setBusy] = useState(true), [failed, setFailed] = useState(false);
   const [stray, setStray] = useState(() => location.hash.startsWith("#ride") && !rideFromHash());
   const [minutes, setMinutes] = useState(ask.minutes), [live, setLive] = useState(false);
+  // The airport of the example gives way to a station on BART's live board. An airport the visitor chose does not.
+  const [chosen, setChosen] = useState(() => !!rideFromHash()), [moved, setMoved] = useState(false);
   const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false), waiting = useRef(wait);
   const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); send.current?.({ kind: "ride", ask: { ...a, wait: waiting.current } }); };
   useEffect(() => {
@@ -53,13 +55,16 @@ export function Rider({ feed, wait, onWait, Pick, onDesk }: { feed?: Feed; wait:
   if (!feed) return null;
   const stations = Object.keys(feed.stations).sort((a, b) => name(feed, a).localeCompare(name(feed, b))), range = { min: NOW_FROM, max: dateRange(feed).max };
   const same = ask.from === ask.to, r = same || failed ? undefined : ride, n = (s: string) => name(feed, s);
-  const pick = (id: "from" | "to") => <select value={ask[id]} onChange={e => go({ ...ask, [id]: e.currentTarget.value })}>{stations.map(s => <option key={s} value={s}>{n(s)}</option>)}</select>;
+  const pick = (id: "from" | "to") => <select value={ask[id]} onChange={e => { if (id === "from") { setChosen(true); setMoved(false); } go({ ...ask, [id]: e.currentTarget.value }); }}>{stations.map(s => <option key={s} value={s}>{n(s)}</option>)}</select>;
+  const near = !onBoard(ask.from) && ask.to !== NEAREST;
+  const start = (from: string) => { const { date } = pacific(new Date()); setLive(true); setMoved(from !== ask.from); go({ ...ask, from, date: date < range.min ? range.min : date > range.max ? range.max : date, trip: undefined }); };
   return <section class="ride" ref={box} aria-labelledby="ride-title">
     <h2 id="ride-title" tabIndex={-1}>Can I still get home?</h2>
     <p class="intro">Your train is late and it may be the last one. Put in your own journey, tonight or on any night from {day(range.min)} to {day(range.max)}.</p>
     {stray && <p class="stray" role="status">That link does not match this timetable. Here is an example instead.</p>}
     <Tonight until={range.max} on={live && ask.date === pacific(new Date()).date} from={ask.from} fromName={n(ask.from)} toName={n(ask.to)} endName={n} r={same || busy && r?.ask.from !== ask.from ? undefined : ride}
-      onStart={date => { setLive(true); go({ ...ask, date: date < range.min ? range.min : date > range.max ? range.max : date, trip: undefined }); }} onTrain={(trip, minutes) => go({ ...ask, trip, minutes })} />
+      instead={near && (live || !chosen) ? n(NEAREST) : undefined} moved={moved} onInstead={() => start(NEAREST)} onBack={() => { setLive(false); setMoved(false); setChosen(false); go(START); }}
+      onStart={() => start(near && !chosen ? NEAREST : ask.from)} onTrain={(trip, minutes) => go({ ...ask, trip, minutes })} />
     <form class="journey" onSubmit={e => e.preventDefault()}>
       <label>I get on at {pick("from")}</label>
       <label>I am going to {pick("to")}</label>

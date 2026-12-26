@@ -6,7 +6,7 @@ A train runs late near midnight. Which journeys are no longer possible that nigh
 
 Pick a late train. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: an airport train is 7 minutes late, and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes.
 
-**Riding, not running it?** Under "Can I still get home?", press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
+**Riding, not running it?** Under "Can I still get home?", press "Use tonight's trains, live": it finds your last way home tonight and asks BART how late the trains at your station are. It starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
 Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
@@ -62,7 +62,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run build && node scripts/screens.mjs OUT` | C. Photographs every state at 390 and 1280 pixels and checks contrast, tap size, overflow and console |
 | `npm run build && node scripts/controls.mjs` | C. Uses the app by keyboard, presses every control, checks reduced motion |
 | `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 22 inputs, good and bad, every control and both widths |
-| `npm run build && node scripts/tonight.mjs OUT` | C. Tries the live side with 20 clocks and replies from BART, good and bad (`REAL=1` also asks BART itself) |
+| `npm run build && node scripts/tonight.mjs OUT` | C. Tries the live side with set clocks and [replies BART really sent](tests/last-transfer/boards/README.md), for the night cases with changed times and delays, and with failed requests (`REAL=1` also asks BART itself) |
 | `SITE=http://localhost:4400/ node scripts/desk.mjs` | C. Tries 20 inputs, good and bad, on the control desk's side of a served site |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | C. Times the app at phone speed and checks it in Chrome |
@@ -127,7 +127,7 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 
 - Dana, the night controller on the page, is invented. So is the habit behind the benefit number: see its assumptions.
 - The control desk uses the published timetable, not live trains. Its delays are examples. The rider's side takes one train's delay from BART's live board and assumes every other train is on time.
-- Oakland Airport is an exception so far: at every look on 26 December 2026 (4:21 to 8:00 a.m.) BART's live board showed no train from there, and its full list had 49 stations, without the airport. So for the first example you set the delay yourself.
+- BART's live board does not cover Oakland Airport: at every look on 26 December 2026 (4:21 to 8:33 a.m.) its reply for the airport was empty, and its full list had 49 stations, without the airport. So the live button starts at Coliseum. If you choose the airport, the page says this and you set the delay yourself, as in the first example.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
