@@ -23,4 +23,4 @@ The repository's first commit (README only, 00:30) was made before the install. 
 | 05:07 to 05:08 | Skill used for the app build: output folder, response headers, upload exclusions | [skill-session-2.txt](skill-session-2.txt) |
 | 05:14 to 05:26 | 2,160 real cases, cross-check and phone-speed run | [cases/](cases/README.md) |
 
-What the skill's answer changed: the Vite build goes to `dist` with no adapter; the content security policy is a meta tag in the page, because `amplify.jsonc` cannot set headers for a static site; `.amplifyignore` keeps `proof/` and `tests/` out of the upload.
+What the skill's answer changed, in commit e4f0cc3: the Vite build goes to `dist` with no adapter; the content security policy is a meta tag in the page, because `amplify.jsonc` cannot set headers for a static site; `.amplifyignore` keeps `proof/` and `tests/` out of the upload.
