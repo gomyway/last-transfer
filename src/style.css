@@ -12,7 +12,7 @@ button { cursor: pointer; } button:disabled { opacity: .6; cursor: default; }
 button:hover:not(:disabled), select:hover { border-color: var(--cream); }
 .primary { background: var(--lamp); color: #1d1503; border-color: var(--lamp); font-weight: 700; padding: 10px 20px; }
 .primary:hover:not(:disabled) { background: #ffdb94; }
-:focus-visible { outline: 3px solid #8fc2ff; outline-offset: 3px; }
+:focus-visible, input[type="date"]:focus, input[type="date"]:focus-within { outline: 3px solid #8fc2ff; outline-offset: 3px; }
 header { display: flex; align-items: center; gap: 4px 24px; flex-wrap: wrap; padding: 16px 0 12px; }
 .brand { font-weight: 800; font-size: 1.35rem; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
 .brand svg { width: 40px; } .brand path, .brand circle { fill: none; stroke: var(--dark); stroke-width: 2.5; } .brand .on { fill: var(--lamp); stroke: var(--lamp); }

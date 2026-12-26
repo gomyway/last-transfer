@@ -11,7 +11,7 @@ const open = async (f = async () => {}) => { const p = await browser.newPage(); 
 const says = p => p.$eval(".outcome", e => e.textContent);
 let p = await open();
 const stops = [], hidden = [];
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 70; i++) {
   await p.keyboard.press("Tab");
   const s = await p.evaluate(() => { const e = document.activeElement; if (e === document.body) return null; const o = e.matches(".bars input") ? e.closest("label") : e, b = o.getBoundingClientRect(), st = getComputedStyle(o), foot = document.querySelector("footer").getBoundingClientRect().top;
     return { t: (e.getAttribute("aria-label") ?? e.textContent).slice(0, 30), ring: st.outlineStyle !== "none" && parseFloat(st.outlineWidth) >= 2, seen: b.top >= 0 && b.bottom <= foot + 1 }; });
