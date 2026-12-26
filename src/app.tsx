@@ -153,7 +153,7 @@ export function App() {
     <header>
       <p class="brand"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M8 10h28" /><circle cx="8" cy="10" r="6" class="on" /><circle cx="36" cy="10" r="6" /></svg>Last Transfer</p>
       <p class="tag">Late at night, one late train can put stations out of reach. See how long to hold the train it meets.</p>
-      <button class="toride" onClick={() => { const e = document.querySelector<HTMLElement>("#ride-title"); e?.scrollIntoView({ block: "start" }); e?.focus({ preventScroll: true }); }}><span>Riding? </span>Can I get home tonight?</button>
+      <button class="toride" onClick={() => { const e = document.querySelector<HTMLElement>("#ride-title"); e?.scrollIntoView({ block: "start" }); e?.focus({ preventScroll: true }); }}><span>Riding? </span>Can I get home<span> tonight</span>?</button>
     </header>
     <nav aria-label="Nights to try">
       {EXAMPLES.map(e => <button key={e.id} aria-pressed={tab === e.id} onClick={() => example(e.id)}><b>{e.label}</b><span>{e.note}</span></button>)}
