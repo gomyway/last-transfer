@@ -45,10 +45,10 @@ node -e "fetch('http://127.0.0.1:4399/').then(r => { console.log('the app answer
 kill $!
 ```
 
-To use the app on your computer, start it and open the address it prints. It runs until you press Ctrl+C:
+To use the app on your computer, start it and open http://localhost:4300. It stops by itself after 10 minutes:
 
 ```text
-npm start
+npm start -- --port 4300 --strictPort & sleep 600; kill $!
 ```
 
 The benefit number under "What was measured", worked out again from the timetable (one to a few minutes, no install needed):
@@ -72,7 +72,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run build && node scripts/controls.mjs` | C. Uses the app by keyboard, presses every control, checks reduced motion |
 | `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 31 inputs, good and bad, on both networks, the train to be on, its calendar file, every control and both widths |
 | `npm run build && node --experimental-strip-types scripts/tonight.mjs OUT` | C. Tries live delays, for the rider and at the desk, on both networks, with set clocks and [replies the feeds really sent or in their shape](tests/last-transfer/boards/README.md), and with late, refused and failed answers (`REAL=1` also asks the feeds themselves) |
-| `SITE=http://localhost:4400/ node scripts/desk.mjs` | C. Tries 24 inputs, good and bad, on the control desk's side of a served site |
+| `npm run build && (node scripts/serve.mjs dist 4400 & sleep 2; SITE=http://localhost:4400/ node scripts/desk.mjs; kill $!)` | C. Tries 24 inputs, good and bad, on the control desk's side of a served site |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | C. Times the app at phone speed and checks it in Chrome |
 
@@ -90,7 +90,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 
 ## Close entries in this competition
 
-On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment. Each name links to the entry's own app, because the five posts did not open without a login on that day.
+On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment. Each name links to the entry's own app, because the five posts did not open without a login on that day. All five apps still opened on 27 December.
 
 | Entry | What it answers | What it shares with Last Transfer | What differs |
 |---|---|---|---|
@@ -113,14 +113,13 @@ The site is plain files. It runs on AWS Amplify Hosting at https://main.dxhd9ikc
 | `redirects.json` | The rule that shows `404.html` for an unknown address. It is not read from a zip: set it on the app |
 | `amplify.jsonc` | Settings for the other route, Amplify Gen 3. Amplify Hosting does not use it |
 
-To make the zip and try it on your own computer you need Python 3, `unzip` and Chrome. `serve.mjs` runs until you press Ctrl+C, so run `live.mjs` in a second terminal:
+To make the zip and try it on your own computer you need Python 3, `unzip` and Chrome. The last line serves the site on this computer with the same headers and error page, checks it and stops. `live.mjs` also takes the live address:
 
 ```text
 npm ci && npm run build
 python3 scripts/pack.py dist site.zip              # stops if a key, private path or source map is inside
 mkdir site && unzip -q site.zip -d site
-node scripts/serve.mjs site 4400                   # the same headers and error page, on this computer
-node scripts/live.mjs http://localhost:4400 out site   # also takes the live address
+node scripts/serve.mjs site 4400 & sleep 2; node scripts/live.mjs http://localhost:4400 out site; kill $!
 ```
 
 The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [checks on the live address](proof/hosting/live-address.txt) are in [proof/hosting/](proof/hosting/README.md).
@@ -143,7 +142,7 @@ A separate program, [from_archive.py](tests/last-transfer/from_archive.py), read
 
 - Dana, the night controller in the article, is invented. So is the habit behind the benefit number: see its assumptions.
 - One late train is worked out at a time, live or simulated; every other train is taken as on time, except those stuck behind it in Boston.
-- Boston: the walk between Park Street and Downtown Crossing, the Green Line and buses are not in the check, so it can miss a way home. We have not seen its feed after midnight.
+- Boston: the walk between Park Street and Downtown Crossing, the Green Line and buses are not in the check, so it can miss a way home. On 27 December 2026 at 12:25 a.m. there, the desk's live button listed 49 late-night trains, 33 of them late. We have not seen BART's feed after midnight.
 - BART's live board does not cover Oakland Airport: at every look on 26 December 2026 (4:21 to 8:33 a.m.) its reply for the airport was empty, and its full list had 49 stations, without the airport. So the live button starts at Coliseum. If you choose the airport, the page says this and you set the delay yourself, as in the first example.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.

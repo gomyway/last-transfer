@@ -1,4 +1,4 @@
-AWS Amplify Hosting: zip uploads of Last Transfer, 2026-12-26 (UTC). Written from the upload job's records.
+AWS Amplify Hosting: zip uploads of Last Transfer, 2026-12-26 and 27 (UTC). Written from the upload job's records.
 
 Upload 1
   app last-transfer, branch main, region us-east-2, job 1
@@ -105,4 +105,32 @@ Upload 8
   check headers: ok, 8 rules, all present
   check phone: ok, result in 0.7 s
   check desktop: ok, result in 0.7 s
+  check not_found: ok, the error page, status 200
+
+Upload 9
+  app last-transfer, branch main, region us-east-2, job 9
+  finished 2026-12-27T03:30:12.646Z
+  commit c74fb391310a05f8e4559a2627e94728b4cca12f
+  zip 373,442 bytes
+  zip SHA-256 9a775b5936d1a082594e7903a51cd4c9c4786d78502168d3a39ea7e5c77ceb34
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 15 of 15 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.7 s
+  check desktop: ok, result in 0.6 s
+  check not_found: ok, the error page, status 200
+
+Upload 10
+  app last-transfer, branch main, region us-east-2, job 10
+  finished 2026-12-27T04:58:23.303Z
+  commit f09a06dd4bcfe2d9eeafb76c3c3860e6bb114402
+  zip 373,590 bytes
+  zip SHA-256 ce2703898a8f9bbfc602f98f5a518b386e3a753ee1d18172433bcc59955df84e
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check http: ok, 200
+  check files: ok, 15 of 15 as built
+  check headers: ok, 8 rules, all present
+  check phone: ok, result in 0.6 s
+  check desktop: ok, result in 0.6 s
   check not_found: ok, the error page, status 200

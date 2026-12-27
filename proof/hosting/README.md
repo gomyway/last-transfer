@@ -1,6 +1,6 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-27 on our own machine from a new clone of commit f09a06d, with BART and Boston. Later commits only change notes and proof. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip was **not uploaded yet** when this was written; the [deploy log](deploy.txt) and the [checks on the live address](live-address.txt) are about earlier builds.
+Built and tested 2026-12-27 on our own machine from a new clone of commit f09a06d, with BART and Boston. Later commits only change notes and proof. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip is live since 2026-12-27, 04:58 UTC: [deploy log](deploy.txt), upload 10, and [checks on the live address](live-address.txt). On the same day a clean container, with no login of ours, built the same zip again, byte for byte.
 
 - Zip 373,590 bytes, SHA-256 `ce2703898a8f9bbfc602f98f5a518b386e3a753ee1d18172433bcc59955df84e`; two builds gave the same zip.
 - Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome. Sealed wait test (MacArthur): 1,920 of 1,920; 1,600 of 1,600 inside Chrome.
