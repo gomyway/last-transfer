@@ -259,3 +259,7 @@ exit 0
 
 == The film, every step on the live app, 07:40 UTC (first run 07:37 UTC, also all passed)
 15 of 15 steps pass, no browser error
+
+== BART's own board on the live app after midnight, 27 December, 12:10 a.m. in San Francisco (08:10 UTC)
+25 late-night trains on BART's live board at 12:10 a.m.: 7 late, rounded up to whole minutes.
+The 11:27 p.m. train from Antioch to Millbrae runs 4 min late (live from BART, 12:10 a.m.) from Walnut Creek. Every journey that starts after the cutoff still has a way through.
