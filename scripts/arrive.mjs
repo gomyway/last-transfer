@@ -41,7 +41,7 @@ for (const net of ["bart", "boston"]) for (const w of [390, 1280]) {
   await p.select(".journey.by label:nth-child(2) select", await p.$eval(".journey.by label:nth-child(1) select", e => e.value)); await wait(200); check(`${at} the same station twice`, /already there/.test(await text(p)), await text(p));
   await p.click(".modes button:last-child"); check(`${at} no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   // back to the late night: the example is as before
-  await p.goto(site + (net === "bart" ? "#by" : "#boston/by")); await p.reload(); await done(p); await p.click(".modes button:first-child"); await p.waitForFunction(() => /even 15 minutes late/.test(document.querySelector(".safehome li")?.innerText ?? "") && document.querySelector(".already"));
+  await p.goto(site + (net === "bart" ? "#by" : "#boston/by")); await p.reload(); await done(p); await p.click(".modes button:first-child"); await p.waitForFunction(() => /even 15 minutes late/.test(document.querySelector(".safehome li")?.innerText ?? "") && document.querySelector(".already") && !/looking for a bus/.test(document.querySelector(".busline")?.innerText ?? "looking for a bus"));
   check(`${at} back at the late-night question, the first example is unchanged`, await text(p) === before, await text(p));
   // a link, the calendar and a lost connection
   const c = cases.find(c => c.rows.at(-1)?.inTimeUpTo === 15 && c.date > "2027-01-12"), hash = `#${net === "bart" ? "" : "boston/"}by/${c.date}/${c.from}/${c.to}/${time(c.by) && `${String(Math.floor(c.by / 3600)).padStart(2, "0")}${String(c.by / 60 % 60).padStart(2, "0")}`}`;

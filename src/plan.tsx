@@ -27,7 +27,7 @@ export function Plan({ net, feed, r, rows, bus }: { net: Net; feed: Feed; r?: Ri
     <div><h3>{best === last ? best.safe === 15 ? `You can wait for the last train, the ${t(best)}` : `Be on the ${t(best)} train.` : <>Be on the {t(best)} train, <span class="nb">not the {t(last)}</span></>}</h3>
       <p>{best.safe === 15 ? `It gets you to ${to} at ${clockTime(best.arr)}, or later the same night if it runs up to 15 minutes late.` : `It is the safest of the late trains, but it gets you to ${to} only if it is ${best.safe ? `at most ${best.safe} minute${best.safe > 1 ? "s" : ""} late` : "on time"}. An earlier evening train is safer.`}
         {best !== last && ` The last train, the ${t(last)}, ${last.safe ? `gets you there only if it is at most ${last.safe} minute${last.safe > 1 ? "s" : ""} late.` : "gets you there only if it is on time."}`}</p>
-      {!r.home && <p class="busline">If you miss {missed ? `the ${name(feed, missed.ends)} train at ${name(feed, missed.from)}` : "it"}: <b>{busShort(bus?.miss)}</b></p>}
+      {!r.home && <p class="busline">If you miss {missed ? `the ${name(feed, missed.ends)} train at ${name(feed, missed.from)}` : "it"}: {busShort(bus?.miss)}</p>}
       <p class="go"><button type="button" class="primary" onClick={save}>Put the {t(best)} in my calendar</button> <span role="status">{saved === key ? "Calendar file saved. It reminds you 30 minutes before." : ""}</span></p></div>
     <ul>{shown.map(m => <li key={m.train.trip} class={m === best ? "best" : ""}><b>{t(m)}</b> to {name(feed, m.train.to)}
       <svg viewBox="0 0 300 20" class="ticks" aria-hidden="true">{Array.from({ length: 15 }, (_, i) => <circle cx={10 + i * 20} cy="10" r="4.5" class={i < m.safe ? "lit" : "out"} />)}</svg><span>{limit(m)}</span></li>)}</ul>
