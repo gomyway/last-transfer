@@ -10,7 +10,6 @@ import { Plan } from "./plan.tsx";
 import { Tonight } from "./tonight.tsx";
 import { type Ask, FIRST, type Leg, type Margin, type Ride } from "./last-transfer/rider.ts";
 import type { By } from "./last-transfer/arrive.ts";
-import { ByPlan } from "./by.tsx";
 import { type Case, clockTime, longDate, name, real, seconds } from "./last-transfer/timetable.ts";
 
 /** A delay that is not simulated: read from the live feed, set by a rider for tonight, or carried by a link. */
@@ -40,6 +39,8 @@ const over = (s: number) => Math.max(1, Math.ceil(s / 60));
 
 /** Can I still get home? The visitor's own journey, worked out in a worker of its own so it never slows the first answer. */
 export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c: Case, from: Origin) => void }) {
+  // The panel of the other question comes after the first answers, or at once when an address asks for it.
+  const [byUi, setByUi] = useState<Partial<typeof import("./by.tsx")>>(), loadBy = () => { import("./by.tsx").then(setByUi, () => setByUi({})); };
   const START = net.start, today = () => nightIn(net, new Date()).date;
   const [ask, setAsk] = useState<Ask>(() => rideFromHash() ?? byFromHash(net) ?? (isBy() ? { ...net.day, minutes: START.minutes } : START));
   // Undefined: the way home late at night. A number: be there by then, at any hour.
@@ -60,11 +61,12 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
   /** The two questions share the journey and the day; each has its own first example. */
   const mode = (t: number | undefined) => {
     if ((t === undefined) === (byNow.current === undefined)) return;
-    byNow.current = t; setBy(t); setStray(false); setGot(undefined); history.replaceState(null, "", t === undefined ? toAddress(net, "") : toAddress(net, "by"));
+    byNow.current = t; setBy(t); if (t !== undefined && !byUi?.ByPlan) loadBy(); setStray(false); setGot(undefined); history.replaceState(null, "", t === undefined ? toAddress(net, "") : toAddress(net, "by"));
     go(t !== undefined && sameTrip(ask, START) ? { ...net.day, minutes: START.minutes } : t === undefined && sameTrip(ask, net.day) ? START : ask);
   };
   useEffect(() => {
     if (!feed) return;
+    if (byNow.current !== undefined) loadBy();
     const { max, min } = range, a = latest.current;
     // A link made for another timetable falls back to the example.
     if (!feed.stations[a.from] || !feed.stations[a.to] || !(a.date >= min && a.date <= max)) { const first = byNow.current === undefined ? START : { ...net.day, minutes: START.minutes }; setStray(true); latest.current = first; setAsk(first); setMinutes(first.minutes); }
@@ -76,7 +78,7 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
       send.current = client(w, r => {
         if ("by" in r) { setGot(r.by); setBusy(false); }
         else if ("bus" in r) { setBus(r.bus); import("./bus.tsx").then(setUi, () => setUi({ busShort: () => "the bus times did not arrive.", BusWay: () => <></>, AC_TRANSIT: "" })); }
-        else if ("ride" in r) { if (!r.ride?.more) setBus(undefined); if (r.ride?.margins) rows.current = { key: planKey(r.ride), rows: r.ride.margins }; setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
+        else if ("ride" in r) { if (!r.ride?.more) setBus(undefined); if (r.ride?.margins) rows.current = { key: planKey(r.ride), rows: r.ride.margins }; if (r.ride?.margins) loadBy(); setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
         else if ("error" in r) { setBusy(false); setFailed(true); }
       }, net.id);
       go(latest.current);
@@ -104,7 +106,7 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
       <label>{by === undefined ? "Night of" : "Day"} <input type="date" value={ask.date} min={range.min} max={range.max} required
         onChange={e => { const d = e.currentTarget; if (d.validity.valid && d.value) go({ ...ask, date: d.value }); }} /></label>
       {by !== undefined && <label>Be there by <input type="time" value={hhmm(by)} required onChange={e => { const [h, m] = e.currentTarget.value.split(":").map(Number); if (m >= 0) { byNow.current = serviceTime(net, h * 3600 + m * 60); setBy(byNow.current); go(ask); } }} /></label>}
-      {by !== undefined ? <ByPlan net={net} feed={feed} by={got && sameTrip(got.ask, ask) && got.ask.by === by ? got : undefined} same={same} failed={failed} busy={busy} retry={() => go({ ...ask })}
+      {by !== undefined ? !byUi?.ByPlan ? <div class="safehome" role="status"><h3>{byUi ? "This part of the page did not load. Load the page again." : "Trying each train of that day…"}</h3></div> : <byUi.ByPlan net={net} feed={feed} by={got && sameTrip(got.ask, ask) && got.ask.by === by ? got : undefined} same={same} failed={failed} busy={busy} retry={() => go({ ...ask })}
         link={toAddress(net, `by/${ask.date}/${ask.from}/${ask.to}/${hhmm(by).replace(":", "")}`)} /> : !same && r !== null && !failed && <Plan net={net} feed={feed} r={r} rows={r && rows.current?.key === planKey(r) ? rows.current.rows : undefined} bus={bus} ui={ui} />}
     </form>
     {by === undefined && <details class="already" open={isRide() && !stray}><summary><h2>Is your train already late?</h2></summary>
