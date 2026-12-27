@@ -80,7 +80,7 @@ h2 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; line-height: 1.1
 details { border-top: 1px solid var(--edge); padding: 4px 0; } details p { margin: 0 0 10px; max-width: 44em; color: var(--soft); } details label { display: inline-block; margin-bottom: 10px; }
 summary { cursor: pointer; font-weight: 600; padding: 11px 0; }
 a { color: inherit; text-underline-offset: 3px; }
-footer { border-top: 1px solid var(--edge); color: var(--soft); font-size: .92rem; padding: 20px 0 32px; }
+footer summary { padding: 12px 0; } footer { border-top: 1px solid var(--edge); color: var(--soft); font-size: .92rem; padding: 20px 0 32px; }
 noscript { display: block; padding: 40px 0; font-size: 1.2rem; }
 @media (max-width: 860px) {
   :root { font-size: 16px; } #app { padding: 0 18px; } header { padding: 12px 0 6px; } .tag { display: none; }
