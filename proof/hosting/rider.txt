@@ -27,6 +27,14 @@ ok   19 a link cut short | No. You miss the last Richmond train by 3 minutes.
 ok   20 a link with an unknown train | No. You miss the last Richmond train by 3 minutes.
 ok   21 a link with a date that does not exist | No. You miss the last Richmond train by 3 minutes.
 ok   22 a link with a delay of 99 | No. You miss the last Richmond train by 3 minutes.
+ok   Boston: Mattapan to Harvard, 7 late | No. You miss the last Alewife train by 3 minutes. / Be on the 11:59 p.m. train, not the 12:12 a.m.It gets you to
+ok     a request for a 3-minute hold, and nothing of BART | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision
+ok     Boston 2027-01-15 place-aport to place-harsq, 12 late | Yes, and at the time you planned.
+ok     Boston 2026-12-31 place-harsq to place-aport, 9 late | No. You miss the last Oak Grove train by 8 minutes.
+ok     Boston 2027-03-13 place-brntn to place-ogmnl, 8 late | No. You miss the last Oak Grove train by 1 minute.
+ok     Boston 2027-03-31 place-wondl to place-matt, 15 late | No. You miss the Forest Hills train by 14 minutes.
+ok     Boston 2027-01-11 place-ccmnl to place-ccmnl, 5 late | You are already there. Choose another station.
+ok     its link opens the same journey | No. You miss the last Alewife train by 3 minutes.
 ok   does something: copy the request | 
 ok     the request is on the clipboard | I am on the 12:15 a.m. train from Oakland Airport, 7 minutes late. I am going to Downtown Berkeley. Could the last Richmond train wait 3 minutes at Coliseum, until 12:36 a.m.? After that, no train gets me there tonight.
 ok   does something: copy the message | 
@@ -38,10 +46,8 @@ ok   does something: the earlier train |
 ok     the earlier train still gets there | Yes, and at the time you planned.
 ok   choosing the last train again | No. You miss the last Richmond train by 3 minutes.
 ok   the desk opens on this hold | Hold the last train 3 minutes. 35 stations come back.
-ok   the button at the top leads here | 
 ok   link answers | https://www.bart.gov/guide/latenight 200
 ok   link answers | https://www.bart.gov/schedules/eta 200
-ok   link answers | https://www.bart.gov/sites/default/files/2025-05/CS2024_Report_050225.pdf 200
 ok   390 px: no sideways scroll | 
 ok   320 px: no sideways scroll | 
 ok   no console errors | 

@@ -1,43 +1,43 @@
 {
- "at": "2026-12-26T22:06:07.185Z",
+ "at": "2026-12-27T03:18:28.241Z",
  "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression",
  "runs": 5,
- "bytesToFirstAnswer": 243757,
- "note": "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
+ "bytesToFirstAnswer": 262361,
+ "note": "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
  "medianMs": {
-  "firstAnswer": 1581,
-  "workerMs": 24,
-  "tapToHold3": 44,
-  "ownSearch": 247
+  "firstAnswer": 1752,
+  "trainToBeOn": 2137,
+  "tapToHold3": 53,
+  "ownSearch": 391
  },
  "allMs": {
   "firstAnswer": [
-   1678,
-   1643,
-   1581,
-   1531,
-   1450
+   2996,
+   3073,
+   1752,
+   1707,
+   1643
   ],
-  "workerMs": [
-   27,
-   24,
-   25,
-   21,
-   20
+  "trainToBeOn": [
+   3528,
+   3749,
+   2137,
+   2042,
+   1937
   ],
   "tapToHold3": [
-   44,
-   77,
-   36,
-   63,
-   26
+   130,
+   111,
+   37,
+   53,
+   34
   ],
   "ownSearch": [
-   336,
-   247,
-   288,
-   223,
-   123
+   539,
+   883,
+   281,
+   156,
+   391
   ]
  },
  "checks": [
@@ -67,10 +67,6 @@
   },
   {
    "name": "a copied link opens the same case",
-   "ok": true
-  },
-  {
-   "name": "whole timetable agrees",
    "ok": true
   },
   {

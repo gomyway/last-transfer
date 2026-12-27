@@ -7,7 +7,7 @@ ok   2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday th
 ok     the board shows the train, 7 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneLook again
 ok     one request, with the station and nothing else | https://api.bart.gov/api/etd.aspx?cmd=etd&orig=COLS&key=MW9S-E7SL-26DU-VV8V&json=y
 ok     its delay is taken over | Yes, 7 minutes later than planned.
-ok     a delay from the board is never called simulated | It is 7 minutes late
+ok     a delay from the board is never called simulated | It is 7 minutes late (live from BART, 12:29 a.m.)
 ok     the message names tonight's train | I am on the 12:33 a.m. train from Coliseum, 7 minutes late. I should be at Downtown Berkeley at 1:04 a.m., not 12:57 a.m.Copy
 ok     the same train on time | Yes, 1 minute later than planned.
 ok   3 more than 15 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 24 min20 min lateToo late for this page: it tries up to 15 minutesLook again
@@ -15,9 +15,9 @@ ok   4 cancelled | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmon
 ok   5 a train we do not know | Leaving Coliseum, from BART's live board at 12:29 a.m.Yardin 4 minon timeNone of these is a train after 11:30 p.m. that this page covers. Come back when you are waiting for the 12:33 a.m. to Richmond, or try a delay below.Look again
 ok   6 the board is two hours old | BART's live board was last updated at 10:21 p.m., so it cannot say how late trains are now. The timetable still works: set the delay yourself.Look again
 ok   7 a station with no trains, as BART says it | BART lists no train leaving Coliseum at 12:29 a.m. The timetable still works: set the delay yourself.Look again
-ok   8 BART refuses the request, as it does | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok   8 BART refuses the request, as it does | BART's live board refused the request (error 400). The timetable still works: set the delay yourself.Look again
 ok     the same words with status 200 | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
-ok     a server error | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
+ok     a server error | BART's live board refused the request (error 500). The timetable still works: set the delay yourself.Look again
 ok   9 BART answers with a web page | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
 ok   10 the request fails: no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
 ok   11 markup in a name is shown as text | Leaving Coliseum, from BART's live board at 12:29 a.m.<img src=x>in 4 minon timeI am on this oneLook again
@@ -25,12 +25,12 @@ ok     after a failure, Look again finds the train | Leaving Coliseum, from BART
 ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live board does not cover Oakland Airport. Ask at the s
 ok     no Look again, no request to BART, and nothing about no train | 0
 ok     its own delay still works: 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
-ok     no way to the desk, which does not have tonight's timetable | 
+ok     the way to the desk is open, with tonight's timetable | 
 ok     its button goes to Coliseum, live | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
 ok     back to the airport example | No. You miss the last Richmond train by 3 minutes.
 ok     an airport the visitor chose stays when the button is pressed | BART's live board does not cover Oakland Airport. Ask at the station how late your train is, and set the delay below.Start at Coliseum, live
 ok     airport to Coliseum: no button to a journey of no length | BART's live board does not cover Oakland Airport. Ask at the station how late your train is, and set the delay below.
-ok     to the airport: it says the board does not list that train either | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateI am on this oneBART's live board does not list trains to Oakland Airport, so set the delay of the 1:16 a.m. yourself.Look again
+ok     to the airport: it says the board does not list that train either | Leaving Coliseum, from BART's live board at 12:29 a.m.Richmondin 11 min7 min lateBART's live board does not list trains to Oakland Airport, so set the delay of the 1:16 a.m. yourself.Look again
 ok   13 another station asks BART again | Saturday 26 December 2026: the last train from Dublin that gets you to Downtown Berkeley leaves at 11:45 p.m.
 ok     the same station twice | You are already there. Choose another station.
 ok   14 noon | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m. / Yes, 7 minutes later than planned.
@@ -45,3 +45,26 @@ ok   390 px: no sideways scroll |
 ok   390 px: buttons are at least 44 px high | 44,44
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
+ok   30 Boston, the desk before the press: a simulated delay, and nothing asked | Use tonight's delays, liveUntil then the delay is simulated. The MBTA is asked only when you press.
+ok   31 the desk takes over the latest real delay, and names its source and hour | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (live from the MBTA, 12:05 a.m.) from its first stop. Every journey that starts after the cutoff still has a way through. / Ask again for tonight's delays3 late-night trains on the MBTA's live feed 
+ok     one request, for the four lines and nothing about the visitor | https://api-v3.mbta.com/predictions?filter[route]=Red,Orange,Blue,Mattapan&include=schedule,trip&fields[prediction]=departure_time,schedule_relationship&fields[schedule]=departure_time&fields[trip]=headsign
+ok     the other late train | The 12:07 a.m. train from Forest Hills to Oak Grove runs 3 min late (live from the MBTA, 12:05 a.m.) from its first stop. Every journey that starts after the cutoff still has a way through.
+ok     a delay the visitor sets is simulated again | The 12:07 a.m. train from Forest Hills to Oak Grove runs 9 min late (simulated delay) from its first stop. Every journey that starts after the cutoff still has a way through.
+ok     its link, opened later, does not call the delay live | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (delay from a link, not live) from its first stop. Every journey that starts after the cutoff still has a way through.
+ok   32 all on time | Ask again for tonight's delays2 late-night trains on the MBTA's live feed at 12:05 a.m.: all on time, so there is no train to hold. The delay below is still a simulated one.
+ok   33 more than 15 minutes late | Ask again for tonight's delays1 late-night train on the MBTA's live feed at 12:05 a.m.:  1 more is over 15 minutes late, which this page does not try. The delay below is still a simulated one.
+ok   34 cancelled | Ask again for tonight's delays1 late-night train on the MBTA's live feed at 12:05 a.m.: all on time, so there is no train to hold. 1 cancelled. The delay below is still a simulated one.
+ok   35 refused: too many requests | Ask again for tonight's delaysThe MBTA's live feed refused the request: too many in one minute. Try again in a minute. The delay below is still a simulated one.
+ok   36 refused otherwise | Ask again for tonight's delaysThe MBTA's live feed refused the request (error 403). The delay below is still a simulated one.
+ok   37 no connection | Ask again for tonight's delaysThe MBTA's live feed did not answer. The delay below is still a simulated one.
+ok   38 half an hour old | Ask again for tonight's delaysThe MBTA's live feed was last updated at 11:35 p.m., so it cannot say how late trains are now. The delay below is still a simulated one.
+ok   39 a reply of another kind | Ask again for tonight's delaysThe MBTA's live feed did not answer. The delay below is still a simulated one.
+ok   40 nothing listed | Ask again for tonight's delaysThe MBTA's live feed answered at 12:05 a.m. (Boston time). It lists no trains. The delay below is still a simulated one.
+ok   41 the rider in Boston: the board at Mattapan, 7 minutes late | Saturday 26 December 2026: the last train from Mattapan that gets you to Harvard leaves at 12:51 a.m.Below is what happens if your train runs 7 minutes late: a simulated delay, until you pick your train here or move the slider.Leaving Mattapan, from the MBTA's
+ok     taken over as live | It is 7 minutes late (live from the MBTA, 12:05 a.m.)
+ok   42 BART's desk: the last Richmond train, 7 minutes late, by last station and time | The 11:49 p.m. train from Berryessa to Richmond runs 7 min late (live from BART, 12:29 a.m.) from San Leandro. At MacArthur it should meet the last Antioch train. How long should that train wait? / Ask again for tonight's delays1 late-night train on BART's liv
+ok   43 in the afternoon it says that no late train is on the feed yet  | Ask again for tonight's delaysBART's live board answered at 12:00 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
+ok   43 in the afternoon it says that no late train is on the feed yet #boston | Ask again for tonight's delaysThe MBTA's live feed answered at 3:00 p.m. (Boston time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
+ok   the real feed answers the desk  | Ask again for tonight's delaysBART's live board answered at 7:16 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
+ok   the real feed answers the desk #boston | Ask again for tonight's delays9 late-night trains on the MBTA's live feed at 10:16 p.m.: 9 late.Late now 10:46 p.m. Braintree to Alewife: 1 min late10:49 p.m. Alewife to Braintree: 1 min late10:55 p.m. Alewife to Ashmont: 1 min late10:57 p.m. Forest Hills to O
+ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 7:16 p.m.Daly Cityin 1 minon timeBerryessain 3 minon timeRichmondin 6 minon timeBerryessain 7 minon timeDaly Cityin 11 min2 min lateDublin/Pleasantonin 11 minon timeNone of these is a train after 11:30 p.m. that this

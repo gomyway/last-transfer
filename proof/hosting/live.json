@@ -1,22 +1,22 @@
 {
- "at": "2026-12-26T22:03:47.072Z",
+ "at": "2026-12-27T03:15:08.740Z",
  "url": "http://localhost:4400/",
- "passed": 41,
+ "passed": 40,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
+   "/assets/index-D5v1BF-J.css",
+   "/assets/style-v9_pwkR0.css",
+   "/start.js",
    "/data/bart-v72-evening.json",
-   "/assets/style-BBvu559Y.css",
-   "/assets/index-DwwMp_mA.js",
+   "/assets/index-C2rMQ1Gq.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
-   "/assets/worker-DpYLnKHe.js",
-   "/assets/rider-IVRPmBV6.css",
-   "/assets/rider-CvvwmJ5n.js"
+   "/assets/worker-Cqs_cutg.js",
+   "/assets/ride-worker-CmxPZ_Y3.js"
   ],
-  "first_answer": 244061,
-  "with_whole_timetable": 1380691
+  "first_answer": 262665
  },
  "checks": [
   {
@@ -33,10 +33,6 @@
   },
   {
    "name": "390: no sideways scroll",
-   "ok": true
-  },
-  {
-   "name": "390: the whole timetable gives the same answer",
    "ok": true
   },
   {
@@ -68,10 +64,6 @@
    "ok": true
   },
   {
-   "name": "1280: the whole timetable gives the same answer",
-   "ok": true
-  },
-  {
    "name": "1280: console is clean and nothing comes from another site",
    "ok": true
   },
@@ -100,7 +92,15 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-DwwMp_mA.js",
+   "name": "same bytes: /start.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/index-C2rMQ1Gq.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/index-D5v1BF-J.css",
    "ok": true
   },
   {
@@ -108,23 +108,15 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-N5GY5K45.js",
+   "name": "same bytes: /assets/ride-worker-CmxPZ_Y3.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-CvvwmJ5n.js",
+   "name": "same bytes: /assets/style-v9_pwkR0.css",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/rider-IVRPmBV6.css",
-   "ok": true
-  },
-  {
-   "name": "same bytes: /assets/style-BBvu559Y.css",
-   "ok": true
-  },
-  {
-   "name": "same bytes: /assets/worker-DpYLnKHe.js",
+   "name": "same bytes: /assets/worker-Cqs_cutg.js",
    "ok": true
   },
   {
@@ -144,6 +136,10 @@
    "ok": true
   },
   {
+   "name": "same bytes: /data/mbta-to-2027-03-31-evening.json",
+   "ok": true
+  },
+  {
    "name": "headers as in customHttp.yml: /",
    "ok": true
   },
@@ -156,7 +152,15 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-DwwMp_mA.js",
+   "name": "headers as in customHttp.yml: /data/mbta-to-2027-03-31-evening.json",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/index-C2rMQ1Gq.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/index-D5v1BF-J.css",
    "ok": true
   },
   {
@@ -164,23 +168,15 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-N5GY5K45.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-CmxPZ_Y3.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-CvvwmJ5n.js",
+   "name": "headers as in customHttp.yml: /assets/style-v9_pwkR0.css",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/rider-IVRPmBV6.css",
-   "ok": true
-  },
-  {
-   "name": "headers as in customHttp.yml: /assets/style-BBvu559Y.css",
-   "ok": true
-  },
-  {
-   "name": "headers as in customHttp.yml: /assets/worker-DpYLnKHe.js",
+   "name": "headers as in customHttp.yml: /assets/worker-Cqs_cutg.js",
    "ok": true
   }
  ]

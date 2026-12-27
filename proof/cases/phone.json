@@ -1,43 +1,43 @@
 {
- "at": "2026-12-27T03:02:17.828Z",
+ "at": "2026-12-27T03:18:28.241Z",
  "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression",
  "runs": 5,
- "bytesToFirstAnswer": 262454,
+ "bytesToFirstAnswer": 262361,
  "note": "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
  "medianMs": {
-  "firstAnswer": 1787,
-  "trainToBeOn": 2110,
-  "tapToHold3": 56,
-  "ownSearch": 332
+  "firstAnswer": 1752,
+  "trainToBeOn": 2137,
+  "tapToHold3": 53,
+  "ownSearch": 391
  },
  "allMs": {
   "firstAnswer": [
-   2117,
-   2305,
-   1787,
-   1739,
-   1740
+   2996,
+   3073,
+   1752,
+   1707,
+   1643
   ],
   "trainToBeOn": [
-   2304,
-   2610,
-   2095,
-   2103,
-   2110
+   3528,
+   3749,
+   2137,
+   2042,
+   1937
   ],
   "tapToHold3": [
-   138,
-   132,
-   32,
-   56,
-   29
+   130,
+   111,
+   37,
+   53,
+   34
   ],
   "ownSearch": [
-   582,
-   576,
-   332,
-   318,
-   289
+   539,
+   883,
+   281,
+   156,
+   391
   ]
  },
  "checks": [

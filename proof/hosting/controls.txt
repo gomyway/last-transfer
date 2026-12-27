@@ -1,30 +1,18 @@
-     tab order: Riding? Can I get home? > Three minutes are enoughAirpor > It depends on the waitAntioch  > The wrong trainBerryessa train > Pick your ownAny late train an > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > No wait at MacArthur. Change t > Station names: 35 dark > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Use tonight's trains, live >  > No wait at MacArthur. Change t > report, PDF > Save the picture > Copy the link > What the number assumes > BART's last trains already mee > Run it again on the whole time > What is counted > Rules the calculation follows > Every pair, with no hold > Input and source
-ok   every stop has a visible ring and is not under the bottom line 
+     tab order: San Francisco > Boston > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > Oakland Airport (first stop) >  > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > Save the picture > Copy the link > BART's last trains already mee > Sources and licences
+ok   every stop has a visible ring and is on the screen 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
 ok   and once more lets it leave on time 
-ok   opens with one press: the wait at MacArthur 
-ok   opens with one press: the station names 
-ok   opens with one press: what the number assumes 
-ok   opens with one press: the rider's wait 
-ok   opens with one press: the table of waits, by its link 
-ok   a 2-minute wait at MacArthur makes the 4-minute hold harmless, and the link keeps it 
-ok   the rider's side uses the same wait 
+ok   opens with one press: is your train already late 
+ok   opens with one press: the table of waits 
 ok   does something: station button 
-ok   does something: whole timetable 
 ok   does something: copy link 
 ok   does something: save picture 
-ok   does something: details 1 
-ok   does something: details 2 
-ok   does something: details 3 
-ok   does something: details 4 
-ok   does something: less than you think 
-ok   does something: wrong train 
-ok   does something: pick your own 
 ok   does something: held train 
 ok   does something: late train 
 ok   does something: delay starts at 
-ok   does something: count from 
+ok   Boston: another network, map and answer 
+ok   and back 
 ok   reduced motion: nothing animates 
 ok   otherwise the lamps do 
 ok   200% zoom: no sideways scroll 

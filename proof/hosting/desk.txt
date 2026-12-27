@@ -11,6 +11,14 @@ ok   10 a date that does not exist | This link does not match a train in the tim
 ok   11 a cutoff of 99:99 | This link does not match a train in the timetable.
 ok   12 a link cut short | Hold the last train 3 minutes. 35 stations come back.
 ok   13 plain words after the # | Hold the last train 3 minutes. 35 stations come back.
+ok   Boston: the first case | Hold the last train 3 minutes. 84 station pairs come back.
+ok     its change is one a rider could plan | missed by 3 min
+ok   Boston: a BART link under its name | This link does not match a train in the timetable.
+ok     its change is one a rider could plan | no change shown
+ok   Boston: a night after its timetable | This link does not match a train in the timetable.
+ok     its change is one a rider could plan | no change shown
+ok   'missed by 63 min': two trains that only share a station | Nobody needs to hold a train.
+ok     its change is one a rider could plan | no change shown
 ok   14 a weekday | Hold the last train 3 minutes. 35 stations come back.
 ok   15 a Sunday, 12 late | No hold brings these journeys back.
 ok   16 the last train on the list | Nobody needs to hold a train.

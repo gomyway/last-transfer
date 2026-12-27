@@ -1,19 +1,17 @@
 # The zip for AWS Amplify Hosting, and its checks
 
-Built and tested 2026-12-26 on our own machine from a new clone of the commit "Fold second things away" (8379fb2) with `npm ci`. Later commits only change checks and notes. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip was uploaded at 22:16 UTC and is the live site: see the [deploy log](deploy.txt) and the [checks on the live address](live-address.txt).
+Built and tested 2026-12-27 on our own machine from a new clone of commit c74fb39, with BART and Boston. Later commits only change notes and proof. The local server follows the documented header and error-page rules; it is not Amazon's server. This zip was **not uploaded yet** when this was written; the [deploy log](deploy.txt) and the [checks on the live address](live-address.txt) are about earlier builds.
 
-- Zip 317,692 bytes, SHA-256 `78ae5832f0fa757ca92510792dd602c1e079ee43f97cea879124077f92d5d3a1`; two builds gave the same zip.
-- [Words and menus](local-words-and-menus.txt): at 390 and 1280 pixels the example delay is called simulated at the top, in the rider's example, in the bar and in the picture to save; a delay from the live board is not; every option of three menus fits. The copy and save buttons and the outside links work.
-- Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome.
-- Sealed wait test (MacArthur): 1,920 of 1,920 fields; 1,600 of 1,600 again inside Chrome. The answers came from the second route finder and were committed before the engine had the rule.
-- Unit tests 44 of 44. Site checks 41 of 41. Keyboard and controls 31 of 31. 32 screens at 390 and 1280 pixels, none with a problem (the "timetable failed" screens log the failed download on purpose).
-- Rider's side in Chrome: 47 checks, none failed, among them the train to be on and its calendar file. Desk: 21. Phone 10 of 10.
-- Tonight's trains, live: [47 checks, none failed](tonight.txt) with set clocks and [replies BART really sent](../../tests/last-transfer/boards/README.md); the night cases change only the clock and one train. With BART's [real board](live-board.txt): 761 of 763 rows matched to the timetable, among them all 46 that were late.
-- First answer at phone speed: 1.58 s, median of 5, on a shared computer. Earlier builds measured 1.4 to 1.7 s, depending on its load.
+- Zip 373,442 bytes, SHA-256 `9a775b5936d1a082594e7903a51cd4c9c4786d78502168d3a39ea7e5c77ceb34`; two builds gave the same zip.
+- Sealed test: 168 of 168 fields; 112 of 112 again inside Chrome. Sealed wait test (MacArthur): 1,920 of 1,920; 1,600 of 1,600 inside Chrome.
+- Against the two published archives: [237 of 240 changes and 160 of 160 journeys agree](../networks/archive.txt); the 3 that differ are explained there.
+- Unit tests 61 of 61. Site checks 40 of 40. Keyboard and controls 19. Desk 29. Rider's side 53. Live delays 70, with set clocks and replies, and with the real feeds. 32 screens at 390 and 1280 pixels, none with a problem (the "timetable failed" screens log the failed download on purpose).
+- The main example on both networks at both widths: [64 of 64](../networks/check.json), with pictures: BART at [390](../networks/bart-390.png) and [1280](../networks/bart-1280.png), Boston at [390](../networks/boston-390.png) and [1280](../networks/boston-1280.png), Boston with [real live delays](../networks/boston-live-1280.png).
+- At phone speed, medians of 5 on a shared computer: the control desk's answer after 1.8 s, the train to be on after 2.1 s.
 
-Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). The rider's side: [390](rider-390.png), [1280](rider-1280.png). Tonight at Coliseum, with a changed reply: [390](tonight-390.png), [1280](tonight-1280.png). The airport, which the board does not cover: [390](airport-390.png), [1280](airport-1280.png).
+Files: [sealed-test.json](sealed-test.json), [live.json](live.json), [run.txt](run.txt), [controls.txt](controls.txt), [rider.txt](rider.txt), [desk.txt](desk.txt), [phone.json](phone.json), [pack.txt](pack.txt). From build 8379fb2: the rider's side [390](rider-390.png), [1280](rider-1280.png). Tonight at Coliseum, with a changed reply: [390](tonight-390.png), [1280](tonight-1280.png). The airport, which the board does not cover: [390](airport-390.png), [1280](airport-1280.png).
 
-Pictures of the same local copy: [main at 390](main-390.png), [main at 1280](main-1280.png). From the live address, build 8379fb2: [error page at 390](404-390.png), [error page at 1280](404-1280.png).
+Pictures of an earlier build (8379fb2): [main at 390](main-390.png), [main at 1280](main-1280.png). From the live address, build 8379fb2: [error page at 390](404-390.png), [error page at 1280](404-1280.png).
 
 ## One failure in an earlier build
 
@@ -25,11 +23,11 @@ None. Everything the page does was looked up in `src/`:
 
 | Feature | Where it runs |
 |---|---|
-| Working out lost journeys and holds, trying other trains, checking on the whole timetable | Web worker in the browser |
-| Timetable | Three static JSON files in `data/` |
-| How late trains are now | BART's public API, asked by the browser when the visitor presses the button |
+| Working out lost journeys and holds, trying other trains | Web worker in the browser |
+| Timetable | Static JSON files in `data/` |
+| How late trains are now | The public feeds of BART and the MBTA, asked by the browser when the visitor presses the button |
 | Link to a case | After the `#` in the address; it is never sent to the server |
 | Save picture, share, copy link | Canvas, share sheet and clipboard of the browser |
 | Unknown address | Static `404.html` and one rule in `redirects.json` |
 
-There are no accounts, stored data or analytics, and the site sets no cookies. The page's policy allows connections to its own address and to api.bart.gov, which is asked only after a press and is sent only the station.
+There are no accounts, stored data or analytics, and the site sets no cookies. The page's policy allows connections to its own address and to api.bart.gov and api-v3.mbta.com, which are asked only after a press and are sent only the station or the lines.
