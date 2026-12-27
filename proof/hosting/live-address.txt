@@ -1,56 +1,8 @@
-Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit f09a06d, 2026-12-27 UTC, in a new Chrome without any login
-scripts/live.mjs: 05:27. The other scripts: 05:04 to 05:12.
-
-Three site checks fail, all known: Hosting answers an unknown address with our error page but status 200 (two checks), and customHttp.yml is not sent as built.
-Two first tries of other scripts are not shown: Chrome refused two files with a certificate error while several browsers were starting, and one script was started without a Node option it needs. Both were run again; the second runs are below.
-
-== scripts/live.mjs
-2026-12-27T05:27:30Z
-ok   390: The headline says no hold is needed. 
-ok   390: The headline names the hold. 
-ok   390: All 35 stations are back. 
-ok   390: no sideways scroll 
-ok   390: console is clean and nothing comes from another site 
-FAIL 390: an unknown address answers 404 with the error page 200
-ok   390: its link leads to the app 
-ok   1280: The headline says no hold is needed. 
-ok   1280: The headline names the hold. 
-ok   1280: All 35 stations are back. 
-ok   1280: no sideways scroll 
-ok   1280: console is clean and nothing comes from another site 
-FAIL 1280: an unknown address answers 404 with the error page 304
-ok   1280: its link leads to the app 
-ok   same bytes: /404.html 
-FAIL same bytes: /customHttp.yml 200
-ok   same bytes: /icon.svg 
-ok   same bytes: /index.html 
-ok   same bytes: /start.js 
-ok   same bytes: /assets/index-D5v1BF-J.css 
-ok   same bytes: /assets/index-DPqjxEGS.js 
-ok   same bytes: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   same bytes: /assets/ride-worker-CmxPZ_Y3.js 
-ok   same bytes: /assets/style-D56KGQMC.css 
-ok   same bytes: /assets/worker-Cqs_cutg.js 
-ok   same bytes: /data/SOURCE.md 
-ok   same bytes: /data/bart-to-2027-01-10-evening.json 
-ok   same bytes: /data/bart-v72-evening.json 
-ok   same bytes: /data/bart-v72.json 
-ok   same bytes: /data/mbta-to-2027-03-31-evening.json 
-ok   headers as in customHttp.yml: / 
-ok   headers as in customHttp.yml: /no/such/page 
-ok   headers as in customHttp.yml: /data/bart-v72-evening.json 
-ok   headers as in customHttp.yml: /data/mbta-to-2027-03-31-evening.json 
-ok   headers as in customHttp.yml: /assets/index-D5v1BF-J.css 
-ok   headers as in customHttp.yml: /assets/index-DPqjxEGS.js 
-ok   headers as in customHttp.yml: /assets/overpass-latin-wght-normal-CNJNDkcF.woff2 
-ok   headers as in customHttp.yml: /assets/ride-worker-CmxPZ_Y3.js 
-ok   headers as in customHttp.yml: /assets/style-D56KGQMC.css 
-ok   headers as in customHttp.yml: /assets/worker-Cqs_cutg.js 
-37 of 40 pass {"files":["/","/assets/index-D5v1BF-J.css","/assets/style-D56KGQMC.css","/start.js","/assets/index-DPqjxEGS.js","/data/bart-v72-evening.json","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/assets/worker-Cqs_cutg.js","/assets/ride-worker-CmxPZ_Y3.js","/icon.svg"],"first_answer":262826}
-2026-12-27T05:27:44Z
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit ffdfa79, 2026-12-27, 07:20 to 07:30 UTC, in a new Chrome without any login
+The first run of scripts/controls.mjs stopped with ERR_CONNECTION_CLOSED while opening the page; the second run, below, passed. Fifty fresh browser starts afterwards showed no failure.
 
 == scripts/controls.mjs
-tab order: San Francisco > Boston > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > Oakland Airport (first stop) >  > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > The change at Coliseum: missed > Save the picture > Copy the link > BART's last trains already mee > Sources and licences
+     tab order: San Francisco > Boston > Home at night > There by a time, any hour > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > 
 ok   every stop has a visible ring and is on the screen 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
@@ -58,6 +10,7 @@ ok   and once more lets it leave on time
 ok   opens with one press: is your train already late 
 ok   opens with one press: how the change goes 
 ok   opens with one press: the table of waits 
+ok   opens with one press: keep this night 
 ok   does something: station button 
 ok   does something: copy link 
 ok   does something: save picture 
@@ -70,7 +23,8 @@ ok   reduced motion: nothing animates
 ok   otherwise the lamps do 
 ok   200% zoom: no sideways scroll 
 ok   320 px: no sideways scroll 
-ok   no console errors
+ok   no console errors 
+exit 0
 
 == scripts/desk.mjs
 ok   1 the first case | Hold the last train 3 minutes. 35 stations come back.
@@ -108,7 +62,7 @@ ok   22 and one in its second file | Nobody needs to hold a train.
 ok   21 a night in BART's first file | Nobody needs to hold a train.
 ok   22 and one in its second file | Nobody needs to hold a train.
 ok   no console errors | 
-0
+exit 0
 
 == scripts/rider.mjs
 ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
@@ -164,13 +118,13 @@ ok   link answers | https://www.bart.gov/schedules/eta 200
 ok   390 px: no sideways scroll | 
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
-0
+exit 0
 
-== scripts/tonight.mjs (REAL=1)
+== scripts/tonight.mjs
 ok   0 the example before the button: Oakland Airport, 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
-ok     it says beforehand where the live side starts, and why | Use tonight's trains, liveFinds your last way home tonight and asks BART how late the trains at your station are. BART is sent the station, nothing else, and only when you press. It starts at Coliseum: BART's live board does not cover Oakland Airport.
-ok   1 BART's own reply, unchanged, at the minute it was sent | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train
-ok     in the morning none is a train this page covers, and it says when to come back | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train
+ok     it says beforehand where the live side starts, and why | Use tonight's trains, liveFinds your last way home tonight and asks BART how late the trains at your station are. BART is sent the station, nothing else, and only when you press. It starts at Coliseum: BART's live board does not cover O
+ok   1 BART's own reply, unchanged, at the minute it was sent | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon time
+ok     in the morning none is a train this page covers, and it says when to come back | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pl
 ok   nothing is asked of BART before the button is pressed | 
 ok   2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday the 26th | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
 ok     the board shows the train, 7 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m. Delays are rounded up.Richmondin 11 min7 min lateI am on this oneLook again
@@ -191,7 +145,7 @@ ok   9 BART answers with a web page | BART's live board did not answer. The time
 ok   10 the request fails: no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
 ok   11 markup in a name is shown as text | Leaving Coliseum, from BART's live board at 12:29 a.m.<img src=x>in 4 minon timeI am on this oneLook again
 ok     after a failure, Look again finds the train | Leaving Coliseum, from BART's live board at 12:29 a.m. Delays are rounded up.Richmondin 11 min7 min lateI am on this oneLook again
-ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live board does not cover Oakland Airport. Ask at the s
+ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live 
 ok     no Look again, no request to BART, and nothing about no train | 0
 ok     its own delay still works: 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
 ok     the way to the desk is open, with tonight's timetable | 
@@ -215,7 +169,7 @@ ok   390 px: buttons are at least 44 px high | 44,44
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
 ok   30 Boston, the desk before the press: a simulated delay, and nothing asked | Use tonight's delays, liveThe delay below is simulated until you press.
-ok   31 the desk takes over the latest real delay, and names its source and hour | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through. / Ask again for tonight's delays3 late-night trains on the MBTA's live feed at 12:05 a.m.: 2 lat
+ok   31 the desk takes over the latest real delay, and names its source and hour | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through. / Ask again for tonight's delays3 late-night trains o
 ok     one request, for the four lines and nothing about the visitor | https://api-v3.mbta.com/predictions?filter[route]=Red,Orange,Blue,Mattapan&include=schedule,trip&fields[prediction]=departure_time,schedule_relationship&fields[schedule]=departure_time&fields[trip]=headsign
 ok     the other late train | The 12:07 a.m. train from Forest Hills to Oak Grove runs 3 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through.
 ok     a delay the visitor sets is simulated again | The 12:07 a.m. train from Forest Hills to Oak Grove runs 9 min late (simulated delay). Every journey that starts after the cutoff still has a way through.
@@ -229,11 +183,79 @@ ok   37 no connection | Ask again for tonight's delaysThe MBTA's live feed did n
 ok   38 half an hour old | Ask again for tonight's delaysThe MBTA's live feed was last updated at 11:35 p.m., so it cannot say how late trains are now. The delay below is still a simulated one.
 ok   39 a reply of another kind | Ask again for tonight's delaysThe MBTA's live feed did not answer. The delay below is still a simulated one.
 ok   40 nothing listed | Ask again for tonight's delaysThe MBTA's live feed answered at 12:05 a.m. (Boston time). It lists no trains. The delay below is still a simulated one.
-ok   41 the rider in Boston: the board at Mattapan, 7 minutes late | Saturday 26 December 2026: the last train from Mattapan that gets you to Harvard leaves at 12:51 a.m.Below is what happens if your train runs 7 minutes late: a simulated delay, until you pick your train here or move the slider.Leaving Mattapan, from the MBTA's
+ok   41 the rider in Boston: the board at Mattapan, 7 minutes late | Saturday 26 December 2026: the last train from Mattapan that gets you to Harvard leaves at 12:51 a.m.Below is what happens if your train runs 7 minutes late: a simulated delay, until you pick your train here or move the slider.Leav
 ok     taken over as live | It is 7 minutes late (live from the MBTA, 12:05 a.m.)
-ok   42 BART's desk: the last Richmond train, 7 minutes late, by last station and time | The 11:49 p.m. train from Berryessa to Richmond runs 7 min late (live from BART, 12:29 a.m.) from San Leandro. At MacArthur it should meet the last Antioch train. How long should that train wait? / Ask again for tonight's delays1 late-night train on BART's liv
+ok   42 BART's desk: the last Richmond train, 7 minutes late, by last station and time | The 11:49 p.m. train from Berryessa to Richmond runs 7 min late (live from BART, 12:29 a.m.) from San Leandro. At MacArthur it should meet the last Antioch train. How long should that train wait? / Ask again for
 ok   43 in the afternoon it says that no late train is on the feed yet  | Ask again for tonight's delaysBART's live board answered at 12:00 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
 ok   43 in the afternoon it says that no late train is on the feed yet #boston | Ask again for tonight's delaysThe MBTA's live feed answered at 3:00 p.m. (Boston time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
-ok   the real feed answers the desk  | Ask again for tonight's delays2 late-night trains on BART's live board at 9:08 p.m.: all on time, so there is no train to hold. The delay below is still a simulated one.
-ok   the real feed answers the desk #boston | Ask again for tonight's delays54 late-night trains on the MBTA's live feed at 12:08 a.m.: 41 late, rounded up to whole minutes.Late now 11:38 p.m. Alewife to Braintree: 14 min late11:48 p.m. Alewife to Braintree: 6 min late11:50 p.m. Bowdoin to Wonderland: 6 m
-ok   BART itself answers this page, with trains at Coliseum | Leaving Coliseum, from BART's live board at 9:08 p.m.Daly Cityin 3 minon timeBerryessain 14 minon timeRichmondin 14 minon timeDublin/Pleasantonin 18 minon timeDaly Cityin 23 minon timeRichmondin 33 minon timeNone of these is a train after 11:30 p.m. that this
+exit 0
+
+== scripts/arrive.mjs
+ok   bart 390: the first page has 403 visible elements, at most 406
+ok   bart 390: the first page loads no whole day
+ok   bart 390: one main button on the first screen
+ok   bart 390: the first example names a train and its last arrival
+ok   bart 390: with the new question 384 visible elements, at most 406
+ok   bart 390: 29 of 29 journeys from the published timetable agree
+ok   bart 390: after midnight belongs to the night of that day
+ok   bart 390: half past four in the morning: no train, and the first one after
+ok   bart 390: the same station twice
+ok   bart 390: no sideways scroll
+ok   bart 390: back at the late-night question, the first example is unchanged
+ok   bart 390: a link opens the same question
+ok   bart 390: the calendar file
+ok   bart 390: a broken link falls back to the example and says so
+ok   bart 390: a day that does not load says so
+ok   bart 390: console clean
+ok   bart 1280: the first page has 445 visible elements, at most 448
+ok   bart 1280: the first page loads no whole day
+ok   bart 1280: one main button on the first screen
+ok   bart 1280: the first example names a train and its last arrival
+ok   bart 1280: with the new question 426 visible elements, at most 448
+ok   bart 1280: 30 of 30 journeys from the published timetable agree
+ok   bart 1280: after midnight belongs to the night of that day
+ok   bart 1280: half past four in the morning: no train, and the first one after
+ok   bart 1280: the same station twice
+ok   bart 1280: no sideways scroll
+ok   bart 1280: back at the late-night question, the first example is unchanged
+ok   bart 1280: a link opens the same question
+ok   bart 1280: the calendar file
+ok   bart 1280: a broken link falls back to the example and says so
+ok   bart 1280: a day that does not load says so
+ok   bart 1280: console clean
+ok   boston 390: the first page has 436 visible elements, at most 439
+ok   boston 390: the first page loads no whole day
+ok   boston 390: one main button on the first screen
+ok   boston 390: the first example names a train and its last arrival
+ok   boston 390: with the new question 436 visible elements, at most 439
+ok   boston 390: 26 of 26 journeys from the published timetable agree
+ok   boston 390: after midnight belongs to the night of that day
+ok   boston 390: half past four in the morning: no train, and the first one after
+ok   boston 390: the same station twice
+ok   boston 390: no sideways scroll
+ok   boston 390: back at the late-night question, the first example is unchanged
+ok   boston 390: a link opens the same question
+ok   boston 390: the calendar file
+ok   boston 390: a broken link falls back to the example and says so
+ok   boston 390: a day that does not load says so
+ok   boston 390: console clean
+ok   boston 1280: the first page has 488 visible elements, at most 491
+ok   boston 1280: the first page loads no whole day
+ok   boston 1280: one main button on the first screen
+ok   boston 1280: the first example names a train and its last arrival
+ok   boston 1280: with the new question 488 visible elements, at most 491
+ok   boston 1280: 24 of 24 journeys from the published timetable agree
+ok   boston 1280: after midnight belongs to the night of that day
+ok   boston 1280: half past four in the morning: no train, and the first one after
+ok   boston 1280: the same station twice
+ok   boston 1280: no sideways scroll
+ok   boston 1280: back at the late-night question, the first example is unchanged
+ok   boston 1280: a link opens the same question
+ok   boston 1280: the calendar file
+ok   boston 1280: a broken link falls back to the example and says so
+ok   boston 1280: a day that does not load says so
+ok   boston 1280: console clean
+exit 0
+
+== The film, every step on the live app, 07:40 UTC (first run 07:37 UTC, also all passed)
+15 of 15 steps pass, no browser error

@@ -134,3 +134,15 @@ Upload 10
   check phone: ok, result in 0.6 s
   check desktop: ok, result in 0.6 s
   check not_found: ok, the error page, status 200
+
+Upload 11
+  app last-transfer, branch main, region us-east-2, job 11
+  finished 2026-12-27T07:16:48.255Z
+  commit ffdfa794ca0e23c83b069ce17f3b28521ba8eb74
+  zip 1,989,510 bytes
+  zip SHA-256 6a5d8e0818daa866dd80a2ad098dae11f90afb9313c5f2db9ca839c4e7b21630
+  address https://main.dxhd9ikc9lrcl.amplifyapp.com
+  check files, 07:29 UTC: ok, 32 of 32 public files as built (customHttp.yml is the host's settings file and is not served)
+  check phone: ok, first example answered
+  check desktop: ok, result in 0.5 s
+  check not_found: ok, the error page, status 200

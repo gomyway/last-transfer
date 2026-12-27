@@ -18,7 +18,7 @@ Between two BART stations, the last train fails within 15 minutes of delay in 4,
 
 **At the control desk.** Press "Use tonight's delays, live" and the desk takes the real delays of the late-night trains that are running now, or says plainly why it cannot: no answer, too old, refused, or no such train yet. Until then the delay is simulated, and the page says so. Or pick a late train yourself. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes. In Boston the first example is the 12:12 a.m. from Mattapan to Ashmont, 7 minutes late: 84 station pairs lose their last journey, and holding the last Alewife train 3 minutes brings all 84 back.
 
-Our entry for the AWS Amplify your Ideas competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
+Our entry for the AWS Amplify your Ideas Competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
 
 ## What BART already does
 
@@ -98,17 +98,18 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 
 ## Close entries in this competition
 
-On 26 December 2026 at 12:27 UTC we counted the public entries again: 249 in all, 53 of them marked Social Good. We read what the closest ones say about themselves; we did not measure them. The first three are close in subject. Kavach and Wahi Vaada are close in purpose: they also help one person at a bad moment. Each name links to the entry's own app, because the five posts did not open without a login on that day. All five apps still opened on 27 December.
+On 27 December 2026 at 07:34 UTC we listed the public entries again: 267, of which 51 carry the tag social-good. We read the full text of the 18 that were new to us, and of the older ones closest in subject or purpose. The other social-good texts we searched for words on transport, travel and delay, and read the passages found. We went by what the authors write; we did not test their apps.
 
-| Entry | What it answers | What it shares with Last Transfer | What differs |
-|---|---|---|---|
-| [Car-Free Check](https://preview-dcan--car-free-check.amplify.app) | Can I make this trip by bus or train in Mercer County, New Jersey, at this hour? | One person, one trip, a published timetable | It covers any address and compares with driving. It says nothing of a late train or of holding one. |
-| [Access Rehearsal](https://main.d1jgwojy508694.amplifyapp.com/) | Which step of a guest's route through a venue fails, for example when a lift is out? | Finds where a journey breaks | A venue, not a railway |
-| [Doorway Rehearsal](https://doorway-rehearsal.amplify.app/) | Does the whole evening still work when a cinema's lift is out? | One repair may not save the whole journey | One fictional cinema |
-| [Kavach](https://kavach.amplify.app) | Is this phone call a scam? | Help while it is happening, and a message to family | It listens to a live call; ours reads a train's delay |
-| [Wahi Vaada](https://wahi-vaada.amplify.app) | Does this job contract match what the agent promised? | Your own case in, words to send out | Contracts. It works in Hindi and English; ours is in English only |
+| Entry | What it does | What it does not do |
+|---|---|---|
+| [Car-Free Check](https://preview-dcan--car-free-check.amplify.app) | Tells people in Mercer County, New Jersey, whether they can get there by bus or train at a given hour, how long it takes next to driving, and when service stops | Its text says nothing of a late train or of holding one |
+| [collegeBusTracking](https://github.com/niranjanhm21/collegeBusTracking) | Shows students where the college bus is, when it should arrive and whether its position is out of date | One bus, with no change to miss. It does not say which earlier bus is safer |
+| [Access Rehearsal](https://main.d1jgwojy508694.amplifyapp.com/) | Finds the first step of a guest's visit that fails when a lift is out, and now also asks "Can I get home?" | A made-up venue, with no timetable and no delay |
+| [Doorway Rehearsal](https://doorway-rehearsal.amplify.app/) | Shows that one repair may not save a whole evening at a cinema, down to the minute | One made-up cinema, no trains |
+| [ED Finder](https://edrouter.johntechnologist.com/) | Adds live driving time to published waiting times and names the emergency department that should see you soonest | By car only. It does not ask what happens if you are late |
+| [Kavach](https://kavach.amplify.app), [Wahi Vaada](https://wahi-vaada.amplify.app), [Hang Up](https://hang-up.amplify.app) | Help one person at a bad moment: a scam call as it happens, a job contract, practice for a scam call | Not about travel. All three also work in Hindi; ours is in English only |
 
-A word search of all 249 texts found one other entry about public transport, Car-Free Check. In these five texts we found nothing that makes one train late, holds another, and shows every station pair that the choice saves or breaks. That is what we claim as new here, among these entries and on that date, and nothing wider.
+A word search of all 267 texts found two entries about public transport: the first two in the table. In the texts we read, we found none that makes a train late and tries holding another, and none that names the train that still gets you there when it runs late. We claim no more than that: among the entries we read, on that date.
 
 ## Hosting
 
@@ -153,7 +154,7 @@ For "there by a time" another separate program, [arrive_route.py](tests/last-tra
 
 - Dana, the night controller in the article, is invented. So is the habit behind the benefit number: see its assumptions.
 - One late train is worked out at a time, live or simulated; every other train is taken as on time, except those stuck behind it in Boston.
-- Boston: the walk between Park Street and Downtown Crossing, the Green Line and buses are not in the check, so it can miss a way home. On 27 December 2026 at 12:25 a.m. there, the desk's live button listed 49 late-night trains, 33 of them late. We have not seen BART's feed after midnight.
+- Boston: the walk between Park Street and Downtown Crossing, the Green Line and buses are not in the check, so it can miss a way home. On 26 December 2026 at 11:41 p.m. in San Francisco, BART's live board listed 33 late-night trains, 7 of them late. In Boston the live button listed 49 at 12:25 a.m. on 27 December, 33 of them late. We have not seen BART's board after midnight.
 - BART's live board does not cover Oakland Airport: at every look on 26 December 2026 (4:21 to 8:33 a.m.) its reply for the airport was empty, and its full list had 49 stations, without the airport. So the live button starts at Coliseum. If you choose the airport, the page says this and you set the delay yourself, as in the first example.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
