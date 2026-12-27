@@ -1,22 +1,22 @@
 {
- "at": "2026-12-27T04:49:01.022Z",
+ "at": "2026-12-27T07:04:06.781Z",
  "url": "http://localhost:4400/",
- "passed": 40,
+ "passed": 57,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
-   "/assets/index-D5v1BF-J.css",
-   "/assets/style-D56KGQMC.css",
+   "/assets/index-C1uzatM2.css",
+   "/assets/style-Cw6WB4CX.css",
    "/start.js",
-   "/assets/index-DPqjxEGS.js",
    "/data/bart-v72-evening.json",
+   "/assets/index-DHNqci5E.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
-   "/assets/worker-Cqs_cutg.js",
-   "/assets/ride-worker-CmxPZ_Y3.js"
+   "/assets/worker-CPwwNz3c.js",
+   "/assets/ride-worker-Cu-eiKqQ.js"
   ],
-  "first_answer": 262826
+  "first_answer": 272684
  },
  "checks": [
   {
@@ -96,11 +96,11 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-D5v1BF-J.css",
+   "name": "same bytes: /assets/index-C1uzatM2.css",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-DPqjxEGS.js",
+   "name": "same bytes: /assets/index-DHNqci5E.js",
    "ok": true
   },
   {
@@ -108,15 +108,15 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-CmxPZ_Y3.js",
+   "name": "same bytes: /assets/ride-worker-Cu-eiKqQ.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/style-D56KGQMC.css",
+   "name": "same bytes: /assets/style-Cw6WB4CX.css",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/worker-Cqs_cutg.js",
+   "name": "same bytes: /assets/worker-CPwwNz3c.js",
    "ok": true
   },
   {
@@ -133,6 +133,74 @@
   },
   {
    "name": "same bytes: /data/bart-v72.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20261226.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20261227.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20261228.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20261231.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20270101.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20270111.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20270116.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-bart-20270117.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20261226.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20261227.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20261228.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20261231.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20270101.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20270105.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20270108.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20270118.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/day-boston-20270314.json",
    "ok": true
   },
   {
@@ -156,11 +224,11 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-D5v1BF-J.css",
+   "name": "headers as in customHttp.yml: /assets/index-C1uzatM2.css",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-DPqjxEGS.js",
+   "name": "headers as in customHttp.yml: /assets/index-DHNqci5E.js",
    "ok": true
   },
   {
@@ -168,15 +236,15 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-CmxPZ_Y3.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-Cu-eiKqQ.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/style-D56KGQMC.css",
+   "name": "headers as in customHttp.yml: /assets/style-Cw6WB4CX.css",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/worker-Cqs_cutg.js",
+   "name": "headers as in customHttp.yml: /assets/worker-CPwwNz3c.js",
    "ok": true
   }
  ]

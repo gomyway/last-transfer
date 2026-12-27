@@ -1,40 +1,57 @@
-2026-12-27T04:47:50Z
-f09a06dd4bcfe2d9eeafb76c3c3860e6bb114402
+2026-12-27T07:02:59Z
+ffdfa794ca0e23c83b069ce17f3b28521ba8eb74
 
 found 0 vulnerabilities
-dist/assets/index-DPqjxEGS.js                          77.29 kB │ gzip: 30.15 kB
+dist/assets/index-DHNqci5E.js                          83.20 kB │ gzip: 31.74 kB
 
-[32m✓ built in 114ms[39m
-2026-12-27T04:47:53Z
-16 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
-787361bf09fceffacb0e966384868e313d146a4a6c251f0fea13d35bba3510a9 1035 404.html
-87086b160d36f1aa11ff540322e303aaabe9d22bc2d2d4240fcdfb20140d7119 4337 assets/index-D5v1BF-J.css
-2b529142d4b4848baa8f1b9384d850c1c935a7b6c784bc77af56e0b69caa509e 77295 assets/index-DPqjxEGS.js
+[32m✓ built in 106ms[39m
+2026-12-27T07:03:06Z
+33 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
+04416370bbb31e93924b66f40a8ba6690e71f0d3cd07e1d4c88cedeb5e97f3a1 1035 404.html
+4633c1bdf6c37025b4a9cadbb8df7058185cf49edd693c1144fbf4e7fdfd3796 4987 assets/index-C1uzatM2.css
+ecfe492f3a9817fa204049cb71d13a728cca55a1191ea394485fddf1df6bbe77 83209 assets/index-DHNqci5E.js
 7b9ece4ab921edce88af63e4e1625e7a277c4fad4ceb526c03dbed8544acb7d6 38280 assets/overpass-latin-wght-normal-CNJNDkcF.woff2
-bfd6bffd76b9e5e1b323959feac9752490ec0299a85eed45d847309c7223599e 16160 assets/ride-worker-CmxPZ_Y3.js
-96d3bdbeb0661276729c1b22788f7adaae092d0391818a2229352b56b01dbbeb 11159 assets/style-D56KGQMC.css
-5b7eb1846f3187908e42f2f04e50b057e0283a401519dca59ed3bf31a0f95026 14224 assets/worker-Cqs_cutg.js
+621bbaab152dadaf0cfeb0db6932d9cc5af349533207fb8a4a62b369fc554360 18991 assets/ride-worker-Cu-eiKqQ.js
+c8db40887f9fb3e9ad25985f5ce6e7ab4526aae8bea289cb8946b932e2745dd8 11416 assets/style-Cw6WB4CX.css
+e4f177a94db75341eb8e3084e1e4088ce745c1a4a813adbcfd097870505c273b 14396 assets/worker-CPwwNz3c.js
 b04bbcef47480bc5b1e82118afa0e991b7585b7f5bb2a9b27b47ccefad62cdf6 1023 customHttp.yml
-daf69e81dd16e801cca2671ae6f9b235c30ec11c62d7b4e9584805bfb009cbef 3618 data/SOURCE.md
+f8e7a161eabf58409ce20520e03e0a0548e6a7fbbb38de16037509c6f56ca275 3929 data/SOURCE.md
 032fcabda1c644ebb0b581d1ca087dbd8688da1bc40f61db6af90a0823c2bdb1 129388 data/bart-to-2027-01-10-evening.json
 9943c5347ff998b650156a4f95144c220e6671e38011a582e8692d53baee2e2e 99250 data/bart-v72-evening.json
 86d05c8b4cb0193fe13222e6d43eaac30c595b4e4a6acf3f55ae0cf5ea9c89ad 1136630 data/bart-v72.json
+888edeb917bfb5afeb92aa1b4d0779df1a5d67fcd83fe5835584b241db0eca1b 368420 data/day-bart-20261226.json
+32298ea54da85e548facfb0bbf78ceb1ff0bb37d83bde31621a1e78ef114ae07 324659 data/day-bart-20261227.json
+8bcb9fd0da294d5f3fb6ce484efdf79e147400b09e2f248bdb7902642576eefd 449479 data/day-bart-20261228.json
+cd8df85dfc4fca62972f2bd68c27d2b4d4b1bf02601702b06af80e0030a1b24d 451694 data/day-bart-20261231.json
+fa8347763600cccd51e61bc8a75ee89d94e08aa4d22dfac9eb866a87f2540591 331933 data/day-bart-20270101.json
+e21b386ec8abdf7d2df3cb6aa7a85ef7d0edc7e27aa9892091a98fce10f49eca 449811 data/day-bart-20270111.json
+f61aa88d2d3f96d6ca0a456f598235f88cd976239506e4c466de699134553096 368586 data/day-bart-20270116.json
+47285afc8b3662afd5cb9d9e33367aba2d440426787902929f4229f546e0c9ca 324145 data/day-bart-20270117.json
+87965e07af961b52ecc20f7aba2db0ebe9966251c2c746960181fd8b6161bd15 569280 data/day-boston-20261226.json
+13943101232ec295eeb0142b81ba52d43d36f35e6f21844516c5654a50ef6cab 521682 data/day-boston-20261227.json
+73accdb8ff00297331ab0dcb421e84edd70e8768075e6cee0cd2edca3c8def21 762313 data/day-boston-20261228.json
+cbd6cdc03f0888b15784ddbaf9de136227468d51d71ac2a13c19e63de64bfa59 736594 data/day-boston-20261231.json
+c6a39878abe36f28c67f388f598eb46a2e502e74552fb9491ade029a009e468e 537969 data/day-boston-20270101.json
+d7ba3765fb6bf1e3d85d0af08b6181f3acf95b907b1922556848d0de4c0b5bc7 761973 data/day-boston-20270105.json
+b1e2a07559d44644e3fba0d163309a1d62d5e056b590f04b4ed0812af444bde7 774465 data/day-boston-20270108.json
+ff6d5eab4f35dd03c5d774569c8e866db66b82170c38d0876ac37da199083c57 595608 data/day-boston-20270118.json
+5207af02652539b553857497a51f511f97d7501337b2358d26ff63f15e1ff30b 555266 data/day-boston-20270314.json
 787ced623babcae788137a63cbac71ddb7662b40c08cab7d6546e28d6d407db5 475054 data/mbta-to-2027-03-31-evening.json
 2f82cdf54541226bb946d52ed5f5878acc4b1847456442eb5da033cb89ef418d 304 icon.svg
-0cf585ffd47308094629935d543908b761cacec2b0f237f83e248a8a67db825d 1369 index.html
+55f02ba642fdc9adcb4b7c5d7c42a6b6c1e9d04d75d51d094c93975b6eff8fcc 1403 index.html
 58cb2336689df8c136f4e7e24904854552be36913ad301a8158290f12d57c8a0 448 start.js
-zip ce2703898a8f9bbfc602f98f5a518b386e3a753ee1d18172433bcc59955df84e 373590 bytes
+zip 6a5d8e0818daa866dd80a2ad098dae11f90afb9313c5f2db9ca839c4e7b21630 1989510 bytes
 second build gives the same zip
 unpacked zip equals dist
 typecheck ok
 # \# wait test 1920/1920
-# tests 62
-# pass 62
+# tests 67
+# pass 67
 # fail 0
 http://localhost:4400/
-ok   headers as in customHttp.yml: /assets/worker-Cqs_cutg.js 
-40 of 40 pass {"files":["/","/assets/index-D5v1BF-J.css","/assets/style-D56KGQMC.css","/start.js","/assets/index-DPqjxEGS.js","/data/bart-v72-evening.json","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-Cqs_cutg.js","/assets/ride-worker-CmxPZ_Y3.js"],"first_answer":262826}
-controls: 20 ok, 0 failed
+ok   headers as in customHttp.yml: /assets/worker-CPwwNz3c.js 
+57 of 57 pass {"files":["/","/assets/index-C1uzatM2.css","/assets/style-Cw6WB4CX.css","/start.js","/data/bart-v72-evening.json","/assets/index-DHNqci5E.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-CPwwNz3c.js","/assets/ride-worker-Cu-eiKqQ.js"],"first_answer":272684}
+controls: 21 ok, 0 failed
 desk: 35 ok, 0 failed
 rider: 53 ok, 0 failed
 tonight: 70 ok, 0 failed
@@ -42,7 +59,8 @@ tonight: 70 ok, 0 failed
 390 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 1280 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 check: 64 ok, 0 failed
-phone 9 of 9 {"firstAnswer":1688,"trainToBeOn":1968,"tapToHold3":29,"ownSearch":221} [1684,1660,1688,1700,1698] 262522 0
+arrive: 64 ok, 0 failed
+phone 9 of 9 {"firstAnswer":1703,"trainToBeOn":1945,"tapToHold3":25,"ownSearch":131,"thereByTimeBart":628,"thereByTimeBoston":917} [1691,1728,1730,1694,1703] 272380 0
 sealed 168/168; in the browser 112/112; wait test 1920/1920, in the browser 1600/1600
-2026-12-27T04:52:22Z
+2026-12-27T07:09:22Z
 ALL DONE

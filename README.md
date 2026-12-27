@@ -146,7 +146,7 @@ For "there by a time" another separate program, [arrive_route.py](tests/last-tra
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
-| First answer at phone speed | 1.7 s for the control desk and 2.0 s for the train to be on, medians of 5 runs on a shared computer; the page now works out both at once, and earlier builds took 1.4 to 1.7 s for the desk: [setting and limits](proof/hosting/phone.json) |
+| First answer at phone speed | 1.7 s for the control desk and 1.9 s for the train to be on, medians of 5 runs on a shared computer; the page now works out both at once, and earlier builds took 1.4 to 1.7 s for the desk: [setting and limits](proof/hosting/phone.json) |
 | "There by a time" at phone speed | 0.6 s for BART and 0.9 s for Boston from the tap on that question to its answer, with the day's file to fetch |
 
 ## Limits
