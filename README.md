@@ -16,6 +16,8 @@ Between two BART stations, the last train fails within 15 minutes of delay in 4,
 
 **Already on a late train?** Open "Is your train already late?" and press "Use tonight's trains, live": it finds your last way home tonight and asks BART or the MBTA how late the trains at your station are. At BART it starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
+**No train left?** Then the page looks for a night bus and gives every stop, walk and time. The first example: miss the last Richmond train at Coliseum, and AC Transit's 805 at 12:47 a.m. and 800 at 1:41 a.m. get you to Downtown Berkeley at about 2:00 a.m. Nobody has to agree to it. In Boston it uses the MBTA's buses.
+
 **At the control desk.** Press "Use tonight's delays, live" and the desk takes the real delays of the late-night trains that are running now, or says plainly why it cannot: no answer, too old, refused, or no such train yet. Until then the delay is simulated, and the page says so. Or pick a late train yourself. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes. In Boston the first example is the 12:12 a.m. from Mattapan to Ashmont, 7 minutes late: 84 station pairs lose their last journey, and holding the last Alewife train 3 minutes brings all 84 back.
 
 Our entry for the AWS Amplify your Ideas Competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
@@ -139,6 +141,8 @@ A separate program, [from_archive.py](tests/last-transfer/from_archive.py), read
 
 For "there by a time" another separate program, [arrive_route.py](tests/last-transfer/arrive_route.py), took 150 journeys for each network from the published archives and answered them hop by hop. In each network 117 have a time between 6 a.m. and 8 p.m. At BART 62 have a change with a minute or less to spare and 91 are at a weekend; in Boston 68 and 74. All 150 of 150 agree in both networks, so there is no failing case to list. [Every journey with its answer](proof/cases/arrive.txt).
 
+For night buses a third separate program, [bus_route.py](tests/last-transfer/bus_route.py), read AC Transit's and the MBTA's archives itself: 160 questions in San Francisco (95 with no bus) and 216 in Boston (117 with none). The number of buses agrees in all 376. The arrival time agrees in 373; in 3 it differs by one minute of walking, which is rounded up. Every bus the app names was found in the archive. [Five journeys from each city, and the counts](proof/cases/bus.txt).
+
 ## What was measured
 
 | | Result |
@@ -154,7 +158,8 @@ For "there by a time" another separate program, [arrive_route.py](tests/last-tra
 
 - Dana, the night controller in the article, is invented. So is the habit behind the benefit number: see its assumptions.
 - One late train is worked out at a time, live or simulated; every other train is taken as on time, except those stuck behind it in Boston.
-- Boston: the walk between Park Street and Downtown Crossing, the Green Line and buses are not in the check, so it can miss a way home. We have tried the live button late at night only a few times. In San Francisco it listed 33 late-night trains at 11:41 p.m. on 26 December 2026, 7 of them late, and 25 at 12:10 a.m., 7 late. In Boston it listed 49 at 12:25 a.m. on 27 December, 33 late.
+- Boston: the walk between Park Street and Downtown Crossing, and the Green Line are not in the check, so it can miss a way home. We have tried the live button late at night only a few times. In San Francisco it listed 33 late-night trains at 11:41 p.m. on 26 December 2026, 7 of them late, and 25 at 12:10 a.m., 7 late. In Boston it listed 49 at 12:25 a.m. on 27 December, 33 late.
+- Night buses come from the timetable, not from live positions, and walking times are our estimate. In San Francisco only AC Transit is included (East Bay, and its lines to San Francisco), not Muni, SamTrans, VTA or any other company, and only up to the night of 2 April 2027. In both cities the night of 13 March 2027, when the clocks change, has no bus times. A bus that gets there after 5 a.m. is not shown.
 - BART's live board does not cover Oakland Airport: at every look on 26 December 2026 (4:21 to 8:33 a.m.) its reply for the airport was empty, and its full list had 49 stations, without the airport. So the live button starts at Coliseum. If you choose the airport, the page says this and you set the delay yourself, as in the first example.
 - The live board helps from about 11:30 p.m., when the trains this page covers appear on it. On the morning of 26 December 2026 we compared [the real board](proof/hosting/live-board.txt) with the timetable: 761 of 763 rows matched, among them all 46 late ones, none more than 4 minutes late. We have not used it on a platform during a real delay.
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
@@ -175,6 +180,8 @@ python3 scripts/make_evening.py public/data/bart-v72.json public/data/bart-v72-e
 python3 scripts/import_net.py MBTA_GTFS.zip public/data/mbta-to-2027-03-31-evening.json 2026-12-26 2027-03-31 23:30:00 Red,Orange,Blue,Mattapan 120
 python3 scripts/import_net.py MBTA_GTFS.zip boston-whole.json 2026-12-26 2027-03-31 00:00:00 Red,Orange,Blue,Mattapan 120
 python3 scripts/import_day.py public/data src/last-transfer/days.ts bart:bart-now.json:2026-12-26:2027-01-10 bart:public/data/bart-v72.json:2027-01-11:2027-08-08 boston:boston-whole.json:2026-12-26:2027-03-31
+python3 scripts/import_bus.py ACTRANSIT_GTFS.zip public/data/bus-bart.json 2026-12-26 2027-04-02 tests/last-transfer/archive/stations-bart.json "AC Transit"
+python3 scripts/import_bus.py MBTA_GTFS.zip public/data/bus-boston.json 2026-12-26 2027-03-31 tests/last-transfer/archive/stations-boston.json MBTA
 ```
 
-Last Transfer is independent and not endorsed by either transit agency.
+Last Transfer is independent and not endorsed by any transit agency.

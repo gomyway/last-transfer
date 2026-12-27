@@ -14,7 +14,7 @@ let slow = true, bytes = 0, free = 0;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://x").pathname, file = path === "/" ? "/index.html" : path;
-  const plain = await readFile(DIST + file).catch(() => null), zip = file.startsWith("/data/day-") && plain, body = zip ? gzipSync(plain) : plain;
+  const plain = await readFile(DIST + file).catch(() => null), zip = /^\/data\/(day|bus)-/.test(file) && plain, body = zip ? gzipSync(plain) : plain;
   if (slow) await new Promise(r => setTimeout(r, 150));
   if (!body) return res.writeHead(404).end();
   res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "text/plain", ...(zip ? { "content-encoding": "gzip" } : {}), "content-length": body.length, "cache-control": "max-age=60" });

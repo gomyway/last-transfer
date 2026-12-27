@@ -3,6 +3,7 @@ import type { Feed } from "./engine.ts";
 import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, everyWait, search, solve, type WaitRow } from "./answer.ts";
 import { type Case, type Connection, anyChange, connections, servicesOn } from "./timetable.ts";
 import type { Ask, Ride } from "./rider.ts";
+import type { Night } from "./bus.ts";
 import type { AskBy, By } from "./arrive.ts";
 
 export type Job =
@@ -10,12 +11,14 @@ export type Job =
   | { kind: "find"; case: Omit<Case, "connection"> }
   | { kind: "closed"; case: Case; station: string; dir: "from" | "to" }
   | { kind: "waits"; case: Case }
-  | { kind: "ride"; ask: Ask }
+  | { kind: "ride"; ask: Ask; /** The time now, if the question is about tonight. */ after?: number }
   | { kind: "by"; ask: AskBy };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
+/** `miss`: from where the late train leaves the rider. `here`: from the first station, when no train is left there. */
+export type Buses = { miss?: Night; here?: Night };
 export type Request = { id: number; job: Job; /** Which network's timetable. Left out: the first. */ net?: string };
 export type Reply = { id: number } & (
-  { ride: Ride | null } | { by: By } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { error: string });
+  { ride: Ride | null } | { bus: Buses } | { by: By } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 

@@ -1,0 +1,29 @@
+Night buses: the app against the published archive (tests/last-transfer/bus_route.py). Made with scripts/bus_cases.ts, 27 December 2026.
+Times of day; "from" is the station and moment where the train leaves the rider. App and archive are worked out by separate programs.
+
+bart: 160 questions, 95 with no bus; number of buses equal in 160, arrival equal in 157, others within 60 s
+  2027-01-23 Saturday: from COLS 00:32 to DBRK: app 02:00, archive 02:00
+      805 to Downtown Oakland: San Leandro St & Coliseum BART 00:47 > Broadway & 17th St (19th St BART) 01:25
+      800 to Richmond BART: Broadway & 17th St 01:41 > Shattuck Sq & Center St (Downtown Berkeley BART) 01:59
+  2027-01-27 Wednesday: from COLS 00:34 to RICH: app 02:27, archive 02:26
+      805 to Downtown Oakland: San Leandro St & Coliseum BART 00:47 > Broadway & 17th St (19th St BART) 01:25
+      800 to Richmond BART: Broadway & 17th St 01:41 > Richmond BART 02:25
+  2027-02-13 Saturday: from MCAR 01:02, 19TH 01:10, 12TH 01:12 to FRMT: app 03:35, archive 03:35
+      1T to San Leandro BART: Uptown Oakland SB 01:38 > San Leandro BART 02:20
+      801 to Fremont BART: San Leandro BART 02:25 > Fremont BART 03:34
+  2027-01-23 Saturday: from BERY 23:30 to SFIA: app no bus, archive no bus
+  2026-12-26 Saturday: from 12TH 00:21 to ASHB: app 00:55, archive 00:55
+      18 to University Village, Albany: 12th St & Franklin St 00:30 > Shattuck Av & Woolsey St 00:48
+boston: 216 questions, 117 with no bus; number of buses equal in 216, arrival equal in 216, others within 0 s
+  2027-01-11 Monday: from place-asmnl 00:30 to place-harsq: app 01:39, archive 01:39
+      23 to Ruggles: Ashmont 00:40 > Nubian 00:59
+      1 to Harvard: Nubian 01:11 > Massachusetts Ave opp Holyoke St 01:36
+  2026-12-26 Saturday: from place-alfcl 00:21 to place-astao: app 01:31, archive 01:31
+      77 to Arlington Heights: Massachusetts Ave @ Gladstone St 00:50 > Massachusetts Ave @ Medford St 00:55
+      95 to Sullivan: Medford St @ Massachusetts Ave 01:05 > Mystic Ave @ Garfield Ave 01:19
+  2027-01-02 Saturday: from place-harsq 01:02 to place-masta: app 01:41, archive 01:41
+      1 to Nubian: Massachusetts Ave opp Holyoke St 01:19 > Massachusetts Ave @ Massachusetts Ave Station 01:40
+  2027-02-06 Saturday: from place-state 01:39, place-dwnxg 01:45 to place-asmnl: app no bus, archive no bus
+  2026-12-31 Thursday: from place-state 02:18 to place-sstat: app 02:36, archive 02:36
+
+Not covered, so no bus is shown (tests/last-transfer/bus.test.ts): San Francisco from the night of 3 April 2027 on, and both cities on the night of 13 March 2027.

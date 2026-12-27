@@ -2,10 +2,11 @@ import "./rider.css";
 import { useEffect, useRef, useState } from "preact/hooks";
 import type { Feed } from "./last-transfer/engine.ts";
 import { client } from "./last-transfer/client.ts";
-import type { Job } from "./last-transfer/protocol.ts";
+import type { Buses, Job } from "./last-transfer/protocol.ts";
 import { nightIn, onBoard } from "./last-transfer/live.ts";
 import { address, type Net, toAddress } from "./last-transfer/nets.ts";
 import { inBrackets, type Origin, SIMULATED } from "./last-transfer/origin.ts";
+import { BusWay } from "./bus.tsx";
 import { Plan } from "./plan.tsx";
 import { Tonight } from "./tonight.tsx";
 import { type Ask, FIRST, type Leg, type Margin, type Ride } from "./last-transfer/rider.ts";
@@ -44,7 +45,7 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
   const [ask, setAsk] = useState<Ask>(() => rideFromHash() ?? byFromHash(net) ?? (isBy() ? { ...net.day, minutes: START.minutes } : START));
   // Undefined: the way home late at night. A number: be there by then, at any hour.
   const [by, setBy] = useState(() => isBy() ? byFromHash(net)?.by ?? net.day.by : undefined), byNow = useRef(by), [got, setGot] = useState<By>();
-  const [ride, setRide] = useState<Ride | null>(), [busy, setBusy] = useState(true), [failed, setFailed] = useState(false);
+  const [ride, setRide] = useState<Ride | null>(), [busy, setBusy] = useState(true), [failed, setFailed] = useState(false), [bus, setBus] = useState<Buses>();
   const [stray, setStray] = useState(() => isRide() && !rideFromHash() || isBy() && !byFromHash(net));
   const [minutes, setMinutes] = useState(ask.minutes), [live, setLive] = useState(false);
   // The airport of the example gives way to a station on BART's live board. An airport the visitor chose does not.
@@ -56,7 +57,7 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
   const rows = useRef<{ key: string; rows: Margin[] }>(undefined);
   const box = useRef<HTMLElement>(null), send = useRef<(j: Job) => void>(undefined), latest = useRef(ask), r0 = useRef(false);
   const go = (a: Ask) => { latest.current = a; setAsk(a); setMinutes(a.minutes); if (r0.current) setStray(false); r0.current = true; if (a.from === a.to) { setBusy(false); return; } setBusy(true); setFailed(false); const now = nightIn(net, new Date()), t = byNow.current;
-    send.current?.(t === undefined ? { kind: "ride", ask: a } : { kind: "by", ask: { date: a.date, from: a.from, to: a.to, by: t, ...(a.date === now.date ? { after: now.at } : {}) } }); };
+    send.current?.(t === undefined ? { kind: "ride", ask: a, ...(a.date === now.date ? { after: now.at } : {}) } : { kind: "by", ask: { date: a.date, from: a.from, to: a.to, by: t, ...(a.date === now.date ? { after: now.at } : {}) } }); };
   /** The two questions share the journey and the day; each has its own first example. */
   const mode = (t: number | undefined) => {
     if ((t === undefined) === (byNow.current === undefined)) return;
@@ -75,7 +76,8 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
       w.onerror = () => { setBusy(false); setFailed(true); };
       send.current = client(w, r => {
         if ("by" in r) { setGot(r.by); setBusy(false); }
-        else if ("ride" in r) { if (r.ride?.margins) rows.current = { key: planKey(r.ride), rows: r.ride.margins }; setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
+        else if ("bus" in r) setBus(r.bus);
+        else if ("ride" in r) { if (!r.ride?.more) setBus(undefined); if (r.ride?.margins) rows.current = { key: planKey(r.ride), rows: r.ride.margins }; setRide(r.ride); setBusy(false); if (r.ride) { latest.current = r.ride.ask; setAsk(r.ride.ask); } }
         else if ("error" in r) { setBusy(false); setFailed(true); }
       }, net.id);
       go(latest.current);
@@ -104,7 +106,7 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
         onChange={e => { const d = e.currentTarget; if (d.validity.valid && d.value) go({ ...ask, date: d.value }); }} /></label>
       {by !== undefined && <label>Be there by <input type="time" value={hhmm(by)} required onChange={e => { const [h, m] = e.currentTarget.value.split(":").map(Number); if (m >= 0) { byNow.current = serviceTime(net, h * 3600 + m * 60); setBy(byNow.current); go(ask); } }} /></label>}
       {by !== undefined ? <ByPlan net={net} feed={feed} by={got && sameTrip(got.ask, ask) && got.ask.by === by ? got : undefined} same={same} failed={failed} busy={busy} retry={() => go({ ...ask })}
-        link={toAddress(net, `by/${ask.date}/${ask.from}/${ask.to}/${hhmm(by).replace(":", "")}`)} /> : !same && r !== null && !failed && <Plan net={net} feed={feed} r={r} rows={r && rows.current?.key === planKey(r) ? rows.current.rows : undefined} />}
+        link={toAddress(net, `by/${ask.date}/${ask.from}/${ask.to}/${hhmm(by).replace(":", "")}`)} /> : !same && r !== null && !failed && <Plan net={net} feed={feed} r={r} rows={r && rows.current?.key === planKey(r) ? rows.current.rows : undefined} bus={bus} />}
     </form>
     {by === undefined && <details class="already" open={isRide() && !stray}><summary><h2>Is your train already late?</h2></summary>
     <form class="journey" onSubmit={e => e.preventDefault()}>
@@ -120,8 +122,8 @@ export function Rider({ net, feed, onDesk }: { net: Net; feed?: Feed; onDesk: (c
     <div class={busy ? "reply busy" : "reply"} aria-busy={busy} aria-live="polite">
       {same ? <h3>You are already there. Choose another station.</h3>
         : failed ? <><h3>This journey could not be worked out.</h3><p><button class="primary" onClick={() => go({ ...ask })}>Try again</button></p></>
-        : r === null ? <><h3>No train gets you there that late.</h3><p>After {clockTime(seconds(FIRST))} on {longDate(ask.date)} the timetable has no way from {n(ask.from)} to {n(ask.to)}, even with every train on time. Look for an earlier one in <a href={net.planner[1]}>{net.planner[0]}</a>.</p></>
-        : r ? <Reply net={net} key={`${r.ask.from}${r.ask.to}${r.ask.trip}${r.ask.date}`} feed={feed} r={r} origin={origin} onDesk={onDesk} onTrain={trip => go({ ...ask, trip })} /> : <h3>Looking for your way home…</h3>}
+        : r === null ? <><h3>No train gets you there that late.</h3><p>After {clockTime(seconds(FIRST))} on {longDate(ask.date)} the timetable has no way from {n(ask.from)} to {n(ask.to)}, even with every train on time. Look for an earlier one in <a href={net.planner[1]}>{net.planner[0]}</a>.</p><BusWay net={net} feed={feed} night={bus?.here} to={ask.to} date={ask.date} /></>
+        : r ? <Reply net={net} key={`${r.ask.from}${r.ask.to}${r.ask.trip}${r.ask.date}`} feed={feed} r={r} bus={bus} origin={origin} onDesk={onDesk} onTrain={trip => go({ ...ask, trip })} /> : <h3>Looking for your way home…</h3>}
     </div></details>}
   </section>;
 }
@@ -133,12 +135,12 @@ function Ticks({ ok, now }: { ok?: boolean[]; now: number }) {
   return <><svg class="ticks" viewBox="0 0 300 20" aria-hidden="true">{Array.from({ length: 15 }, (_, i) => <circle cx={10 + i * 20} cy="10" r={i + 1 === now ? 7.5 : 4.5} class={!ok ? "" : ok[i] ? "lit" : "out"} />)}</svg><span class="limit">{says}</span></>;
 }
 
-function Reply({ net, feed, r, origin, onDesk, onTrain }: { net: Net; feed: Feed; r: Ride; origin: Origin; onDesk: (c: Case, from: Origin) => void; onTrain: (trip: string) => void }) {
+function Reply({ net, feed, r, bus, origin, onDesk, onTrain }: { net: Net; feed: Feed; r: Ride; bus?: Buses; origin: Origin; onDesk: (c: Case, from: Origin) => void; onTrain: (trip: string) => void }) {
   const simulated = origin === SIMULATED, n = (s: string) => name(feed, s), { broken, plan, now, more, ask } = r, due = plan.at(-1)!.arr, hold = more?.hold;
   const missed = broken && plan[broken.leg], later = r.home && now ? Math.round((now.at(-1)!.arr - due) / 60) : 0, dest = n(ask.to);
   const train = (l: Leg) => `the ${l.last ? "last " : ""}${n(l.ends)} train`;
   const title = r.home ? later > 0 ? `Yes, ${min(later)} later than planned.` : later < 0 ? "Yes, and no later than planned." : "Yes, and at the time you planned."
-    : missed ? `No. You miss ${train(missed)} by ${min(over(broken.short))}.` : "No. This delay loses your last way there.";
+    : missed ? `No. You miss ${train(missed)} by ${min(over(broken.short))}.` : `No. With this delay, no ${net.agency.replace("the ", "")} train gets you there.`;
   const mine = `I am on the ${clockTime(plan[0].dep)} train from ${n(ask.from)}, ${min(ask.minutes)} late.`;
   const please = hold && `${mine} I am going to ${dest}. Could the ${hold.last ? "last " : ""}${n(hold.train)} train wait ${min(hold.minutes)} at ${n(hold.station)}, until ${clockTime(hold.until)}? After that, no train gets me there tonight.`;
   const fetchMe = r.home ? `${mine} I should be at ${dest} at ${clockTime(now!.at(-1)!.arr)}${later > 0 ? `, not ${clockTime(due)}` : ""}.`.replace("m..", "m.")
@@ -151,6 +153,7 @@ function Reply({ net, feed, r, origin, onDesk, onTrain }: { net: Net; feed: Feed
       <Line feed={feed} r={r} />
       {r.lost.length > 0 && <details><summary>{r.lost.length} station{r.lost.length === 1 ? "" : "s"} this delay puts out of reach from {n(ask.from)}</summary><p>{r.lost.map(n).sort().join(", ")}</p></details>}</div>
     <div class="cando"><h3>What you can do</h3>
+      {!r.home && <BusWay net={net} feed={feed} night={bus?.miss} to={ask.to} date={ask.date} />}
       {simulated && <p>These messages use the simulated delay of {min(ask.minutes)}.</p>}
       {!r.home && (!more ? <p role="status">Trying every train that could wait for you…</p> : hold ? <div class="act"><h4>Ask for a {hold.minutes}-minute hold</h4>
         <p>Show this to the station agent or the train operator. It {hold.newLosses ? <>brings you home, but it puts <strong>{hold.newLosses} other station pair{hold.newLosses === 1 ? "" : "s"}</strong> out of reach, so they may say no.</> : <>brings you home and puts no other station pair out of reach.</>} The decision is {net.whose}.</p>

@@ -3,7 +3,7 @@ import type { Feed } from "./last-transfer/engine.ts";
 import { best, groups, headline, LONGEST_WAIT, mins, outcome, trainName, type WaitRow } from "./last-transfer/answer.ts";
 import { client } from "./last-transfer/client.ts";
 import { askLive, apart, lateNow, NoLive, nightIn, noLive, STALE } from "./last-transfer/live.ts";
-import { address, Cap, fileFor, type Net, NETS, toAddress } from "./last-transfer/nets.ts";
+import { address, BART, Cap, fileFor, type Net, NETS, toAddress } from "./last-transfer/nets.ts";
 import { asSentence, inBrackets, type Origin, SIMULATED } from "./last-transfer/origin.ts";
 import type { Answer, Job, Reply } from "./last-transfer/protocol.ts";
 import { FIRST } from "./last-transfer/rider.ts";
@@ -15,6 +15,8 @@ import { Rider } from "./rider.tsx";
 /** The request start.js made before this program arrived. */
 declare global { interface Window { early?: { url: string; reply: Promise<Response> } } }
 
+/** From its Data Terms and Conditions, which ask that an application shows it. */
+const AC_TRANSIT = "Data is provided on an “as is” and “as available” basis. AC Transit makes no representations or warranties of any kind, express or implied. AC Transit disclaims all warranties, express or implied, including but not limited to implied warranties of merchantability and fitness for a particular purpose. AC Transit and its employees, officers, directors and agents will not be liable for damages of any kind arising from the use of Data including but not limited to direct, indirect, incidental, punitive and consequential damages. AC Transit does not warrant that Data will be error-free and assumes no responsibility for anyone’s use of the information.";
 const FEED_FAILED = "The timetable did not arrive.";
 const BAD_LINK = "This link does not match a train in the timetable.";
 const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Wait must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
@@ -90,7 +92,7 @@ function City({ net }: { net: Net }) {
     const worker = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
     worker.onerror = () => { setBusy(false); setError("The calculation could not start in this browser."); };
     ask.current = client(worker, (r: Reply) => {
-      if ("closed" in r || "ride" in r || "by" in r || "waits" in r) return;
+      if ("closed" in r || "ride" in r || "bus" in r || "by" in r || "waits" in r) return;
       if ("progress" in r) return setProgress(r.progress);
       setBusy(false); setProgress(undefined);
       if ("error" in r) return setError(plain(r.error));
@@ -246,7 +248,7 @@ function City({ net }: { net: Net }) {
     </main></section>
     {feed && r && c && b && group && !error && !empty && <Keep net={net} feed={feed} c={c} from={[inBrackets(net, says!), asSentence(net, says!)]} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net5(b.minutes + 1) < net5(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     {net.meeting && feed && r && c && !error && !empty && <Meet rows={rows} wait={c.wait ?? 0} c={c} feed={feed} meets={holdable} />}
-    <footer>{net.credit} <a href="/data/SOURCE.md">Sources and licences</a>. Independent, not endorsed by {net.agency}.</footer>
+    <footer>{net.credit} <a href="/data/SOURCE.md">Sources and licences</a>. Independent, not endorsed by {net.agency}{net === BART && " or AC Transit"}.{net === BART && <details><summary>AC Transit's disclaimer</summary><p>{AC_TRANSIT}</p></details>}</footer>
   </>;
 }
 const waitsKey = ({ wait: _, ...c }: Case) => JSON.stringify(c);
