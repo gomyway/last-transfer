@@ -81,6 +81,8 @@ test("a track name the timetable does not know, as the MBTA uses at the ends of 
   const id = "79921528", v = boston.trips[id].visits, first = boston.stations[boston.platforms[v[0][1]]], row = (station: string, late: number, wait: number) => ({ to: "", name: "", in: wait, late, cancelled: false, trip: id, station });
   const x = lateNow(boston, { time: { date: "2027-01-11", at: 87000 }, trains: [row(first + "-01", 60, 9), row(v[1][1], 107, 11)] }, "24:05");
   assert.deepEqual([x.seen, x.late[0].minutes, x.late[0].seq], [1, 1, v[0][0]]);
+  const one = read("./boards/COLS.json"); one.root.station.length = 1; // BART's reply with one station: its rows name none
+  assert.equal(lateNow(bay, readBoard(one), "24:05").seen, 0);
 });
 test("the page asks early for the timetable it starts with", () => {
   const early = readFileSync(new URL("../../public/start.js", import.meta.url), "utf8").match(/\/data\/[\w-]+\.json/g);
