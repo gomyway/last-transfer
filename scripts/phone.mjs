@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname } from "node:path";
+import { gzipSync } from "node:zlib";
 import puppeteer from "puppeteer-core";
 
 // Serves dist/ uncompressed. When slowed, all requests share 1.6 Mbit/s and each waits 150 ms: Lighthouse's "slow 4G".
@@ -13,10 +14,10 @@ let slow = true, bytes = 0, free = 0;
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, "http://x").pathname, file = path === "/" ? "/index.html" : path;
-  const body = await readFile(DIST + file).catch(() => null);
+  const plain = await readFile(DIST + file).catch(() => null), zip = file.startsWith("/data/day-") && plain, body = zip ? gzipSync(plain) : plain;
   if (slow) await new Promise(r => setTimeout(r, 150));
   if (!body) return res.writeHead(404).end();
-  res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "text/plain", "content-length": body.length, "cache-control": "max-age=60" });
+  res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "text/plain", ...(zip ? { "content-encoding": "gzip" } : {}), "content-length": body.length, "cache-control": "max-age=60" });
   bytes += body.length;
   for (let i = 0; i < body.length; i += 4000) {
     if (slow) { const now = performance.now(); free = Math.max(free, now) + 4000 / 200; await new Promise(r => setTimeout(r, free - now)); }
@@ -40,7 +41,7 @@ async function open(phone) {
 }
 const text = (p, s) => p.$eval(s, e => e.textContent);
 const ready = p => p.waitForSelector("main:not(.busy) .setup");
-const times = { firstAnswer: [], trainToBeOn: [], tapToHold3: [], ownSearch: [] };
+const times = { firstAnswer: [], trainToBeOn: [], tapToHold3: [], ownSearch: [], thereByTimeBart: [], thereByTimeBoston: [] };
 let firstBytes = 0;
 for (let i = 0; i < runs; i++) {
   const p = await open(true);
@@ -85,14 +86,20 @@ const q = await open(false); await q.goto(link); await q.waitForSelector("main:n
 check("a copied link opens the same case", (await text(q, ".verdict")) === before, await text(q, ".verdict"));
 const bad = await open(false); await bad.goto(url + "#2027-01-23/24:05/999/0/7/999/1/2061280/10/0"); await bad.waitForSelector(".error");
 await bad.click(".error .primary"); await ready(bad); check("a broken link recovers", (await text(bad, ".verdict")).startsWith("Hold the last train 3"));
+// "There by a time": from the tap on the question to the answer, with the whole day's file still to fetch.
+for (const [key, hash] of [["thereByTimeBart", ""], ["thereByTimeBoston", "#boston"]]) for (let i = 0; i < runs; i++) {
+  slow = true; const p = await open(true); await p.goto(url + hash); await p.waitForSelector(".safehome .go"); await ready(p); await new Promise(r => setTimeout(r, 1500));
+  times[key].push(await p.evaluate(() => new Promise(done => { const t = performance.now(); new MutationObserver((_, o) => { if (document.querySelector(".journey.by .safehome .go")) { o.disconnect(); requestAnimationFrame(() => setTimeout(() => done(performance.now() - t))); } }).observe(document, { childList: true, subtree: true }); document.querySelector(".modes button:last-child").click(); })));
+  await p.browserContext().close(); slow = false;
+}
 const off = await open(false); await off.setRequestInterception(true); let fail = true;
 off.on("request", r => fail && r.url().endsWith(".json") ? r.abort() : r.continue());
 await off.goto(url); await off.waitForSelector(".error"); fail = false; await off.click(".error .primary"); await ready(off).catch(() => {});
 check("a failed download can be retried", (await text(off, ".verdict")).startsWith("Hold the last train 3"), await text(off, ".verdict"));
 
 const median = a => Math.round([...a].sort((x, y) => x - y)[a.length >> 1]);
-const out = { at: new Date().toISOString(), setting: "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression", runs, bytesToFirstAnswer: firstBytes,
-  note: "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
+const out = { at: new Date().toISOString(), setting: "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression except for the whole-day files, which are sent with gzip as the host does", runs, bytesToFirstAnswer: firstBytes,
+  note: "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top; thereByTime: from the tap on that question to its answer. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
   medianMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, median(v)])), allMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, v.map(Math.round)])), checks, pageErrors: errors };
 writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
 console.log(JSON.stringify(out, null, 1));

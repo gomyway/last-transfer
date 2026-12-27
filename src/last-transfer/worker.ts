@@ -16,7 +16,7 @@ let latest = 0;
 self.onmessage = (e: MessageEvent<Request>) => {
   const { id, job, net } = e.data;
   latest = id;
-  if (job.kind !== "ride") void run(e.data, {
+  if (job.kind !== "ride" && job.kind !== "by") void run(e.data, {
     feed: () => load(fileFor(netById(net), job.case.date)),
     reply: r => self.postMessage(r), latest: () => latest, now: () => performance.now(),
     pause: () => new Promise(done => setTimeout(done)),

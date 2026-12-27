@@ -33,7 +33,7 @@ function fromHash(): { case: Case; hold: number; actual: boolean } | undefined {
 /** The page for one network. Choosing another starts it afresh with that network's timetable, zone and live feed. */
 export function App() {
   const [net, setNet] = useState(() => address(location.hash).net);
-  const choose = (n: Net) => { history.replaceState(null, "", n === NETS[0] ? location.pathname : `#${n.id}`); setNet(n); };
+  const choose = (n: Net) => { const by = address(location.hash).rest.startsWith("by"); history.replaceState(null, "", by ? toAddress(n, "by") : n === NETS[0] ? location.pathname : `#${n.id}`); setNet(n); };
   return <>
     <header>
       <p class="brand"><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M8 10h28" /><circle cx="8" cy="10" r="6" class="on" /><circle cx="36" cy="10" r="6" /></svg>Last Transfer</p>
@@ -90,7 +90,7 @@ function City({ net }: { net: Net }) {
     const worker = new Worker(new URL("./last-transfer/worker.ts", import.meta.url), { type: "module" });
     worker.onerror = () => { setBusy(false); setError("The calculation could not start in this browser."); };
     ask.current = client(worker, (r: Reply) => {
-      if ("closed" in r || "ride" in r || "waits" in r) return;
+      if ("closed" in r || "ride" in r || "by" in r || "waits" in r) return;
       if ("progress" in r) return setProgress(r.progress);
       setBusy(false); setProgress(undefined);
       if ("error" in r) return setError(plain(r.error));

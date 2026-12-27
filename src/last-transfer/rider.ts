@@ -21,9 +21,9 @@ export type Margin = { train: Train; arr: number; /** Home with every delay from
 /** The browser's timetable file is complete for journeys that start at this time or later. */
 export const FIRST = "23:30";
 
-type Stop = { station: string; platform: string; arr: number; dep: number; seq: number };
-type Run = { id: string; stops: Stop[] };
-type Late = { trip: string; seq: number; minutes: number };
+export type Stop = { station: string; platform: string; arr: number; dep: number; seq: number };
+export type Run = { id: string; stops: Stop[] };
+export type Late = { trip: string; seq: number; minutes: number };
 const hhmm = (s: number) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`;
 
 const nights = new WeakMap<Feed, Map<string, Map<string, Trip>>>();
@@ -32,7 +32,7 @@ function tripsOn(feed: Feed, date: string) {
   if (!known.has(date)) known.set(date, new Map<string, Trip>(Object.entries(feed.trips).filter(([, t]) => on.has(t.service))));
   return known.get(date)!;
 }
-function runs(feed: Feed, date: string, late: Late, wait = 0): Run[] {
+export function runs(feed: Feed, date: string, late: Late, wait = 0): Run[] {
   const out: Run[] = [], trips = tripsOn(feed, date), push = queued(feed, trips, late, { trip: "", seq: 0, minutes: 0 });
   const stand = standing(feed, trips, late, { trip: "", seq: 0, minutes: 0 }, wait);
   for (const [id, t] of trips) {
@@ -83,7 +83,7 @@ export function routes(feed: Feed, all: Run[], from: string, starts: Map<string,
 }
 const walk = (feed: Feed, a: string, b: string) => Math.max(a === b ? 0 : 60, feed.minima[`${a}/${b}`] ?? 0);
 
-function legs(feed: Feed, date: string, l: Label | undefined): Leg[] | undefined {
+export function legs(feed: Feed, date: string, l: Label | undefined): Leg[] | undefined {
   if (!l) return;
   const out: Leg[] = [];
   for (let x: Label | undefined = l; x; x = x.back) {
@@ -101,7 +101,7 @@ function detour(feed: Feed, l: Label, from: string, departs: number): boolean {
 }
 
 /** Every train leaving a station at or after a time, by the timetable. */
-function departures(all: Run[], from: string, since: number): Train[] {
+export function departures(all: Run[], from: string, since: number): Train[] {
   return all.flatMap(r => r.stops.slice(0, -1).filter(s => s.station === from && s.dep >= since)
     .map(s => ({ trip: r.id, seq: s.seq, departs: s.dep, to: r.stops.at(-1)!.station }))).sort((a, b) => a.departs - b.departs || a.trip.localeCompare(b.trip));
 }

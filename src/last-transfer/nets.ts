@@ -12,6 +12,8 @@ export type Net = {
   planner: [string, string]; departures: [string, string]; night?: [string, string]; credit: string;
   /** Counted by scripts/margins.ts: how often the last train fails, and how often another late train does not. */
   count: { journeys: string; fails: number; saved: string; earlier: number };
+  /** The journey "there by a time" starts with, and in how many of 100 the latest train by the timetable is too late at 5 minutes of delay (scripts/arrive.ts). */
+  day: { date: string; from: string; to: string; by: number; fails: number };
 };
 
 export const BART: Net = {
@@ -23,6 +25,7 @@ export const BART: Net = {
   planner: ["BART's trip planner", "https://www.bart.gov/planner"], departures: ["Live departures from BART", "https://www.bart.gov/schedules/eta"], night: ["BART on late-night travel", "https://www.bart.gov/guide/latenight"],
   credit: "Timetable and live delays: San Francisco Bay Area Rapid Transit District.",
   count: { journeys: "9,784", fails: 48, saved: "94", earlier: 12 },
+  day: { date: "2027-01-25", from: "DBRK", to: "OAKL", by: 9 * 3600, fails: 46 },
 };
 export const MBTA: Net = {
   id: "boston", city: "Boston", agency: "the MBTA", whose: "the MBTA's", live: "the MBTA's live feed", zone: "America/New_York", dayEnds: 4 * 3600,
@@ -32,6 +35,7 @@ export const MBTA: Net = {
   planner: ["the MBTA's trip planner", "https://www.mbta.com/trip-planner"], departures: ["Live departures from the MBTA", "https://www.mbta.com/schedules/subway"],
   credit: "Timetable and live delays: provided by MassDOT, for the MBTA's Red, Orange, Blue and Mattapan lines. The Green Line is not in this page.",
   count: { journeys: "13,688", fails: 61, saved: "more than 99", earlier: 15 },
+  day: { date: "2027-01-25", from: "place-harsq", to: "place-aport", by: 9 * 3600, fails: 72 },
 };
 export const NETS = [BART, MBTA];
 export const netById = (id?: string) => NETS.find(n => n.id === id) ?? BART;

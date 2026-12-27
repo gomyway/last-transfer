@@ -17,6 +17,7 @@
     "cases": "node --experimental-strip-types --no-warnings scripts/cases.ts",
     "benefit": "node --experimental-strip-types --no-warnings scripts/cases.ts --benefit",
     "margins": "node --experimental-strip-types --no-warnings scripts/margins.ts",
+    "arrive": "node --experimental-strip-types --no-warnings scripts/arrive.ts",
     "crosscheck": "python3 tests/last-transfer/crosscheck.py",
     "phone": "node scripts/phone.mjs"
   },

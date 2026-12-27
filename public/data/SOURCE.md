@@ -30,6 +30,8 @@ MassDOT (the Massachusetts Department of Transportation) is the provider of this
 | `mbta-to-2027-03-31-evening.json` | the trips of the Red, Orange, Blue and Mattapan lines still running at 11:30 p.m. or later, 26 December 2026 to 31 March 2027, cut by `scripts/import_net.py`; SHA-256 `787ced623babcae788137a63cbac71ddb7662b40c08cab7d6546e28d6d407db5` |
 | Live delays | https://api-v3.mbta.com/predictions, asked without a key, for one station or for the four lines, only when a visitor presses a live button. It allows 20 requests a minute; the page sends at most 12. Nothing from it is stored |
 
+The files named `day-` hold every trip of one kind of day, for both networks: `day-bart-20270111.json` serves 11 January 2027 and every later day on which the same services run. They are cut by `scripts/import_day.py` from the same three archives. Which date uses which file is in `src/last-transfer/days.ts`.
+
 No time was edited. The field `follow` (120 seconds) in the file is our own rule, not MassDOT's: how close a train may follow the one ahead of it.
 
 ### Licence

@@ -3,17 +3,19 @@ import type { Feed } from "./engine.ts";
 import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, everyWait, search, solve, type WaitRow } from "./answer.ts";
 import { type Case, type Connection, anyChange, connections, servicesOn } from "./timetable.ts";
 import type { Ask, Ride } from "./rider.ts";
+import type { AskBy, By } from "./arrive.ts";
 
 export type Job =
   | { kind: "solve"; case: Case; options?: boolean; /** The case came from an address: see `meets`. */ link?: boolean }
   | { kind: "find"; case: Omit<Case, "connection"> }
   | { kind: "closed"; case: Case; station: string; dir: "from" | "to" }
   | { kind: "waits"; case: Case }
-  | { kind: "ride"; ask: Ask };
+  | { kind: "ride"; ask: Ask }
+  | { kind: "by"; ask: AskBy };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
 export type Request = { id: number; job: Job; /** Which network's timetable. Left out: the first. */ net?: string };
 export type Reply = { id: number } & (
-  { ride: Ride | null } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { error: string });
+  { ride: Ride | null } | { by: By } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 
@@ -55,7 +57,7 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
       }
       return env.reply({ id, answer });
     }
-    if (job.kind === "ride") throw Error("Asked in the wrong worker"); // ride-worker.ts answers these
+    if (job.kind === "ride" || job.kind === "by") throw Error("Asked in the wrong worker"); // ride-worker.ts answers these
     if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
     if (job.kind === "waits") return env.reply({ id, waits: everyWait(feed, job.case) });
     // Count what the delay alone loses first: most delays lose nothing and need no search.

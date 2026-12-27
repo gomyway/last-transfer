@@ -65,11 +65,11 @@ export function Keep(p: Props & { onCopy: () => void; copied: boolean }) {
   const canShare = !!navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] });
   const share = () => file(f => navigator.share({ files: [f], title: "Last Transfer", text: p.title, url: location.href }).catch(() => {}));
   const cut = (m: number) => at(p.result, m).cut;
-  return <section class="keep">
-    <div><h2>Keep this night</h2>
+  return <details class="keep"><summary><h2>Keep this night as a picture or a link</h2></summary>
+    <div>
       <p>The link opens the same case, so anyone can check it.</p>
       <div class="buttons">{canShare && <button class="primary" onClick={share}>Share the picture</button>}<button class={canShare ? "" : "primary"} onClick={save}>Save the picture</button><button onClick={p.onCopy}>{p.copied ? "Link copied" : "Copy the link"}</button></div>
       <p role="status" class="note">{note}</p></div>
     <canvas ref={ref} width={W} role="img" aria-label={`${p.title} Leaves on time: ${cut(0)} station pairs cut off.${p.meets ? p.holds.map(m => ` Held ${m} min: ${cut(m)} cut off.`).join("") : ""}`} />
-  </section>;
+  </details>;
 }

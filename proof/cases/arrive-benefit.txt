@@ -1,0 +1,6 @@
+San Francisco: in 46 of 100 journeys the latest train that is in time by the timetable gets you there too late when it runs 5 minutes late.
+{"network":"bart","dates":["2027-01-25","2027-01-30"],"hours":"7 a.m. to 8 p.m.","asked":4900,"journeys":4873,"tooLateAt5":2231,"tooLateAt10":3782,"tooLateAt15":4463,"withATrainSafeFor15":4421,"minutesEarlierMedian":17,"minutesEarlierMost":26}
+Assumptions: every pair of stations counts once on a Monday and once on a Saturday, not weighted by riders; the deadlines are the whole hours from 7 a.m. to 8 p.m., taken in turn;
+the delay is simulated, on the first train only and to the end of its run; every other train is on time; the person would otherwise take the latest train that is in time by the timetable.
+Boston: in 72 of 100 journeys the latest train that is in time by the timetable gets you there too late when it runs 5 minutes late.
+{"network":"boston","dates":["2027-01-25","2027-01-30"],"hours":"7 a.m. to 8 p.m.","asked":6844,"journeys":6844,"tooLateAt5":4938,"tooLateAt10":6640,"tooLateAt15":6844,"withATrainSafeFor15":6844,"minutesEarlierMedian":14,"minutesEarlierMost":26}

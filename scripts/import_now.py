@@ -1,6 +1,7 @@
 """Compile the timetable in force until 10 January 2027, so the rider's side can answer for tonight before the main timetable starts.
 
 python3 scripts/import_now.py google_transit_20260810-20270108_v06.zip public/data/bart-to-2027-01-10-evening.json
+With a third name, the whole timetable is written there too, for import_day.py.
 Same compiler as the main timetable (import_feed.py), then the same evening cut as make_evening.py, and only the services that run from FROM to TO.
 """
 import json
@@ -13,8 +14,9 @@ import import_feed
 import_feed.SHA = "0147b809d264acbb6b882ffd4d73f886abf2c5c77779c04448899f4416a87202"
 FROM, TO, EARLIEST = date(2026, 12, 26), date(2027, 1, 10), 23 * 3600 + 10 * 60
 DAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
-source, output = map(Path, sys.argv[1:])
+source, output, *whole = map(Path, sys.argv[1:])
 feed = import_feed.compile_feed(source)
+for w in whole: w.write_text(json.dumps(feed, separators=(",", ":")) + "\n")
 used = set()
 for i in range((TO - FROM).days + 1):
     d = FROM + timedelta(i)

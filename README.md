@@ -2,13 +2,17 @@
 
 **Live:** https://main.dxhd9ikc9lrcl.amplifyapp.com (on AWS Amplify Hosting) · **Code:** https://github.com/gomyway/last-transfer
 
-Late at night, one late train can strand you. Which train should you be on, is home still possible, and how long should the connecting train wait?
+One late train can make you miss a flight, and late at night it can strand you. Which train should you be on, is home still possible, and how long should the connecting train wait?
 
 It works for two networks, each with its own timetable, time zone and live delays: **BART** around San Francisco (26 December 2026 to 8 August 2027) and **the MBTA subway in Boston**, on the Red, Orange, Blue and Mattapan lines (26 December 2026 to 31 March 2027; the Green Line is left out). Choose the city at the top of the page.
 
 **Going home late?** The page starts with "Can I still get home?". Choose where you get on, where you are going and the night. The page names the train to be on: the latest one that still gets you home if it runs up to 15 minutes late. From the airport to Downtown Berkeley that is the 12:00 a.m.; the 12:15, the last, gets you there only if it is at most 4 minutes late. One button puts the train in your calendar, with a reminder 30 minutes before.
 
 Between two BART stations, the last train fails within 15 minutes of delay in 4,656 of 9,784 journeys (48%) on four January nights. In 4,368 of those (94%) another train after 11:30 p.m. does not, and it leaves a median of 12 minutes earlier. In Boston it fails in 8,312 of 13,688 journeys (61%), and in 8,306 of those another train does not, a median of 15 minutes earlier ([count and assumptions](proof/cases/margins.txt)).
+
+**Have to be somewhere by a time?** Press "There by a time, any hour" and set the day and the time. This works at every hour the trains run. The page names the latest train that still gets you there in time if it runs 15 minutes late, and beside it the latest for 10 and for 5 minutes, with the same row of lamps. It says so when no train is that safe. From Downtown Berkeley to Oakland Airport by 9:00 a.m. on Monday 25 January 2027 that is the 8:04 a.m.; the 8:17 is the latest by the timetable, but is in time only if it is at most 3 minutes late.
+
+**The benefit of this, as a number:** between two BART stations by day, the latest train that is in time by the timetable gets you there too late in **46 of 100 journeys** if it runs just 5 minutes late (2,231 of 4,873). The assumptions: every pair of stations counts once on a Monday and once on a Saturday, not weighted by riders; the time to be there is a whole hour from 7 a.m. to 8 p.m.; the delay is simulated, on the first train only; every other train is on time. In Boston it is 72 of 100. `npm run arrive` prints it again ([output](proof/cases/arrive-benefit.txt)).
 
 **Already on a late train?** Open "Is your train already late?" and press "Use tonight's trains, live": it finds your last way home tonight and asks BART or the MBTA how late the trains at your station are. At BART it starts at Coliseum, because BART's live board does not cover Oakland Airport. Or put in your own station, destination, train and delay. The page says whether you still get there, at which change it breaks and by how many minutes, and which delays you can survive. If the journey is lost, it finds the hold that brings it back, says what that hold costs others, and writes a request you can show to staff and a message for someone who can fetch you.
 
@@ -64,6 +68,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run build` | Builds the static site into `dist/` |
 | `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions |
 | `npm run margins`, `npm run margins -- boston` | Counts, over 9,784 journeys at BART and 13,688 in Boston, how often the last train fails within 15 minutes of delay and how much earlier the train is that does not |
+| `npm run arrive`, `npm run arrive -- boston` | Counts how often the latest train that is in time by the timetable is too late when it runs 5 minutes late (2 minutes for BART, 10 for Boston) |
 | `WAIT=5 npm run benefit` | The same with trains waiting up to 5 minutes at MacArthur |
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
 | `npm run crosscheck` | P. Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
@@ -73,6 +78,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run build && node scripts/rider.mjs OUT` | C. Tries the rider's side with 31 inputs, good and bad, on both networks, the train to be on, its calendar file, every control and both widths |
 | `npm run build && node --experimental-strip-types scripts/tonight.mjs OUT` | C. Tries live delays, for the rider and at the desk, on both networks, with set clocks and [replies the feeds really sent or in their shape](tests/last-transfer/boards/README.md), and with late, refused and failed answers (`REAL=1` also asks the feeds themselves) |
 | `npm run build && (node scripts/serve.mjs dist 4400 & sleep 2; SITE=http://localhost:4400/ node scripts/desk.mjs; kill $!)` | C. Tries 24 inputs, good and bad, on the control desk's side of a served site |
+| `npm run build && (node scripts/serve.mjs dist 4400 & sleep 2; node scripts/arrive.mjs; kill $!)` | C. Tries "there by a time" on both networks at both widths, against answers from the published timetables, and counts the visible elements of the page |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | C. Times the app at phone speed and checks it in Chrome |
 
@@ -83,6 +89,8 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 - Boston only: trains run minutes apart there on one track, so a train stays at least 2 minutes (or the planned gap, if shorter) behind the train ahead of it. Without this rule the page would promise a journey on a train stuck behind the late one. The 2 minutes are our choice. BART's answers do not use the rule, so there a train may pass a late one.
 - `src/last-transfer/engine.ts` works out every reachable station pair on time, with the delay, and with the delay plus each hold. Before the app was built it passed a sealed test: 168 of 168 fields in 12 scenarios. The wait at MacArthur was added later, with a second sealed test: 1,920 of 1,920 fields in 96 cases. Its [answers](tests/last-transfer/wait-test/answers.json) came from the [second route finder](tests/last-transfer/meet_route.py) and were committed before the engine had the rule. At a wait of 0 the engine gives its old answers.
 - `src/last-transfer/rider.ts` is the rider's side. The engine decides whether a journey is lost and which hold brings it back; a small route finder names the trains. A test fails if the two ever disagree. Its code is fetched after the first answer, and its worker starts only when that part of the page comes near the screen.
+- `src/last-transfer/arrive.ts` answers "there by a time". It has no engine of its own: the late train, and in Boston the trains stuck behind it, move by the engine's rules, and the route finder is the rider's. It takes one train after another, back from the time you set, and tries each on time and 1 to 15 minutes late. The delay starts where you get on; a journey never rides back through its first station; arriving on the minute is in time.
+- The whole day is loaded only for that question. All of Boston's timetable would be 4.9 MB (848 KB with gzip), too slow for a phone. So `scripts/import_day.py` writes one file for each kind of day, in the same format: 60 to 82 KB with gzip for BART, 99 to 131 KB for Boston. Every trip of the day is in it, so no hour is left out. A time before 4 a.m. belongs to the night after the day you choose.
 - `src/last-transfer/live.ts` reads the live feeds: BART's board, and the MBTA's predictions, which carry the timetable's own trip numbers and planned times. A train on BART's board counts as a train in the timetable only if both end at the same station and the due times are within 3 minutes. Its delay is rounded up to whole minutes, and the page says so. At the ends of its lines the MBTA names a track that the timetable file does not have; the page then takes the station of that name. If the board is more than 5 minutes old, refuses or does not answer, the page says so and the delay stays simulated or yours to set. The page sends at most 12 requests in a minute (the MBTA allows 20) and asks the same question at most once in 10 seconds. A delay is called live only if the feed gave it in this visit; one that comes with a link is called that.
 - Each request to the worker has a number. A reply to anything but the newest request is dropped.
 - `public/data/bart-v72.json` is BART's whole timetable, for the tests. The app loads the evening's trips: 99 KB for BART, 475 KB for Boston (53 KB with gzip).
@@ -128,6 +136,8 @@ The checks of the zip, the [deploy log](proof/hosting/deploy.txt) and the [check
 
 A separate program, [from_archive.py](tests/last-transfer/from_archive.py), reads each published archive itself, uses no code or file of the app and searches in another way. For each network it answered 120 changes between trains, 60 of them after midnight, and 80 journeys, with every hold from 1 to 5 minutes. BART: 120 of 120 changes and 80 of 80 journeys agree. Boston: 117 of 120 and 80 of 80. In the 3 that differ, the app calls some journeys lost that still work by riding away and back through the station where they began; the app does not count such journeys. The [report](proof/networks/archive.txt) lists them. Repeat it with `npm test`.
 
+For "there by a time" another separate program, [arrive_route.py](tests/last-transfer/arrive_route.py), took 150 journeys for each network from the published archives and answered them hop by hop. In each network 117 have a time between 6 a.m. and 8 p.m. At BART 62 have a change with a minute or less to spare and 91 are at a weekend; in Boston 68 and 74. All 150 of 150 agree in both networks, so there is no failing case to list. [Every journey with its answer](proof/cases/arrive.txt).
+
 ## What was measured
 
 | | Result |
@@ -137,6 +147,7 @@ A separate program, [from_archive.py](tests/last-transfer/from_archive.py), read
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
 | First answer at phone speed | 1.7 s for the control desk and 2.0 s for the train to be on, medians of 5 runs on a shared computer; the page now works out both at once, and earlier builds took 1.4 to 1.7 s for the desk: [setting and limits](proof/hosting/phone.json) |
+| "There by a time" at phone speed | 0.6 s for BART and 0.9 s for Boston from the tap on that question to its answer, with the day's file to fetch |
 
 ## Limits
 
@@ -148,7 +159,7 @@ A separate program, [from_archive.py](tests/last-transfer/from_archive.py), read
 - The wait at MacArthur follows our own rule: a last train waits for the other line's last trains if their riders can board within the set time, and otherwise leaves. No train waits at other stations. BART has [timed last trains at Bay Fair](https://bsky.app/profile/bart.gov/post/3mb5f7flsp22m) on New Year's Eve; we found nothing on a wait there.
 - The 2,160 cases and the second route finder's 4,180 lists were worked out with no wait.
 - It counts station pairs, never riders. We found no public count of riders on the last trains.
-- The rider's side covers journeys that start after 11:30 p.m., and assumes only the first train is late. Asking for a hold does not mean getting one.
+- "Can I still get home?" covers journeys that start after 11:30 p.m.; "there by a time" covers every hour. Both assume only the first train is late. "There by a time" uses the timetable and simulated delays, not the live feeds; on the day itself it leaves out trains that should have left. Asking for a hold does not mean getting one.
 - The train to be on is chosen for one late train with every other train on time, for delays up to 15 minutes, by the published timetable. It is not a promise. An evening train before 11:30 p.m. may be safer still.
 - It tries one held train at a time, for up to 5 minutes. Trains do not make up time.
 
@@ -157,9 +168,12 @@ A separate program, [from_archive.py](tests/last-transfer/from_archive.py), read
 The code is under the [MIT licence](LICENSE). The timetables are not: see [their sources, receipts and terms](public/data/SOURCE.md). To rebuild it you need Python 3 and the archive named there, `google_transit.zip`, which is not in this repository. The import stops if the archive's SHA-256 differs. Boston's archive, named there too, needs one command:
 
 ```text
+python3 scripts/import_now.py google_transit_20260810-20270108_v06.zip public/data/bart-to-2027-01-10-evening.json bart-now.json
 python3 scripts/import_feed.py google_transit.zip public/data/bart-v72.json
 python3 scripts/make_evening.py public/data/bart-v72.json public/data/bart-v72-evening.json
 python3 scripts/import_net.py MBTA_GTFS.zip public/data/mbta-to-2027-03-31-evening.json 2026-12-26 2027-03-31 23:30:00 Red,Orange,Blue,Mattapan 120
+python3 scripts/import_net.py MBTA_GTFS.zip boston-whole.json 2026-12-26 2027-03-31 00:00:00 Red,Orange,Blue,Mattapan 120
+python3 scripts/import_day.py public/data src/last-transfer/days.ts bart:bart-now.json:2026-12-26:2027-01-10 bart:public/data/bart-v72.json:2027-01-11:2027-08-08 boston:boston-whole.json:2026-12-26:2027-03-31
 ```
 
 Last Transfer is independent and not endorsed by either transit agency.
