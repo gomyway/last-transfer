@@ -4,10 +4,12 @@ import test from "node:test";
 import { type BusFeed, busHome, RULES } from "../../src/last-transfer/bus.ts";
 import type { Feed } from "../../src/last-transfer/engine.ts";
 import { BART, fileFor, MBTA, NETS, type Net } from "../../src/last-transfer/nets.ts";
-import { ride, strand } from "../../src/last-transfer/rider.ts";
+import { BUSES } from "../../src/last-transfer/bus-nets.ts";
+import { ride } from "../../src/last-transfer/rider.ts";
+import { strand } from "../../src/last-transfer/strand.ts";
 
 const read = (f: string) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
-const bus = Object.fromEntries(NETS.map(n => [n.id, read(`../../public${n.bus.file}`) as BusFeed]));
+const bus = Object.fromEntries(NETS.map(n => [n.id, read(`../../public${BUSES[n.id].file}`) as BusFeed]));
 const home = (net: Net, ask: { date: string; from: string; to: string; minutes: number }) => {
   const f: Feed = read(`../../public${fileFor(net, ask.date)}`), r = ride(f, ask)!;
   assert.equal(r.home, false); const s = strand(f, r).map(x => ({ station: x.station, at: x.at }));

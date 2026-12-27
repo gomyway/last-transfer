@@ -134,17 +134,6 @@ export function ride(feed: Feed, q: Ask): Ride | undefined {
     reach: far ? { station: far, arr: then.get(far)!.arr } : undefined, before: prev && { train: prev.train, arr: prev.on.get(to)!.arr } };
 }
 
-/** Where a rider on the late train still gets on the way they planned, from the missed change on, when, and by which trains: the places a night bus can start from. */
-export function strand(feed: Feed, r: Ride): { station: string; at: number; trains: Leg[] }[] {
-  const { date, from, trip, minutes } = r.ask, train = r.trains.find(t => t.trip === trip)!, wait = r.ask.wait ?? 0;
-  const none = { trip: "", seq: 0, minutes: 0 }, sched = runs(feed, date, none, wait), starts = new Map(departures(sched, from, seconds(r.earliest)).map(t => [t.trip, t.seq]));
-  const then = routes(feed, runs(feed, date, { trip, seq: train.seq, minutes }, wait), from, starts);
-  const way = r.plan.flatMap(l => { const s = sched.find(x => x.id === l.trip)!.stops.map(x => x.station); return s.slice(s.indexOf(l.from) + 1, s.indexOf(l.to) + 1); });
-  // Not before the change that fails: until there, the rider can still hope that the train waits.
-  const kept = [...new Set(way.slice(Math.max(0, way.indexOf(r.broken?.station ?? ""))))].filter(s => s !== from && then.has(s)).map(station => ({ station, at: then.get(station)!.arr, trains: legs(feed, date, then.get(station))! }));
-  return kept.length ? kept : [{ station: from, at: train.departs, trains: [] }];
-}
-
 /** The slower part: every delay from 1 to 15 minutes, and the hold that brings this journey back. The engine decides both. */
 export function more(feed: Feed, r: Ride): NonNullable<Ride["more"]> {
   const { date, from, to, trip, minutes } = r.ask, seq = r.trains.find(t => t.trip === trip)!.seq, od: [string, string] = [from, to];

@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.bart.gov https://api-v3.mbta.com; base-uri 'none'; form-action 'none'";
 
 export default defineConfig({
-  build: { target: "es2022", assetsInlineLimit: 0, sourcemap: false, rollupOptions: { input: ["index.html", "404.html"] } },
+  build: { target: "es2022", modulePreload: false, assetsInlineLimit: 0, sourcemap: false, rollupOptions: { input: ["index.html", "404.html"] } },
   worker: { format: "es" },
   plugins: [{
     name: "content-security-policy",

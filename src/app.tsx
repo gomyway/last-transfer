@@ -15,8 +15,6 @@ import { Rider } from "./rider.tsx";
 /** The request start.js made before this program arrived. */
 declare global { interface Window { early?: { url: string; reply: Promise<Response> } } }
 
-/** From its Data Terms and Conditions, which ask that an application shows it. */
-const AC_TRANSIT = "Data is provided on an “as is” and “as available” basis. AC Transit makes no representations or warranties of any kind, express or implied. AC Transit disclaims all warranties, express or implied, including but not limited to implied warranties of merchantability and fitness for a particular purpose. AC Transit and its employees, officers, directors and agents will not be liable for damages of any kind arising from the use of Data including but not limited to direct, indirect, incidental, punitive and consequential damages. AC Transit does not warrant that Data will be error-free and assumes no responsibility for anyone’s use of the information.";
 const FEED_FAILED = "The timetable did not arrive.";
 const BAD_LINK = "This link does not match a train in the timetable.";
 const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Wait must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
@@ -248,8 +246,13 @@ function City({ net }: { net: Net }) {
     </main></section>
     {feed && r && c && b && group && !error && !empty && <Keep net={net} feed={feed} c={c} from={[inBrackets(net, says!), asSentence(net, says!)]} result={r} title={title} group={group} closed={shut} meets={holdable && b.kind !== "unneeded"} holds={!b.minutes ? [5] : b.minutes < 5 && net5(b.minutes + 1) < net5(b.minutes) ? [b.minutes, b.minutes + 1] : [b.minutes]} onCopy={copy} copied={copied} />}
     {net.meeting && feed && r && c && !error && !empty && <Meet rows={rows} wait={c.wait ?? 0} c={c} feed={feed} meets={holdable} />}
-    <footer>{net.credit} <a href="/data/SOURCE.md">Sources and licences</a>. Independent, not endorsed by {net.agency}{net === BART && " or AC Transit"}.{net === BART && <details><summary>AC Transit's disclaimer</summary><p>{AC_TRANSIT}</p></details>}</footer>
+    <footer>{net.credit} <a href="/data/SOURCE.md">Sources and licences</a>. Independent, not endorsed by {net.agency}{net === BART && " or AC Transit"}.{net === BART && <Disclaimer />}</footer>
   </>;
+}
+/** AC Transit's terms ask for it to be shown. Its text comes with the bus file of the program, when opened. */
+function Disclaimer() {
+  const [text, setText] = useState("");
+  return <details onToggle={() => import("./bus.tsx").then(m => setText(m.AC_TRANSIT), () => {})}><summary>AC Transit's disclaimer</summary><p>{text} <a href="https://www.actransit.org/data-terms-and-conditions/">Its terms</a></p></details>;
 }
 const waitsKey = ({ wait: _, ...c }: Case) => JSON.stringify(c);
 const span = (x: WaitRow) => x.from === x.to ? `${x.from} min` : `${x.from} to ${x.to} min`;
