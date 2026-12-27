@@ -1,3 +1,4 @@
+import type { ComponentChildren } from "preact";
 import type { Feed } from "./last-transfer/engine.ts";
 import { type Group, type Result, at } from "./last-transfer/answer.ts";
 import { type Case, clockTime, lastStation, name, stationAt } from "./last-transfer/timetable.ts";
@@ -20,15 +21,15 @@ export function Bars({ result, hold, best, onHold }: { result: Result; hold: num
   </fieldset>;
 }
 
-/** The change itself: late train in, walk, held train out. */
-export function Change({ feed, c, result, hold }: { feed: Feed; c: Case; result: Result; hold: number }) {
+/** The change itself: late train in, walk, held train out. One line says how it ends; the drawing opens with a press. */
+export function Change({ feed, c, result, hold, children }: { feed: Feed; c: Case; result: Result; hold: number; children?: ComponentChildren }) {
   const t = hold ? result.holds.find(h => h.minutes === hold)!.namedTransfer : result.delayedTransfer;
   const planned = result.scheduledTransfer, ready = t.arrival + t.walkSeconds, slack = Math.floor(t.slackSeconds / 60);
   const from = Math.min(planned.arrival, planned.departure) - 60, to = Math.max(ready, result.delayedTransfer.departure + 300) + 60;
   const x = (s: number) => 10 + ((s - from) / (to - from)) * 440;
   const held = name(feed, lastStation(feed, c.connection.to.trip)), s = t.walkSeconds % 60, walk = [t.walkSeconds >= 60 && `${Math.floor(t.walkSeconds / 60)} min`, s && `${s} s`].filter(Boolean).join(" ");
-  return <figure class="change">
-    <figcaption>The change at {name(feed, stationAt(feed, c.connection.to))}: <strong class={t.makes ? "ok" : "no"}>{t.makes ? (slack ? `made with ${slack} min to spare` : "just made") : `missed by ${-slack} min`}</strong></figcaption>
+  return <details class="change">
+    <summary>The change at {name(feed, stationAt(feed, c.connection.to))}: <strong class={t.makes ? "ok" : "no"}>{t.makes ? (slack ? `made with ${slack} min to spare` : "just made") : `missed by ${-slack} min`}</strong></summary>
     <svg viewBox="0 0 460 62" aria-hidden="true">
       <line x1={x(planned.arrival)} x2={x(t.arrival)} y1="14" y2="14" class="delay" />
       <circle cx={x(planned.arrival)} cy="14" r="4" class="plan" /><circle cx={x(t.arrival)} cy="14" r="5" class="dot" />
@@ -38,7 +39,8 @@ export function Change({ feed, c, result, hold }: { feed: Feed; c: Case; result:
       <circle cx={x(planned.departure)} cy="46" r="4" class="plan" /><circle cx={x(t.departure)} cy="46" r="5" class={t.makes ? "dot ok" : "dot no"} />
     </svg>
     <p>Late train in at {clockTime(t.arrival)}{walk ? `, plus ${walk} to change platform` : ""}; {held} train out at {clockTime(t.departure)}{hold ? ` after the hold.` : ""}</p>
-  </figure>;
+    {children}
+  </details>;
 }
 
 export type Lamp = "here" | "lit" | "lost" | "new" | "back" | "shut";

@@ -43,8 +43,8 @@ h1, h3.verdict { font-weight: 800; font-size: clamp(2.2rem, 3.6vw, 3rem); line-h
 .key span::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; background: var(--fill); vertical-align: -1px; }
 .progress { margin-top: 10px; color: var(--soft); }
 .more { margin-top: 26px; display: grid; gap: 16px; align-content: start; }
-.change { border-top: 1px solid var(--edge); padding-top: 14px; font-size: .97rem; }
-.change svg { width: 100%; max-width: 520px; display: block; margin: 6px 0 2px; } .change p { color: var(--soft); }
+.change { font-size: .97rem; }
+.change svg { width: 100%; max-width: 520px; display: block; margin: 6px 0 2px; } .change strong { margin-left: .2em; }
 .ok { color: var(--lamp); } .no { color: var(--tail); }
 .delay { stroke: var(--dark); stroke-width: 2; stroke-dasharray: 3 4; } .walk { stroke: var(--cream); stroke-width: 6; }
 .ready { stroke: var(--edge); stroke-width: 2; } .plan { fill: var(--night); stroke: var(--dark); stroke-width: 2; }

@@ -77,6 +77,11 @@ test("late trains now: by trip number in Boston, by last station and time at BAR
   s.etd = [{ ...rich, estimate: [{ ...rich.estimate[0], minutes: "11", delay: "420" }] }]; board.root.station = [s, { ...s, abbr: "FTVL", etd: [] }];
   const y = lateNow(bay, readBoard(board), "24:20"); assert.deepEqual([y.seen, y.late[0].train.id, y.late[0].minutes], [1, "2061280", 7]);
 });
+test("a track name the timetable does not know, as the MBTA uses at the ends of its lines, still counts as the first stop", () => {
+  const id = "79921528", v = boston.trips[id].visits, first = boston.stations[boston.platforms[v[0][1]]], row = (station: string, late: number, wait: number) => ({ to: "", name: "", in: wait, late, cancelled: false, trip: id, station });
+  const x = lateNow(boston, { time: { date: "2027-01-11", at: 87000 }, trains: [row(first + "-01", 60, 9), row(v[1][1], 107, 11)] }, "24:05");
+  assert.deepEqual([x.seen, x.late[0].minutes, x.late[0].seq], [1, 1, v[0][0]]);
+});
 test("the page asks early for the timetable it starts with", () => {
   const early = readFileSync(new URL("../../public/start.js", import.meta.url), "utf8").match(/\/data\/[\w-]+\.json/g);
   assert.deepEqual(early, [MBTA, BART].map(n => fileFor(n, n.example.date)));

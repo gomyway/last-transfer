@@ -98,6 +98,9 @@ export function sameTrain<T extends Pick<Train, "trip" | "departs" | "to">>(b: B
   return trains.filter(t => end(t.to) === end(x.to) && off(t) <= 180).sort((a, b) => off(a) - off(b))[0];
 }
 
+/** The station of a row. At the ends of its lines the MBTA names a track, such as "Braintree-01", which the timetable file does not have: then the station of that name. */
+const stationOf = (feed: Feed, stop: string) => feed.platforms[stop] ?? Object.keys(feed.stations).find(s => feed.stations[s] === stop.replace(/-\d\d$/, "")) ?? stop;
+
 export type LateNow = { train: LateTrip; /** The stop it left last: from there on it is late. */ seq: number; minutes: number };
 /** Every train of tonight's late timetable that the live feed shows, with its delay at the next stop it leaves. */
 export function lateNow(feed: Feed, b: Board, earliest: string): { seen: number; late: LateNow[]; cancelled: number } {
@@ -105,7 +108,7 @@ export function lateNow(feed: Feed, b: Board, earliest: string): { seen: number;
   const at = new Map<string, { trip: string; departs: number; to: string; train: LateTrip; i: number }[]>();
   for (const train of trips) feed.trips[train.id].visits.slice(0, -1).forEach((v, i) => { const s = feed.platforms[v[1]]; at.set(s, [...at.get(s) ?? [], { trip: train.id, departs: v[3], to: train.to, train, i }]); });
   for (const x of b.trains) { // soonest first, so the first row of a train is its next stop
-    const m = x.late === undefined ? undefined : sameTrain(b, x, at.get(feed.platforms[x.station!] ?? x.station!) ?? []);
+    const m = x.late === undefined ? undefined : sameTrain(b, x, at.get(stationOf(feed, x.station!)) ?? []);
     if (m && !next.has(m.trip)) next.set(m.trip, { x, train: m.train, i: m.i });
   }
   const all = [...next.values()], late = all.filter(n => !n.x.cancelled && minutesLate(n.x) > 0).map(({ x, train, i }) => ({ train, seq: feed.trips[train.id].visits[Math.max(0, i - 1)][0], minutes: minutesLate(x) }));

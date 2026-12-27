@@ -12,6 +12,9 @@ import { Keep } from "./card.tsx";
 import { Bars, Change, Network } from "./pictures.tsx";
 import { Rider } from "./rider.tsx";
 
+/** The request start.js made before this program arrived. */
+declare global { interface Window { early?: { url: string; reply: Promise<Response> } } }
+
 const FEED_FAILED = "The timetable did not arrive.";
 const BAD_LINK = "This link does not match a train in the timetable.";
 const plain = (e: string) => /did not load|fetch|JSON/i.test(e) ? FEED_FAILED : /Inactive trip|Named transfer|Delay must|Wait must|Invalid|No timetable|undefined/.test(e) ? BAD_LINK : e;
@@ -75,7 +78,8 @@ function City({ net }: { net: Net }) {
   const need = async (date: string) => {
     const url = fileFor(net, date);
     if (feeds[url]) return feeds[url];
-    const r = await fetch(url);
+    const early = window.early; window.early = undefined; // start.js has asked already, for one file, once
+    const r = await (early?.url === url ? early.reply : fetch(url));
     if (!r.ok) throw Error(`The timetable did not load (${r.status})`);
     const f = await r.json() as Feed;
     setFeeds(x => ({ ...x, [url]: f }));
@@ -137,13 +141,14 @@ function City({ net }: { net: Net }) {
       const count = `${x.seen} late-night train${x.seen === 1 ? "" : "s"} on ${net.live} at ${at}`;
       if (!can.length) return say(`${count}: ${over ? "" : "all on time, so there is no train to hold."}${more} ${still}`);
       const late = can.slice(0, 5).map(t => ({ case: { date: board.time.date, earliest, late: { trip: t.train.id, seq: t.seq, minutes: t.minutes } }, label: `${clockTime(t.train.departs)} ${name(f, t.train.from)} to ${name(f, t.train.to)}: ${t.minutes} min late` }));
-      say(`${count}: ${can.length} late.${more}`, late, board.time.at);
+      say(`${count}: ${can.length} late, rounded up to whole minutes.${more}`, late, board.time.at);
       take(late[0].case, board.time.at);
     } catch (e) { if (e instanceof NoLive) say(`${noLive(net, e.refused)} ${still}`); else { say(`${FEED_FAILED} ${still}`); } }
   };
   const take = (c: Omit<Case, "connection">, at: number) => { setOrigin({ key: delayKey(c), from: { kind: "live", at } }); find({ ...c, connection: draft.connection }); };
 
-  const c = answer?.case, r = answer?.result;
+  // An answer is drawn only with the timetable it came from: when the night moves to the other file, the old answer waits for the new one.
+  const fits = !!answer && fileFor(net, answer.case.date) === fileFor(net, draft.date), c = fits ? answer.case : undefined, r = fits ? answer.result : undefined;
   // Among stations that lose equally much, the late train's own first stop leads.
   const own = feed && c && feed.trips[c.late.trip] ? feed.platforms[feed.trips[c.late.trip].visits[0][1]] : "", list = r && groups(r, hold), mine = list?.find(g => g.station === own);
   const view = mine && mine.others.length === list![0].others.length ? [mine, ...list!.filter(g => g !== mine)] : list, group = view?.find(g => g.station === focus) ?? view?.[0]
@@ -174,7 +179,7 @@ function City({ net }: { net: Net }) {
   const copy = () => { if (answer) history.replaceState(null, "", toHash(net, answer.case, hold, from(answer.case) !== SIMULATED)); return navigator.clipboard?.writeText(location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 2000); }, () => {}); };
 
   const few = view && view.length > 3 ? 2 : 3;
-  const other = someHelp ? options![0] : undefined, title = r && c && feed && b ? answer.noConnection && r.lost.length ? "This train meets no train to hold."
+  const other = someHelp ? options![0] : undefined, title = r && c && feed && b ? answer!.noConnection && r.lost.length ? "This train meets no train to hold."
     : other ? `Not this train. Holding another brings back ${other.rescued}.` : headline(feed, c, r) : "";
   // On a phone the map is below the controls: bring it into view so that the change of light is seen.
   const holdFor = (m: number) => { setHold(m); if (matchMedia("(max-width: 860px)").matches) requestAnimationFrame(() =>
@@ -193,7 +198,7 @@ function City({ net }: { net: Net }) {
     <section class="desk" ref={main} aria-labelledby="desk-title">
       <h2 id="desk-title">At the control desk: hold the next train?</h2>
       <div class="livedesk"><button onClick={goLive} disabled={live === "asking"}>{live === "asking" ? `Asking ${net.agency}…` : live ? "Ask again for tonight's delays" : "Use tonight's delays, live"}</button>
-        <p role="status">{live && live !== "asking" ? live.say : `Until then the delay is simulated. ${Cap(net.agency)} is asked only when you press.`}</p>
+        <p role="status">{live && live !== "asking" ? live.say : "The delay below is simulated until you press."}</p>
         {live && live !== "asking" && live.late.length > 1 && <label>Late now <select value={live.late.findIndex(l => delayKey(l.case) === delayKey(draft))} onChange={e => take(live.late[+e.currentTarget.value].case, live.at!)}>
           {live.late.every(l => delayKey(l.case) !== delayKey(draft)) && <option value="-1">Choose a late train</option>}{live.late.map((l, i) => <option key={i} value={i}>{l.label}</option>)}</select></label>}</div>
     {feed && (feed.trips[draft.late.trip] || empty) && <Picker net={net} feed={feed} draft={draft} onPick={x => void pick(x)} />}
@@ -218,7 +223,7 @@ function City({ net }: { net: Net }) {
           <p class="outcome" aria-live="polite">{outcome(feed, r, holdable ? hold : 0)}</p>
           {holdable && <Bars result={r} hold={hold} best={b.kind === "none" || b.kind === "unneeded" ? undefined : b.minutes} onHold={holdFor} />}
           {next && <p class="go"><button class="primary" onClick={next.go}>{next.say}</button></p>}
-          <p class="pairword">Station pair: from one station to another, starting after {cutoffTime(c)} {!net.meeting && `We assume no train waits unless you hold it, and a train behind a late one stays behind it. What ${net.agency} does, we do not know.`}</p>
+          <p class="pairword">Station pair: from one station to another, starting after {cutoffTime(c)} {!net.meeting && "No other train is assumed to wait."}</p>
           {progress && <p class="progress" role="status">Trying each connecting train: {progress[0]} of {progress[1]}</p>}
         </section>
         <section class="picture" aria-label="Stations">
@@ -233,8 +238,8 @@ function City({ net }: { net: Net }) {
           <Network net={net} feed={feed} c={c} group={group} closed={shut} showHeld={holdable} />
         </section>
         {holdable && <section class="more">
-          <Why feed={feed} c={c} answer={answer!} tried={b.kind === "none" && !someHelp ? options?.length : undefined} />
-          <Change feed={feed} c={c} result={r} hold={hold} />
+          {b.kind === "none" && !someHelp && !!options?.length && <p class="why">All {options.length} possible changes to another train were tried. No hold of 1 to 5 minutes brings any pair back.</p>}
+          <Change feed={feed} c={c} result={r} hold={hold}><Why net={net} feed={feed} c={c} answer={answer!} /></Change>
           {touched && options && options.length > 0 && <Held feed={feed} options={options} now={c.connection} onPick={connect} />}
         </section>}
       </>}
@@ -265,17 +270,18 @@ const cutoffTime = (c: Case) => { const [h, m] = c.earliest.split(":").map(Numbe
 
 function Setup({ feed, c, from, meets, lost }: { feed: Feed; c: Case; from: string; meets: boolean; lost: number }) {
   const v = feed.trips[c.late.trip].visits, at = name(feed, stationAt(feed, c.late)), first = c.late.seq === v[0][0];
-  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>{from}{first ? " from its first stop" : ` from ${at}`}. {meets
+  return <p class="setup">The {clockTime(v[0][3])} train from {name(feed, feed.platforms[v[0][1]])} to {name(feed, lastStation(feed, c.late.trip))} runs <strong>{c.late.minutes} min late</strong>{from}{first ? "" : ` from ${at}`}. {meets
       ? <>At {name(feed, stationAt(feed, c.connection.to))} it should meet {trainName(feed, c)}. How long should that train wait?</>
       : !lost && "Every journey that starts after the cutoff still has a way through."}</p>;
 }
 
-function Why({ feed, c, answer, tried }: { feed: Feed; c: Case; answer: Answer; tried?: number }) {
+/** The reasons behind the numbers, folded with the change. */
+function Why({ net, feed, c, answer }: { net: Net; feed: Feed; c: Case; answer: Answer }) {
   const r = answer.result, need = r.leastHoldForTransfer, enough = r.leastHoldForNetwork, m = answer.missed ?? [];
-  const parts: string[] = tried ? [`All ${tried} possible changes to another train were tried. No hold of 1 to 5 minutes brings any pair back.`] : [];
+  const parts: string[] = net.meeting ? [] : [`We assume no train waits unless you hold it, and a train behind a late one stays behind it. What ${net.agency} does, we do not know.`];
   if (need && enough && enough < need) parts.push(`The change at ${name(feed, stationAt(feed, c.connection.to))} needs ${need} minutes, but ${enough} is enough: every lost pair has a way through by another change.`);
   if (m.length) parts.push(`${c.wait ? `Trains at MacArthur wait up to ${mins(c.wait)} here` : "With no wait at MacArthur"}, ${m[0].minutes} minutes is too long. Held that long, the ${name(feed, lastStation(feed, c.connection.to.trip))} train misses ${m.map(x => `the last ${name(feed, x.train)} train at ${name(feed, x.station)}`).join(" and ")}.`);
-  return parts.length ? <p class="why">{parts.join(" ")}</p> : null;
+  return parts.length ? <p>{parts.join(" ")}</p> : null;
 }
 
 function Picker({ net, feed, draft, onPick }: { net: Net; feed: Feed; draft: Case; onPick: (c: Partial<Omit<Case, "connection">>) => void }) {

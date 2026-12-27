@@ -26,7 +26,7 @@ check("Enter on the main button holds one minute more and keeps focus", (await s
 await p.keyboard.press("Enter"); await wait(100); check("and once more lets it leave on time", (await says(p)).startsWith("With no hold"), await says(p));
 // Second things are folded: closed at first, and one press opens each.
 const seen = sel => p.$eval(sel, e => e.checkVisibility({ contentVisibilityAuto: true }) && e.getClientRects().length > 0);
-for (const [name, press, sel] of [["is your train already late", ".already > summary", "#late"], ["the table of waits", ".meet-part summary", "#waits table"]]) {
+for (const [name, press, sel] of [["is your train already late", ".already > summary", "#late"], ["how the change goes", ".change > summary", ".change svg"], ["the table of waits", ".meet-part summary", "#waits table"]]) {
   await p.waitForSelector(sel); const before = await seen(sel); await p.click(press); await wait(900); check(`opens with one press: ${name}`, !before && await seen(sel));
 }
 // Every button must change something.

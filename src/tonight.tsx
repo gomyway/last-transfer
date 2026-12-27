@@ -34,7 +34,7 @@ export function Tonight({ net, on, until, from, fromName, toName, endName, r, in
         : !live ? <p>{noLive(net, "refused" in board ? board.refused : undefined)} The timetable still works: set the delay yourself.</p>
         : old ? <p>{Cap(net.live)} was last updated at {clockTime(live!.time.at)}, so it cannot say how late trains are now. The timetable still works: set the delay yourself.</p>
         : !rows.length ? <p>{Cap(net.agency)} lists no train leaving {fromName} at {clockTime(live!.time.at).replace(/\.$/, "")}. The timetable still works: set the delay yourself.</p>
-        : <><p>Leaving {fromName}, from {net.live} at {clockTime(live!.time.at)}</p>
+        : <><p>Leaving {fromName}, from {net.live} at {clockTime(live!.time.at)}{rows.some(({ x }) => minutesLate(x)) ? " Delays are rounded up." : ""}</p>
           <ul>{rows.map(({ x, train }, i) => { const n = minutesLate(x), key = `${x.to}${i}`; return <li key={key}>
             <b>{x.name}</b><span>{x.cancelled ? "cancelled" : x.in ? `in ${x.in} min` : "leaving now"}</span><span class={n ? "late" : ""}>{x.cancelled ? "" : x.late === undefined ? "extra train" : n ? `${n} min late` : "on time"}</span>
             {train && !x.cancelled && (n <= 15 ? <button type="button" aria-pressed={mine === key} onClick={() => { setMine(key); onTrain(train.trip, Math.max(1, n), n > 0 ? live!.time.at : undefined); }}>{mine === key ? "Your train" : "I am on this one"}</button> : <span>Too late for this page: it tries up to 15 minutes</span>)}</li>; })}</ul>
