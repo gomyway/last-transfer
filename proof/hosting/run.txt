@@ -1,24 +1,30 @@
-2026-12-27T07:02:59Z
-ffdfa794ca0e23c83b069ce17f3b28521ba8eb74
+2026-12-27T10:58:39Z
+9c4de69ab0a88d5125f402efebdd3e1deb683438
 
 found 0 vulnerabilities
-dist/assets/index-DHNqci5E.js                          83.20 kB │ gzip: 31.74 kB
+dist/assets/index-7doVmRQi.js                          82.61 kB │ gzip: 32.01 kB
 
-[32m✓ built in 106ms[39m
-2026-12-27T07:03:06Z
-33 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
-04416370bbb31e93924b66f40a8ba6690e71f0d3cd07e1d4c88cedeb5e97f3a1 1035 404.html
-4633c1bdf6c37025b4a9cadbb8df7058185cf49edd693c1144fbf4e7fdfd3796 4987 assets/index-C1uzatM2.css
-ecfe492f3a9817fa204049cb71d13a728cca55a1191ea394485fddf1df6bbe77 83209 assets/index-DHNqci5E.js
+[32m✓ built in 102ms[39m
+2026-12-27T10:58:43Z
+39 files searched for: source map, private path, key or token, e-mail address, address on this network, private word. Nothing found.
+070ad9593dc1f763cddf0d4a810b048049ab182aac2ccf047218b8777b4005d7 1035 404.html
+ff9bde77011d508f9d85f76c6d0ea2c162c006da80f086a26d5c36a62e1371e1 2691 assets/arrive-kjoez3aY.js
+a27e40450bbc183b5fd7425872561984c0a57a7da907f2a81f79334917f77535 2762 assets/bus-Ct7h1Tqt.js
+0cffc1ed93f6add17fd20cbb3a4c7d66cec03662fe43ecac04429a501c56fbde 3747 assets/by-BYg-DPab.js
+ad0e3b33da1e925cf5a23cc6806a4d2a427ac83db8d05fec286df43196fc9340 82618 assets/index-7doVmRQi.js
+3b6570354656526491ddbd8a7180bc13df7ec9571b13ddeeba31b428d83e7cbb 5313 assets/index-Cs-X-Rc9.css
 7b9ece4ab921edce88af63e4e1625e7a277c4fad4ceb526c03dbed8544acb7d6 38280 assets/overpass-latin-wght-normal-CNJNDkcF.woff2
-621bbaab152dadaf0cfeb0db6932d9cc5af349533207fb8a4a62b369fc554360 18991 assets/ride-worker-Cu-eiKqQ.js
-c8db40887f9fb3e9ad25985f5ce6e7ab4526aae8bea289cb8946b932e2745dd8 11416 assets/style-Cw6WB4CX.css
-e4f177a94db75341eb8e3084e1e4088ce745c1a4a813adbcfd097870505c273b 14396 assets/worker-CPwwNz3c.js
+44081a69e4cc7b1a1504027c7a1c5cec98ce0e92b7491bf05c82cea88ae0eeb0 16856 assets/ride-worker-BwVz5lnI.js
+12a62f03679bb552ec22c65619dd7eabb0ed29b2725b29623cf29327f2ad324c 3970 assets/strand-DiW4m8id.js
+74475b9ee69e594e24a3d055c47dfcc62a857c528298161b4ca085d539f1a699 11446 assets/style-BlTiyZ_e.css
+4fc612fa7c0c734ee3505cc8878622f3becd7fdc6a29f3cd235aedbf70d99b72 14435 assets/worker-I-Ef_9vZ.js
 b04bbcef47480bc5b1e82118afa0e991b7585b7f5bb2a9b27b47ccefad62cdf6 1023 customHttp.yml
-f8e7a161eabf58409ce20520e03e0a0548e6a7fbbb38de16037509c6f56ca275 3929 data/SOURCE.md
+a7211121c9b289e84c4366d5feb1293dca928101ac90f2884685fbc1bef37beb 6134 data/SOURCE.md
 032fcabda1c644ebb0b581d1ca087dbd8688da1bc40f61db6af90a0823c2bdb1 129388 data/bart-to-2027-01-10-evening.json
 9943c5347ff998b650156a4f95144c220e6671e38011a582e8692d53baee2e2e 99250 data/bart-v72-evening.json
 86d05c8b4cb0193fe13222e6d43eaac30c595b4e4a6acf3f55ae0cf5ea9c89ad 1136630 data/bart-v72.json
+31e677ffc8e8f61c2236ba0f903db6995acf2d0603ac89bc86381319fd3fb2a5 164722 data/bus-bart.json
+36efb39ac6a1f1768464af8f0966e55043bb40ee821c46949b37797790e6a8ce 420255 data/bus-boston.json
 888edeb917bfb5afeb92aa1b4d0779df1a5d67fcd83fe5835584b241db0eca1b 368420 data/day-bart-20261226.json
 32298ea54da85e548facfb0bbf78ceb1ff0bb37d83bde31621a1e78ef114ae07 324659 data/day-bart-20261227.json
 8bcb9fd0da294d5f3fb6ce484efdf79e147400b09e2f248bdb7902642576eefd 449479 data/day-bart-20261228.json
@@ -38,29 +44,31 @@ ff6d5eab4f35dd03c5d774569c8e866db66b82170c38d0876ac37da199083c57 595608 data/day
 5207af02652539b553857497a51f511f97d7501337b2358d26ff63f15e1ff30b 555266 data/day-boston-20270314.json
 787ced623babcae788137a63cbac71ddb7662b40c08cab7d6546e28d6d407db5 475054 data/mbta-to-2027-03-31-evening.json
 2f82cdf54541226bb946d52ed5f5878acc4b1847456442eb5da033cb89ef418d 304 icon.svg
-55f02ba642fdc9adcb4b7c5d7c42a6b6c1e9d04d75d51d094c93975b6eff8fcc 1403 index.html
+452a0240309f3355a75e4f058c14955e568ab9ff6771ba0179c6c044fa73a1bc 1403 index.html
 58cb2336689df8c136f4e7e24904854552be36913ad301a8158290f12d57c8a0 448 start.js
-zip 6a5d8e0818daa866dd80a2ad098dae11f90afb9313c5f2db9ca839c4e7b21630 1989510 bytes
+zip 20c8b737dfd34c089ac84bf69c19d2d62669635dc660ebee55bd72de18dd00f7 2156311 bytes
 second build gives the same zip
 unpacked zip equals dist
 typecheck ok
 # \# wait test 1920/1920
-# tests 67
-# pass 67
+# tests 72
+# pass 72
 # fail 0
 http://localhost:4400/
-ok   headers as in customHttp.yml: /assets/worker-CPwwNz3c.js 
-57 of 57 pass {"files":["/","/assets/index-C1uzatM2.css","/assets/style-Cw6WB4CX.css","/start.js","/data/bart-v72-evening.json","/assets/index-DHNqci5E.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-CPwwNz3c.js","/assets/ride-worker-Cu-eiKqQ.js"],"first_answer":272684}
+ok   headers as in customHttp.yml: /assets/worker-I-Ef_9vZ.js 
+67 of 67 pass {"files":["/","/start.js","/assets/index-Cs-X-Rc9.css","/assets/style-BlTiyZ_e.css","/data/bart-v72-evening.json","/assets/index-7doVmRQi.js","/assets/overpass-latin-wght-normal-CNJNDkcF.woff2","/icon.svg","/assets/worker-I-Ef_9vZ.js","/assets/ride-worker-BwVz5lnI.js","/assets/arrive-kjoez3aY.js","/assets/strand-DiW4m8id.js","/data/bus-bart.json","/assets/by-BYg-DPab.js","/assets/bus-Ct7h1Tqt.js"],"first_answer":448245}
 controls: 21 ok, 0 failed
 desk: 35 ok, 0 failed
-rider: 53 ok, 0 failed
-tonight: 70 ok, 0 failed
+rider: 54 ok, 0 failed
+tonight: 69 ok, 1 failed
+FAIL BART itself answers this page, with trains at Coliseum | BART lists no train leaving Coliseum at 3:00 a.m. The timetable still works: set the delay yourself.Look again
 32
 390 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 1280 12-timetable-failed | The timetable did not arrive. | {"low":[],"small":[],"wide":[],"console":["Failed to load resource: net::ERR_FAILED"]}
 check: 64 ok, 0 failed
+bus: 33 ok, 0 failed
 arrive: 64 ok, 0 failed
-phone 9 of 9 {"firstAnswer":1703,"trainToBeOn":1945,"tapToHold3":25,"ownSearch":131,"thereByTimeBart":628,"thereByTimeBoston":917} [1691,1728,1730,1694,1703] 272380 0
+phone 9 of 9 {"firstAnswer":1876,"trainToBeOn":2113,"tapToHold3":53,"ownSearch":216,"thereByTimeBart":631,"thereByTimeBoston":955} [1932,1987,1876,1790,1800] 270049 0
 sealed 168/168; in the browser 112/112; wait test 1920/1920, in the browser 1600/1600
-2026-12-27T07:09:22Z
+2026-12-27T11:05:32Z
 ALL DONE

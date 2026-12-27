@@ -1,59 +1,59 @@
 {
- "at": "2026-12-27T07:09:13.292Z",
+ "at": "2026-12-27T11:05:16.924Z",
  "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression except for the whole-day files, which are sent with gzip as the host does",
  "runs": 5,
- "bytesToFirstAnswer": 272380,
+ "bytesToFirstAnswer": 270049,
  "note": "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top; thereByTime: from the tap on that question to its answer. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
  "medianMs": {
-  "firstAnswer": 1703,
-  "trainToBeOn": 1945,
-  "tapToHold3": 25,
-  "ownSearch": 131,
-  "thereByTimeBart": 628,
-  "thereByTimeBoston": 917
+  "firstAnswer": 1876,
+  "trainToBeOn": 2113,
+  "tapToHold3": 53,
+  "ownSearch": 216,
+  "thereByTimeBart": 631,
+  "thereByTimeBoston": 955
  },
  "allMs": {
   "firstAnswer": [
-   1691,
-   1728,
-   1730,
-   1694,
-   1703
+   1932,
+   1987,
+   1876,
+   1790,
+   1800
   ],
   "trainToBeOn": [
-   1945,
-   1932,
-   1950,
-   1951,
-   1925
+   2113,
+   2169,
+   2256,
+   2113,
+   2103
   ],
   "tapToHold3": [
-   19,
-   25,
-   29,
-   23,
-   25
+   57,
+   53,
+   99,
+   31,
+   41
   ],
   "ownSearch": [
-   122,
-   142,
-   131,
-   115,
-   139
+   216,
+   251,
+   202,
+   217,
+   209
   ],
   "thereByTimeBart": [
-   636,
-   625,
+   632,
    628,
-   620,
-   628
+   630,
+   631,
+   643
   ],
   "thereByTimeBoston": [
-   928,
-   918,
-   894,
-   917,
-   906
+   976,
+   923,
+   984,
+   937,
+   955
   ]
  },
  "checks": [

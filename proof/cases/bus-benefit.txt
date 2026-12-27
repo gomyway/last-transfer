@@ -1,0 +1,10 @@
+node --experimental-strip-types scripts/bus_benefit.ts, then the same with boston, 27 December 2026
+{"network":"bart","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"lastFailsWithin15":4656,"busOrWalkHomeBy5":2224,"ofThoseOnFoot":0,"homeBy2":1128,"noBus":2432,"minutesLaterThanTheTrainMedian":55}
+{"network":"boston","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"lastFailsWithin15":8312,"busOrWalkHomeBy5":4607,"ofThoseOnFoot":1081,"homeBy2":2621,"noBus":3705,"minutesLaterThanTheTrainMedian":36}
+
+The journeys are those of margins.txt whose last train fails within 15 minutes of delay: one pair of stations on one of four nights (20, 22, 23 and 24 January 2027), with a train after 11:30 p.m.
+The delay is simulated: the shortest one that breaks the journey. Every other train and every bus is on time, and no train waits at MacArthur.
+busOrWalkHomeBy5: the page shows a night bus, or a walk from a station the rider still reaches, that gets there by 5 a.m. ofThoseOnFoot: no bus needed.
+homeBy2: of those, how many by 2:00 a.m. noBus: the page says that it found none.
+minutesLaterThanTheTrainMedian: against the arrival of the last train on time.
+Every journey counts the same; riders are not counted. Only AC Transit's buses are in the San Francisco timetable, not Muni, SamTrans or any other company.

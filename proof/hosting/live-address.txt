@@ -1,8 +1,9 @@
-Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit ffdfa79, 2026-12-27, 07:20 to 07:30 UTC, in a new Chrome without any login
-The first run of scripts/controls.mjs stopped with ERR_CONNECTION_CLOSED while opening the page; the second run, below, passed. Fifty fresh browser starts afterwards showed no failure.
+Checks on https://main.dxhd9ikc9lrcl.amplifyapp.com, commit 9c4de69, 2026-12-27, 11:41 to 11:46 UTC, in a new Chrome without any login
+All 38 public files have the same bytes as the build. Site checks: 64 of 67. The 3 that fail are known and harm no visitor: an unknown address shows our error page with status 200 instead of 404 (two checks), and customHttp.yml, the host's settings file, is not as built.
+Live delays: 68 pass, 2 do not, because BART had stopped for the night (its board was last updated at 3:06 a.m.); the page says so.
 
 == scripts/controls.mjs
-     tab order: San Francisco > Boston > Home at night > There by a time, any hour > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > 
+     tab order: San Francisco > Boston > Home at night > There by a time, any hour > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > Oakland Airport (first stop) >  > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > The change at Coliseum: missed > Keep this night as a picture o > BART's last trains already mee > Sources and licences > AC Transit's disclaimer
 ok   every stop has a visible ring and is on the screen 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
@@ -24,7 +25,6 @@ ok   otherwise the lamps do
 ok   200% zoom: no sideways scroll 
 ok   320 px: no sideways scroll 
 ok   no console errors 
-exit 0
 
 == scripts/desk.mjs
 ok   1 the first case | Hold the last train 3 minutes. 35 stations come back.
@@ -62,11 +62,10 @@ ok   22 and one in its second file | Nobody needs to hold a train.
 ok   21 a night in BART's first file | Nobody needs to hold a train.
 ok   22 and one in its second file | Nobody needs to hold a train.
 ok   no console errors | 
-exit 0
 
 == scripts/rider.mjs
 ok   1 airport to Berkeley, 7 late | No. You miss the last Richmond train by 3 minutes.
-ok     it asks for 3 minutes, until 12:36 | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of
+ok     it asks for 3 minutes, until 12:36 | What you can doNo BART train, but a bus: home about 2:00 a.m.12:22 a.m. train to Coliseum. Get off at Coliseum at 12:32 a.m.12:47 a.m. bus 805 to Downtown Oakland, from San Leandro St & Coliseum BART 
 ok     the train to be on | Be on the 12:00 a.m. train, not the 12:15 a.m.It gets you to Downtown Berkeley at 12:43 a.m., or later the same night if it runs up to 15 minutes late. The last train, the 12:15 a.m., gets you there o
 ok     its calendar file, with a reminder | train-home-2027-01-23.ics
 ok     a journey whose last train is safe | You can wait for the last train, the 12:33 a.m.It gets you to Downtown Berkeley at 12:57 a.m., or later the same night i
@@ -95,7 +94,7 @@ ok   20 a link with an unknown train | No. You miss the last Richmond train by 3
 ok   21 a link with a date that does not exist | No. You miss the last Richmond train by 3 minutes.
 ok   22 a link with a delay of 99 | No. You miss the last Richmond train by 3 minutes.
 ok   Boston: Mattapan to Harvard, 7 late | No. You miss the last Alewife train by 3 minutes. / Be on the 11:59 p.m. train, not the 12:12 a.m.It gets you to
-ok     a request for a 3-minute hold, and nothing of BART | What you can doThese messages use the simulated delay of 7 minutes.Ask for a 3-minute holdShow this to the station agent or the train operator. It brings you home and puts no other station pair out of reach. The decision
+ok     a request for a 3-minute hold, and nothing of BART | What you can doNo MBTA train, but a bus: home about 1:39 a.m.12:19 a.m. train to Ashmont. Get off at Ashmont at 12:30 a.m.12:40 a.m. bus 23 to Ruggles, from Ashmont (1 minute on foot). Get off at Nubian at 12:59 a.m.1:11
 ok     Boston 2027-01-15 place-aport to place-harsq, 12 late | Yes, and at the time you planned.
 ok     Boston 2026-12-31 place-harsq to place-aport, 9 late | No. You miss the last Oak Grove train by 8 minutes.
 ok     Boston 2027-03-13 place-brntn to place-ogmnl, 8 late | No. You miss the last Oak Grove train by 1 minute.
@@ -113,18 +112,119 @@ ok   does something: the earlier train |
 ok     the earlier train still gets there | Yes, and at the time you planned.
 ok   choosing the last train again | No. You miss the last Richmond train by 3 minutes.
 ok   the desk opens on this hold | Hold the last train 3 minutes. 35 stations come back.
+ok   link answers | https://www.actransit.org/realtime 200
 ok   link answers | https://www.bart.gov/guide/latenight 200
 ok   link answers | https://www.bart.gov/schedules/eta 200
 ok   390 px: no sideways scroll | 
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
-exit 0
+
+== scripts/bus.mjs
+ok   1280 the line in the first answer | If you miss the Richmond train at Coliseum: bus, home about 2:00 a.m.
+ok     the steps | No BART train, but a bus: home about 2:00 a.m.12:22 a.m. train to Coliseum. Get off at Coliseum at 12:32 a.m.12:47 a.m. bus 805 to Downtown Oakland, from San Leandro St & Coliseum BART (1 minute on foot). Get off at Broadway & 17th St (19th St BART) at 1:25 a.m.1:41 a.m. bus 800 to Richmond BART, from Broadway & 17th St (1 minute on foot). Get off at Shattuck Sq & Center St (Downtown Berkeley BART) at 1:59 a.m.1 minute on foot to Downtown Berkeley: about 2:00 a.m.By the timetable; walks are estimates. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok     they come first under What you can do | 
+ok     no sideways scroll, no bad words | 
+ok     the disclaimer is on the page | 
+ok     3 minutes late: home by train, no bus shown | Yes, and at the time you planned. / What you can do
+ok     after 3 April: no bus times | No bus timetable for this nightAC Transit's timetable here ends on Saturday 3 April 2027. Check the bus with AC Transit
+ok     the night the clocks change | No bus timetable for this nightThe clocks change on this night, so we show no bus times. Check the bus with AC Transit
+ok     no train at all and no bus | No train gets you there that late.After 11:30 p.m. on Saturday 23 January 2027 the timetable has no way from Berryessa to SF Airport, even with every train on time. Look for an earlier one in BART's trip planner.We found no bus in this timetableNone gets you to SF Airport by 5 a.m. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok   1280 Boston: the line and the steps | If you miss the Alewife train at Ashmont: bus, home about 1:39 a.m. / No MBTA train, but a bus: home about 1:39 a.m.12:19 a.m. train to Ashmont. Get off at Ashmont at 12:30 a.m.12:40 a.m. bus 23 to Ruggles, from Ashmont (1 minute on foot). Get off at Nubian at 12:59 a.m.1:11 a.m. bus 1 to Harvard, from Nubian (1 minute on foot). Get off at Massachusetts Ave opp Holyoke St at 1:36 a.m.3 minutes on foot to Harvard: about 1:39 a.m.By the timetable; walks are estimates. Only the MBTA's buses are here. Check the bus with the MBTA
+ok     no sideways scroll, no bad words | 
+ok     a rider who gets home by train never loads the bus file | 
+ok     the last train has left: the bus from here, from now on | The last train that gets you there, the 12:31 a.m., has left by the timetableNo BART train, but a bus: home about 2:57 a.m.1:41 a.m. bus 800 to Richmond BART, from Market St & Sutter St (7 minutes on foot). Get off at Richmond BART at 2:55 a.m.2 minutes on foot to Richmond: about 2:57 a.m.By the timetable; walks are estimates. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok     without the bus timetable the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok     without the bus program the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok     without the bus program in the worker the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok   390 the line in the first answer | If you miss the Richmond train at Coliseum: bus, home about 2:00 a.m.
+ok     the steps | No BART train, but a bus: home about 2:00 a.m.12:22 a.m. train to Coliseum. Get off at Coliseum at 12:32 a.m.12:47 a.m. bus 805 to Downtown Oakland, from San Leandro St & Coliseum BART (1 minute on foot). Get off at Broadway & 17th St (19th St BART) at 1:25 a.m.1:41 a.m. bus 800 to Richmond BART, from Broadway & 17th St (1 minute on foot). Get off at Shattuck Sq & Center St (Downtown Berkeley BART) at 1:59 a.m.1 minute on foot to Downtown Berkeley: about 2:00 a.m.By the timetable; walks are estimates. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok     they come first under What you can do | 
+ok     no sideways scroll, no bad words | 
+ok     the disclaimer is on the page | 
+ok     3 minutes late: home by train, no bus shown | Yes, and at the time you planned. / What you can do
+ok     after 3 April: no bus times | No bus timetable for this nightAC Transit's timetable here ends on Saturday 3 April 2027. Check the bus with AC Transit
+ok     the night the clocks change | No bus timetable for this nightThe clocks change on this night, so we show no bus times. Check the bus with AC Transit
+ok     no train at all and no bus | No train gets you there that late.After 11:30 p.m. on Saturday 23 January 2027 the timetable has no way from Berryessa to SF Airport, even with every train on time. Look for an earlier one in BART's trip planner.We found no bus in this timetableNone gets you to SF Airport by 5 a.m. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok   390 Boston: the line and the steps | If you miss the Alewife train at Ashmont: bus, home about 1:39 a.m. / No MBTA train, but a bus: home about 1:39 a.m.12:19 a.m. train to Ashmont. Get off at Ashmont at 12:30 a.m.12:40 a.m. bus 23 to Ruggles, from Ashmont (1 minute on foot). Get off at Nubian at 12:59 a.m.1:11 a.m. bus 1 to Harvard, from Nubian (1 minute on foot). Get off at Massachusetts Ave opp Holyoke St at 1:36 a.m.3 minutes on foot to Harvard: about 1:39 a.m.By the timetable; walks are estimates. Only the MBTA's buses are here. Check the bus with the MBTA
+ok     no sideways scroll, no bad words | 
+ok     a rider who gets home by train never loads the bus file | 
+ok     the last train has left: the bus from here, from now on | The last train that gets you there, the 12:31 a.m., has left by the timetableNo BART train, but a bus: home about 2:57 a.m.1:41 a.m. bus 800 to Richmond BART, from Market St & Sutter St (7 minutes on foot). Get off at Richmond BART at 2:55 a.m.2 minutes on foot to Richmond: about 2:57 a.m.By the timetable; walks are estimates. Only AC Transit's buses are here: no Muni, SamTrans or other company. Check the bus with AC Transit
+ok     without the bus timetable the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok     without the bus program the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok     without the bus program in the worker the train answer stands | If you miss the Richmond train at Coliseum: the bus times did not arrive.
+ok   no errors in the page | 
+
+== scripts/arrive.mjs
+ok   bart 390: the first page has 406 visible elements, at most 406
+ok   bart 390: the first page loads no whole day
+ok   bart 390: one main button on the first screen
+ok   bart 390: the first example names a train and its last arrival
+ok   bart 390: with the new question 386 visible elements, at most 406
+ok   bart 390: 29 of 29 journeys from the published timetable agree
+ok   bart 390: after midnight belongs to the night of that day
+ok   bart 390: half past four in the morning: no train, and the first one after
+ok   bart 390: the same station twice
+ok   bart 390: no sideways scroll
+ok   bart 390: back at the late-night question, the first example is unchanged
+ok   bart 390: a link opens the same question
+ok   bart 390: the calendar file
+ok   bart 390: a broken link falls back to the example and says so
+ok   bart 390: a day that does not load says so
+ok   bart 390: console clean
+ok   bart 1280: the first page has 448 visible elements, at most 448
+ok   bart 1280: the first page loads no whole day
+ok   bart 1280: one main button on the first screen
+ok   bart 1280: the first example names a train and its last arrival
+ok   bart 1280: with the new question 428 visible elements, at most 448
+ok   bart 1280: 30 of 30 journeys from the published timetable agree
+ok   bart 1280: after midnight belongs to the night of that day
+ok   bart 1280: half past four in the morning: no train, and the first one after
+ok   bart 1280: the same station twice
+ok   bart 1280: no sideways scroll
+ok   bart 1280: back at the late-night question, the first example is unchanged
+ok   bart 1280: a link opens the same question
+ok   bart 1280: the calendar file
+ok   bart 1280: a broken link falls back to the example and says so
+ok   bart 1280: a day that does not load says so
+ok   bart 1280: console clean
+ok   boston 390: the first page has 437 visible elements, at most 439
+ok   boston 390: the first page loads no whole day
+ok   boston 390: one main button on the first screen
+ok   boston 390: the first example names a train and its last arrival
+ok   boston 390: with the new question 436 visible elements, at most 439
+ok   boston 390: 26 of 26 journeys from the published timetable agree
+ok   boston 390: after midnight belongs to the night of that day
+ok   boston 390: half past four in the morning: no train, and the first one after
+ok   boston 390: the same station twice
+ok   boston 390: no sideways scroll
+ok   boston 390: back at the late-night question, the first example is unchanged
+ok   boston 390: a link opens the same question
+ok   boston 390: the calendar file
+ok   boston 390: a broken link falls back to the example and says so
+ok   boston 390: a day that does not load says so
+ok   boston 390: console clean
+ok   boston 1280: the first page has 489 visible elements, at most 491
+ok   boston 1280: the first page loads no whole day
+ok   boston 1280: one main button on the first screen
+ok   boston 1280: the first example names a train and its last arrival
+ok   boston 1280: with the new question 488 visible elements, at most 491
+ok   boston 1280: 24 of 24 journeys from the published timetable agree
+ok   boston 1280: after midnight belongs to the night of that day
+ok   boston 1280: half past four in the morning: no train, and the first one after
+ok   boston 1280: the same station twice
+ok   boston 1280: no sideways scroll
+ok   boston 1280: back at the late-night question, the first example is unchanged
+ok   boston 1280: a link opens the same question
+ok   boston 1280: the calendar file
+ok   boston 1280: a broken link falls back to the example and says so
+ok   boston 1280: a day that does not load says so
+ok   boston 1280: console clean
 
 == scripts/tonight.mjs
 ok   0 the example before the button: Oakland Airport, 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
-ok     it says beforehand where the live side starts, and why | Use tonight's trains, liveFinds your last way home tonight and asks BART how late the trains at your station are. BART is sent the station, nothing else, and only when you press. It starts at Coliseum: BART's live board does not cover O
-ok   1 BART's own reply, unchanged, at the minute it was sent | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon time
-ok     in the morning none is a train this page covers, and it says when to come back | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pl
+ok     it says beforehand where the live side starts, and why | Use tonight's trains, liveFinds your last way home tonight and asks BART how late the trains at your station are. BART is sent the station, nothing else, and only when you press. It starts at Coliseum: BART's live board does not cover Oakland Airport.
+ok   1 BART's own reply, unchanged, at the minute it was sent | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train
+ok     in the morning none is a train this page covers, and it says when to come back | Leaving Coliseum, from BART's live board at 8:33 a.m. Delays are rounded up.Daly Cityin 4 minon timeBerryessain 6 minon timeBerryessain 9 minon timeRichmondin 10 min2 min lateDaly Cityin 13 min2 min lateDublin/Pleasantonin 13 minon timeNone of these is a train
 ok   nothing is asked of BART before the button is pressed | 
 ok   2 the button starts at Coliseum; at 12:29 a.m. tonight is still Saturday the 26th | Saturday 26 December 2026: the last train from Coliseum that gets you to Downtown Berkeley leaves at 12:33 a.m.
 ok     the board shows the train, 7 minutes late | Leaving Coliseum, from BART's live board at 12:29 a.m. Delays are rounded up.Richmondin 11 min7 min lateI am on this oneLook again
@@ -145,7 +245,7 @@ ok   9 BART answers with a web page | BART's live board did not answer. The time
 ok   10 the request fails: no connection | BART's live board did not answer. The timetable still works: set the delay yourself.Look again
 ok   11 markup in a name is shown as text | Leaving Coliseum, from BART's live board at 12:29 a.m.<img src=x>in 4 minon timeI am on this oneLook again
 ok     after a failure, Look again finds the train | Leaving Coliseum, from BART's live board at 12:29 a.m. Delays are rounded up.Richmondin 11 min7 min lateI am on this oneLook again
-ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live 
+ok   12 the visitor picks the airport: it says plainly that the board does not cover it | Saturday 26 December 2026: the last train from Oakland Airport that gets you to Downtown Berkeley leaves at 12:15 a.m.That was 14 minutes ago by the timetable. If it is late, it may still be coming.BART's live board does not cover Oakland Airport. Ask at the s
 ok     no Look again, no request to BART, and nothing about no train | 0
 ok     its own delay still works: 7 minutes late, a 3-minute hold | No. You miss the last Richmond train by 3 minutes.
 ok     the way to the desk is open, with tonight's timetable | 
@@ -169,7 +269,7 @@ ok   390 px: buttons are at least 44 px high | 44,44
 ok   320 px: no sideways scroll | 
 ok   no console errors | 
 ok   30 Boston, the desk before the press: a simulated delay, and nothing asked | Use tonight's delays, liveThe delay below is simulated until you press.
-ok   31 the desk takes over the latest real delay, and names its source and hour | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through. / Ask again for tonight's delays3 late-night trains o
+ok   31 the desk takes over the latest real delay, and names its source and hour | The 1:18 a.m. train from Mattapan to Ashmont runs 11 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through. / Ask again for tonight's delays3 late-night trains on the MBTA's live feed at 12:05 a.m.: 2 lat
 ok     one request, for the four lines and nothing about the visitor | https://api-v3.mbta.com/predictions?filter[route]=Red,Orange,Blue,Mattapan&include=schedule,trip&fields[prediction]=departure_time,schedule_relationship&fields[schedule]=departure_time&fields[trip]=headsign
 ok     the other late train | The 12:07 a.m. train from Forest Hills to Oak Grove runs 3 min late (live from the MBTA, 12:05 a.m.). Every journey that starts after the cutoff still has a way through.
 ok     a delay the visitor sets is simulated again | The 12:07 a.m. train from Forest Hills to Oak Grove runs 9 min late (simulated delay). Every journey that starts after the cutoff still has a way through.
@@ -183,83 +283,11 @@ ok   37 no connection | Ask again for tonight's delaysThe MBTA's live feed did n
 ok   38 half an hour old | Ask again for tonight's delaysThe MBTA's live feed was last updated at 11:35 p.m., so it cannot say how late trains are now. The delay below is still a simulated one.
 ok   39 a reply of another kind | Ask again for tonight's delaysThe MBTA's live feed did not answer. The delay below is still a simulated one.
 ok   40 nothing listed | Ask again for tonight's delaysThe MBTA's live feed answered at 12:05 a.m. (Boston time). It lists no trains. The delay below is still a simulated one.
-ok   41 the rider in Boston: the board at Mattapan, 7 minutes late | Saturday 26 December 2026: the last train from Mattapan that gets you to Harvard leaves at 12:51 a.m.Below is what happens if your train runs 7 minutes late: a simulated delay, until you pick your train here or move the slider.Leav
+ok   41 the rider in Boston: the board at Mattapan, 7 minutes late | Saturday 26 December 2026: the last train from Mattapan that gets you to Harvard leaves at 12:51 a.m.Below is what happens if your train runs 7 minutes late: a simulated delay, until you pick your train here or move the slider.Leaving Mattapan, from the MBTA's
 ok     taken over as live | It is 7 minutes late (live from the MBTA, 12:05 a.m.)
-ok   42 BART's desk: the last Richmond train, 7 minutes late, by last station and time | The 11:49 p.m. train from Berryessa to Richmond runs 7 min late (live from BART, 12:29 a.m.) from San Leandro. At MacArthur it should meet the last Antioch train. How long should that train wait? / Ask again for
+ok   42 BART's desk: the last Richmond train, 7 minutes late, by last station and time | The 11:49 p.m. train from Berryessa to Richmond runs 7 min late (live from BART, 12:29 a.m.) from San Leandro. At MacArthur it should meet the last Antioch train. How long should that train wait? / Ask again for tonight's delays1 late-night train on BART's liv
 ok   43 in the afternoon it says that no late train is on the feed yet  | Ask again for tonight's delaysBART's live board answered at 12:00 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
 ok   43 in the afternoon it says that no late train is on the feed yet #boston | Ask again for tonight's delaysThe MBTA's live feed answered at 3:00 p.m. (Boston time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
-exit 0
-
-== scripts/arrive.mjs
-ok   bart 390: the first page has 403 visible elements, at most 406
-ok   bart 390: the first page loads no whole day
-ok   bart 390: one main button on the first screen
-ok   bart 390: the first example names a train and its last arrival
-ok   bart 390: with the new question 384 visible elements, at most 406
-ok   bart 390: 29 of 29 journeys from the published timetable agree
-ok   bart 390: after midnight belongs to the night of that day
-ok   bart 390: half past four in the morning: no train, and the first one after
-ok   bart 390: the same station twice
-ok   bart 390: no sideways scroll
-ok   bart 390: back at the late-night question, the first example is unchanged
-ok   bart 390: a link opens the same question
-ok   bart 390: the calendar file
-ok   bart 390: a broken link falls back to the example and says so
-ok   bart 390: a day that does not load says so
-ok   bart 390: console clean
-ok   bart 1280: the first page has 445 visible elements, at most 448
-ok   bart 1280: the first page loads no whole day
-ok   bart 1280: one main button on the first screen
-ok   bart 1280: the first example names a train and its last arrival
-ok   bart 1280: with the new question 426 visible elements, at most 448
-ok   bart 1280: 30 of 30 journeys from the published timetable agree
-ok   bart 1280: after midnight belongs to the night of that day
-ok   bart 1280: half past four in the morning: no train, and the first one after
-ok   bart 1280: the same station twice
-ok   bart 1280: no sideways scroll
-ok   bart 1280: back at the late-night question, the first example is unchanged
-ok   bart 1280: a link opens the same question
-ok   bart 1280: the calendar file
-ok   bart 1280: a broken link falls back to the example and says so
-ok   bart 1280: a day that does not load says so
-ok   bart 1280: console clean
-ok   boston 390: the first page has 436 visible elements, at most 439
-ok   boston 390: the first page loads no whole day
-ok   boston 390: one main button on the first screen
-ok   boston 390: the first example names a train and its last arrival
-ok   boston 390: with the new question 436 visible elements, at most 439
-ok   boston 390: 26 of 26 journeys from the published timetable agree
-ok   boston 390: after midnight belongs to the night of that day
-ok   boston 390: half past four in the morning: no train, and the first one after
-ok   boston 390: the same station twice
-ok   boston 390: no sideways scroll
-ok   boston 390: back at the late-night question, the first example is unchanged
-ok   boston 390: a link opens the same question
-ok   boston 390: the calendar file
-ok   boston 390: a broken link falls back to the example and says so
-ok   boston 390: a day that does not load says so
-ok   boston 390: console clean
-ok   boston 1280: the first page has 488 visible elements, at most 491
-ok   boston 1280: the first page loads no whole day
-ok   boston 1280: one main button on the first screen
-ok   boston 1280: the first example names a train and its last arrival
-ok   boston 1280: with the new question 488 visible elements, at most 491
-ok   boston 1280: 24 of 24 journeys from the published timetable agree
-ok   boston 1280: after midnight belongs to the night of that day
-ok   boston 1280: half past four in the morning: no train, and the first one after
-ok   boston 1280: the same station twice
-ok   boston 1280: no sideways scroll
-ok   boston 1280: back at the late-night question, the first example is unchanged
-ok   boston 1280: a link opens the same question
-ok   boston 1280: the calendar file
-ok   boston 1280: a broken link falls back to the example and says so
-ok   boston 1280: a day that does not load says so
-ok   boston 1280: console clean
-exit 0
-
-== The film, every step on the live app, 07:40 UTC (first run 07:37 UTC, also all passed)
-15 of 15 steps pass, no browser error
-
-== BART's own board on the live app after midnight, 27 December, 12:10 a.m. in San Francisco (08:10 UTC)
-25 late-night trains on BART's live board at 12:10 a.m.: 7 late, rounded up to whole minutes.
-The 11:27 p.m. train from Antioch to Millbrae runs 4 min late (live from BART, 12:10 a.m.) from Walnut Creek. Every journey that starts after the cutoff still has a way through.
+FAIL the real feed answers the desk  | Ask again for tonight's delaysBART's live board was last updated at 3:06 a.m., so it cannot say how late trains are now. The delay below is still a simulated one.
+ok   the real feed answers the desk #boston | Ask again for tonight's delaysThe MBTA's live feed answered at 6:44 a.m. (Boston time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one.
+FAIL BART itself answers this page, with trains at Coliseum | BART's live board was last updated at 3:06 a.m., so it cannot say how late trains are now. The timetable still works: set the delay yourself.Look again

@@ -18,6 +18,8 @@ Between two BART stations, the last train fails within 15 minutes of delay in 4,
 
 **No train left?** Then the page looks for a night bus and gives every stop, walk and time. The first example: miss the last Richmond train at Coliseum, and AC Transit's 805 at 12:47 a.m. and 800 at 1:41 a.m. get you to Downtown Berkeley at about 2:00 a.m. Nobody has to agree to it. In Boston it uses the MBTA's buses.
 
+**The benefit of this, as a number:** of the BART journeys above whose last train fails within 15 minutes of delay, a night bus still gets you home by 5 a.m. in **48 of 100** (2,224 of 4,656), a median of 55 minutes later than the train would have. In Boston it is 55 of 100 (4,607 of 8,312, of which 1,081 on foot), 36 minutes later. The rest have no bus in these timetables, and the page says so. The assumptions: the same pairs and nights, the shortest simulated delay that breaks the journey, buses on time, walking times estimated ([output](proof/cases/bus-benefit.txt)).
+
 **At the control desk.** Press "Use tonight's delays, live" and the desk takes the real delays of the late-night trains that are running now, or says plainly why it cannot: no answer, too old, refused, or no such train yet. Until then the delay is simulated, and the page says so. Or pick a late train yourself. Last Transfer shows every station pair that loses its last journey, then the result of holding the connecting train for 1, 2, 3, 4 or 5 minutes. The first example: the 12:15 a.m. train from Oakland Airport is 7 minutes late (a simulated delay), and 35 stations can no longer be reached from the airport. A 3-minute hold brings all 35 back, however long BART's last trains wait for each other at MacArthur: we tried every wait from 0 to 10 minutes. In Boston the first example is the 12:12 a.m. from Mattapan to Ashmont, 7 minutes late: 84 station pairs lose their last journey, and holding the last Alewife train 3 minutes brings all 84 back.
 
 Our entry for the AWS Amplify your Ideas Competition, Social Good (`#social-good`). Built with AI agents and the AWS Amplify skill: see [proof/](proof/README.md).
@@ -71,6 +73,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run benefit` | Runs 2,160 cases and prints the benefit number with its assumptions |
 | `npm run margins`, `npm run margins -- boston` | Counts, over 9,784 journeys at BART and 13,688 in Boston, how often the last train fails within 15 minutes of delay and how much earlier the train is that does not |
 | `npm run arrive`, `npm run arrive -- boston` | Counts how often the latest train that is in time by the timetable is too late when it runs 5 minutes late (2 minutes for BART, 10 for Boston) |
+| `node --experimental-strip-types scripts/bus_benefit.ts`, and the same with `boston` | Counts how many of the journeys whose last train fails a night bus still brings home by 5 a.m. (a minute or two each) |
 | `WAIT=5 npm run benefit` | The same with trains waiting up to 5 minutes at MacArthur |
 | `npm run cases` | The same run, saved with inputs and outputs in `proof/cases/` |
 | `npm run crosscheck` | P. Compares 40 saved cases with a second route finder, in Python 3 (`-- 380` for all) |
@@ -81,6 +84,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 | `npm run build && node --experimental-strip-types scripts/tonight.mjs OUT` | C. Tries live delays, for the rider and at the desk, on both networks, with set clocks and [replies the feeds really sent or in their shape](tests/last-transfer/boards/README.md), and with late, refused and failed answers (`REAL=1` also asks the feeds themselves) |
 | `npm run build && (node scripts/serve.mjs dist 4400 & sleep 2; SITE=http://localhost:4400/ node scripts/desk.mjs; kill $!)` | C. Tries 24 inputs, good and bad, on the control desk's side of a served site |
 | `npm run build && (node scripts/serve.mjs dist 4400 & sleep 2; node scripts/arrive.mjs; kill $!)` | C. Tries "there by a time" on both networks at both widths, against answers from the published timetables, and counts the visible elements of the page |
+| `npm run build && node scripts/bus.mjs OUT` | C. Tries the night bus on both networks at both widths, with the last train gone and with bus files that do not load |
 | `ALL=1 npm test` | Also compares the rider's route finder with the engine for 29,352 journeys (minutes, not seconds) |
 | `npm run build && npm run phone` | C. Times the app at phone speed and checks it in Chrome |
 
@@ -100,7 +104,7 @@ Rows marked P in this table also need Python 3, rows marked C need Chrome (set `
 
 ## Close entries in this competition
 
-On 27 December 2026 at 07:34 UTC we listed the public entries again: 267, of which 51 carry the tag social-good. We read the full text of the 18 that were new to us, and of the older ones closest in subject or purpose. The other social-good texts we searched for words on transport, travel and delay, and read the passages found. We went by what the authors write; we did not test their apps.
+On 27 December 2026 at 11:56 UTC we listed the public entries again: 274, of which 54 carry the tag social-good. We read the 7 that were new since our last count that morning (none is about travel), and the full text of the older ones closest in subject or purpose. The other social-good texts we searched for words on transport, travel and delay, and read the passages found. We went by what the authors write; we did not test their apps.
 
 | Entry | What it does | What it does not do |
 |---|---|---|
@@ -111,7 +115,7 @@ On 27 December 2026 at 07:34 UTC we listed the public entries again: 267, of whi
 | [ED Finder](https://edrouter.johntechnologist.com/) | Adds live driving time to published waiting times and names the emergency department that should see you soonest | By car only. It does not ask what happens if you are late |
 | [Kavach](https://kavach.amplify.app), [Wahi Vaada](https://wahi-vaada.amplify.app), [Hang Up](https://hang-up.amplify.app) | Help one person at a bad moment: a scam call as it happens, a job contract, practice for a scam call | Not about travel. All three also work in Hindi; ours is in English only |
 
-A word search of all 267 texts found two entries about public transport: the first two in the table. In the texts we read, we found none that makes a train late and tries holding another, and none that names the train that still gets you there when it runs late. We claim no more than that: among the entries we read, on that date.
+A word search of all 274 texts found two entries about public transport: the first two in the table. In the texts we read, we found none that makes a train late and tries holding another, and none that names the train that still gets you there when it runs late, or the night bus when no train is left. We claim no more than that: among the entries we read, on that date.
 
 ## Hosting
 
@@ -151,8 +155,8 @@ For night buses a third separate program, [bus_route.py](tests/last-transfer/bus
 | Cases that lose station pairs | 380. One hold restores every pair in 132, some pairs in 60, none in 188: [the full list](proof/cases/failing.md) |
 | Second route finder, supplied with the engine | 4,180 of 4,180 pair lists agree, across all 380 cases |
 | Holding by rule of thumb | 1,112 of 1,364 holds (82%) bring back no pair with no wait at MacArthur; 80% to 86% at waits of 1, 2, 5 and 10 minutes: [assumptions](proof/cases/benefit.txt) |
-| First answer at phone speed | 1.7 s for the control desk and 1.9 s for the train to be on, medians of 5 runs on a shared computer; the page now works out both at once, and earlier builds took 1.4 to 1.7 s for the desk: [setting and limits](proof/hosting/phone.json) |
-| "There by a time" at phone speed | 0.6 s for BART and 0.9 s for Boston from the tap on that question to its answer, with the day's file to fetch |
+| First answer at phone speed | 1.9 s for the control desk and 2.1 s for the train to be on, medians of 5 runs on a shared computer; the page now works out both at once, and earlier builds took 1.4 to 1.7 s for the desk: [setting and limits](proof/hosting/phone.json) |
+| "There by a time" at phone speed | 0.6 s for BART and 1.0 s for Boston from the tap on that question to its answer, with the day's file to fetch |
 
 ## Limits
 

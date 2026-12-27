@@ -1,22 +1,27 @@
 {
- "at": "2026-12-27T07:04:06.781Z",
+ "at": "2026-12-27T10:59:45.168Z",
  "url": "http://localhost:4400/",
- "passed": 57,
+ "passed": 67,
  "failed": 0,
  "visit_bytes_uncompressed": {
   "files": [
    "/",
-   "/assets/index-C1uzatM2.css",
-   "/assets/style-Cw6WB4CX.css",
    "/start.js",
+   "/assets/index-Cs-X-Rc9.css",
+   "/assets/style-BlTiyZ_e.css",
    "/data/bart-v72-evening.json",
-   "/assets/index-DHNqci5E.js",
+   "/assets/index-7doVmRQi.js",
    "/assets/overpass-latin-wght-normal-CNJNDkcF.woff2",
    "/icon.svg",
-   "/assets/worker-CPwwNz3c.js",
-   "/assets/ride-worker-Cu-eiKqQ.js"
+   "/assets/worker-I-Ef_9vZ.js",
+   "/assets/ride-worker-BwVz5lnI.js",
+   "/assets/arrive-kjoez3aY.js",
+   "/assets/strand-DiW4m8id.js",
+   "/data/bus-bart.json",
+   "/assets/by-BYg-DPab.js",
+   "/assets/bus-Ct7h1Tqt.js"
   ],
-  "first_answer": 272684
+  "first_answer": 448245
  },
  "checks": [
   {
@@ -96,11 +101,23 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-C1uzatM2.css",
+   "name": "same bytes: /assets/arrive-kjoez3aY.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/index-DHNqci5E.js",
+   "name": "same bytes: /assets/bus-Ct7h1Tqt.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/by-BYg-DPab.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/index-7doVmRQi.js",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/index-Cs-X-Rc9.css",
    "ok": true
   },
   {
@@ -108,15 +125,19 @@
    "ok": true
   },
   {
-   "name": "same bytes: /assets/ride-worker-Cu-eiKqQ.js",
+   "name": "same bytes: /assets/ride-worker-BwVz5lnI.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/style-Cw6WB4CX.css",
+   "name": "same bytes: /assets/strand-DiW4m8id.js",
    "ok": true
   },
   {
-   "name": "same bytes: /assets/worker-CPwwNz3c.js",
+   "name": "same bytes: /assets/style-BlTiyZ_e.css",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /assets/worker-I-Ef_9vZ.js",
    "ok": true
   },
   {
@@ -133,6 +154,14 @@
   },
   {
    "name": "same bytes: /data/bart-v72.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/bus-bart.json",
+   "ok": true
+  },
+  {
+   "name": "same bytes: /data/bus-boston.json",
    "ok": true
   },
   {
@@ -224,11 +253,23 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-C1uzatM2.css",
+   "name": "headers as in customHttp.yml: /assets/arrive-kjoez3aY.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/index-DHNqci5E.js",
+   "name": "headers as in customHttp.yml: /assets/bus-Ct7h1Tqt.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/by-BYg-DPab.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/index-7doVmRQi.js",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/index-Cs-X-Rc9.css",
    "ok": true
   },
   {
@@ -236,15 +277,19 @@
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/ride-worker-Cu-eiKqQ.js",
+   "name": "headers as in customHttp.yml: /assets/ride-worker-BwVz5lnI.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/style-Cw6WB4CX.css",
+   "name": "headers as in customHttp.yml: /assets/strand-DiW4m8id.js",
    "ok": true
   },
   {
-   "name": "headers as in customHttp.yml: /assets/worker-CPwwNz3c.js",
+   "name": "headers as in customHttp.yml: /assets/style-BlTiyZ_e.css",
+   "ok": true
+  },
+  {
+   "name": "headers as in customHttp.yml: /assets/worker-I-Ef_9vZ.js",
    "ok": true
   }
  ]

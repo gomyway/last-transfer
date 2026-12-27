@@ -1,8 +1,8 @@
-ok   bart 390: the first page has 403 visible elements, at most 406
+ok   bart 390: the first page has 406 visible elements, at most 406
 ok   bart 390: the first page loads no whole day
 ok   bart 390: one main button on the first screen
 ok   bart 390: the first example names a train and its last arrival
-ok   bart 390: with the new question 384 visible elements, at most 406
+ok   bart 390: with the new question 386 visible elements, at most 406
 ok   bart 390: 29 of 29 journeys from the published timetable agree
 ok   bart 390: after midnight belongs to the night of that day
 ok   bart 390: half past four in the morning: no train, and the first one after
@@ -14,11 +14,11 @@ ok   bart 390: the calendar file
 ok   bart 390: a broken link falls back to the example and says so
 ok   bart 390: a day that does not load says so
 ok   bart 390: console clean
-ok   bart 1280: the first page has 445 visible elements, at most 448
+ok   bart 1280: the first page has 448 visible elements, at most 448
 ok   bart 1280: the first page loads no whole day
 ok   bart 1280: one main button on the first screen
 ok   bart 1280: the first example names a train and its last arrival
-ok   bart 1280: with the new question 426 visible elements, at most 448
+ok   bart 1280: with the new question 428 visible elements, at most 448
 ok   bart 1280: 30 of 30 journeys from the published timetable agree
 ok   bart 1280: after midnight belongs to the night of that day
 ok   bart 1280: half past four in the morning: no train, and the first one after
@@ -30,7 +30,7 @@ ok   bart 1280: the calendar file
 ok   bart 1280: a broken link falls back to the example and says so
 ok   bart 1280: a day that does not load says so
 ok   bart 1280: console clean
-ok   boston 390: the first page has 436 visible elements, at most 439
+ok   boston 390: the first page has 437 visible elements, at most 439
 ok   boston 390: the first page loads no whole day
 ok   boston 390: one main button on the first screen
 ok   boston 390: the first example names a train and its last arrival
@@ -46,7 +46,7 @@ ok   boston 390: the calendar file
 ok   boston 390: a broken link falls back to the example and says so
 ok   boston 390: a day that does not load says so
 ok   boston 390: console clean
-ok   boston 1280: the first page has 488 visible elements, at most 491
+ok   boston 1280: the first page has 489 visible elements, at most 491
 ok   boston 1280: the first page loads no whole day
 ok   boston 1280: one main button on the first screen
 ok   boston 1280: the first example names a train and its last arrival
