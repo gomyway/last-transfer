@@ -1,9 +1,10 @@
-     tab order: San Francisco > Boston > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > Oakland Airport (first stop) >  > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > Save the picture > Copy the link > BART's last trains already mee > Sources and licences
+     tab order: San Francisco > Boston > 12th St Oakland16th St Mission > 12th St Oakland16th St Mission >  >  >  >  > Put the 12:00 a.m. in my calen > Is your train already late? > Use tonight's delays, live >  >  >  >  > 10:27 p.m. Antioch to Millbrae > Oakland Airport (first stop) >  > No hold: 35 pairs left dark, 0 > Hold it 3 minutes > The change at Coliseum: missed > Save the picture > Copy the link > BART's last trains already mee > Sources and licences
 ok   every stop has a visible ring and is on the screen 
 ok   arrow keys move the hold 
 ok   Enter on the main button holds one minute more and keeps focus 
 ok   and once more lets it leave on time 
 ok   opens with one press: is your train already late 
+ok   opens with one press: how the change goes 
 ok   opens with one press: the table of waits 
 ok   does something: station button 
 ok   does something: copy link 

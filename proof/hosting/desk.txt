@@ -26,4 +26,10 @@ ok   17 a holiday | Nobody needs to hold a train.
 ok   18 a Saturday, first train, 15 late | Nobody needs to hold a train.
 ok   19 an empty date | Nobody needs to hold a train.
 ok   20 a date years away | Nobody needs to hold a train.
+ok   21 a night in BART's first file | Nobody needs to hold a train.
+ok   22 and one in its second file | Nobody needs to hold a train.
+ok   21 a night in BART's first file | Nobody needs to hold a train.
+ok   22 and one in its second file | Nobody needs to hold a train.
+ok   21 a night in BART's first file | Nobody needs to hold a train.
+ok   22 and one in its second file | Nobody needs to hold a train.
 ok   no console errors | 

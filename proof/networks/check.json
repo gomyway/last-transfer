@@ -6,7 +6,7 @@
   {
    "network": "bart",
    "width": 390,
-   "at": "2026-12-27T03:17:36.692Z",
+   "at": "2026-12-27T04:51:30.461Z",
    "checks": [
     {
      "ok": true,
@@ -21,7 +21,7 @@
     {
      "ok": true,
      "name": "its delay is called simulated",
-     "seen": "The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?"
+     "seen": "The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay). At Coliseum it should meet the last Richmond train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -41,7 +41,7 @@
     {
      "ok": true,
      "name": "fewer elements and words than build 8379fb2",
-     "seen": "{\"elements\":331,\"words\":862}"
+     "seen": "{\"elements\":324,\"words\":793}"
     },
     {
      "ok": true,
@@ -76,7 +76,7 @@
     {
      "ok": true,
      "name": "it says plainly what the feed gave, and calls a delay live only if it came from it",
-     "seen": "Ask again for tonight's delays\n\nBART's live board answered at 7:17 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one. / The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train "
+     "seen": "Ask again for tonight's delays\n\n1 late-night train on BART's live board at 8:51 p.m.: all on time, so there is no train to hold. The delay below is still a simulated one. / The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay). At Coliseum it should meet the last Richmond train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -93,7 +93,7 @@
   {
    "network": "boston",
    "width": 390,
-   "at": "2026-12-27T03:17:41.862Z",
+   "at": "2026-12-27T04:51:35.242Z",
    "checks": [
     {
      "ok": true,
@@ -108,7 +108,7 @@
     {
      "ok": true,
      "name": "its delay is called simulated",
-     "seen": "The 12:12 a.m. train from Mattapan to Ashmont runs 7 min late (simulated delay) from its first stop. At Ashmont it should meet the last Alewife train. How long should that train wait?"
+     "seen": "The 12:12 a.m. train from Mattapan to Ashmont runs 7 min late (simulated delay). At Ashmont it should meet the last Alewife train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -128,7 +128,7 @@
     {
      "ok": true,
      "name": "fewer elements and words than build 8379fb2",
-     "seen": "{\"elements\":346,\"words\":1054}"
+     "seen": "{\"elements\":340,\"words\":985}"
     },
     {
      "ok": true,
@@ -163,7 +163,7 @@
     {
      "ok": true,
      "name": "it says plainly what the feed gave, and calls a delay live only if it came from it",
-     "seen": "Ask again for tonight's delays\n\n9 late-night trains on the MBTA's live feed at 10:17 p.m.: 9 late.\n\nLate now \n10:46 p.m. Braintree to Alewife: 1 min late\n10:49 p.m. Alewife to Braintree: 1 min late\n10:55 p.m. Alewife to Ashmont: 1 min late\n10:57 p.m. Forest Hills to Oak Grove: 1 min late\n10:58 p.m. Braintree to Alewife: 1 min late / The 10:46 p.m. train from Braintree to Alewife runs 1 min late (l"
+     "seen": "Ask again for tonight's delays\n\n62 late-night trains on the MBTA's live feed at 11:51 p.m.: 47 late, rounded up to whole minutes.\n\nLate now \n11:38 p.m. Alewife to Braintree: 8 min late\n11:20 p.m. Alewife to Ashmont: 5 min late\n11:22 p.m. Braintree to Alewife: 5 min late\n11:25 p.m. Ashmont to Alewife: 5 min late\n11:32 p.m. Alewife to Ashmont: 4 min late / The 11:38 p.m. train from Alewife to Braint"
     },
     {
      "ok": true,
@@ -180,7 +180,7 @@
   {
    "network": "bart",
    "width": 1280,
-   "at": "2026-12-27T03:17:46.783Z",
+   "at": "2026-12-27T04:51:39.657Z",
    "checks": [
     {
      "ok": true,
@@ -195,7 +195,7 @@
     {
      "ok": true,
      "name": "its delay is called simulated",
-     "seen": "The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train wait?"
+     "seen": "The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay). At Coliseum it should meet the last Richmond train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -215,7 +215,7 @@
     {
      "ok": true,
      "name": "fewer elements and words than build 8379fb2",
-     "seen": "{\"elements\":373,\"words\":949}"
+     "seen": "{\"elements\":366,\"words\":880}"
     },
     {
      "ok": true,
@@ -250,7 +250,7 @@
     {
      "ok": true,
      "name": "it says plainly what the feed gave, and calls a delay live only if it came from it",
-     "seen": "Ask again for tonight's delays\n\nBART's live board answered at 7:17 p.m. (San Francisco time). None of its trains runs after 11:30 p.m., the time this page starts from. The delay below is still a simulated one. / The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay) from its first stop. At Coliseum it should meet the last Richmond train. How long should that train "
+     "seen": "Ask again for tonight's delays\n\n1 late-night train on BART's live board at 8:51 p.m.: all on time, so there is no train to hold. The delay below is still a simulated one. / The 12:15 a.m. train from Oakland Airport to Coliseum runs 7 min late (simulated delay). At Coliseum it should meet the last Richmond train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -267,7 +267,7 @@
   {
    "network": "boston",
    "width": 1280,
-   "at": "2026-12-27T03:17:53.667Z",
+   "at": "2026-12-27T04:51:44.540Z",
    "checks": [
     {
      "ok": true,
@@ -282,7 +282,7 @@
     {
      "ok": true,
      "name": "its delay is called simulated",
-     "seen": "The 12:12 a.m. train from Mattapan to Ashmont runs 7 min late (simulated delay) from its first stop. At Ashmont it should meet the last Alewife train. How long should that train wait?"
+     "seen": "The 12:12 a.m. train from Mattapan to Ashmont runs 7 min late (simulated delay). At Ashmont it should meet the last Alewife train. How long should that train wait?"
     },
     {
      "ok": true,
@@ -302,7 +302,7 @@
     {
      "ok": true,
      "name": "fewer elements and words than build 8379fb2",
-     "seen": "{\"elements\":398,\"words\":1141}"
+     "seen": "{\"elements\":392,\"words\":1072}"
     },
     {
      "ok": true,
@@ -337,7 +337,7 @@
     {
      "ok": true,
      "name": "it says plainly what the feed gave, and calls a delay live only if it came from it",
-     "seen": "Ask again for tonight's delays\n\n9 late-night trains on the MBTA's live feed at 10:17 p.m.: 9 late.\n\nLate now \n10:46 p.m. Braintree to Alewife: 1 min late\n10:49 p.m. Alewife to Braintree: 1 min late\n10:55 p.m. Alewife to Ashmont: 1 min late\n10:57 p.m. Forest Hills to Oak Grove: 1 min late\n10:58 p.m. Braintree to Alewife: 1 min late / The 10:46 p.m. train from Braintree to Alewife runs 1 min late (l"
+     "seen": "Ask again for tonight's delays\n\n62 late-night trains on the MBTA's live feed at 11:51 p.m.: 45 late, rounded up to whole minutes.\n\nLate now \n11:38 p.m. Alewife to Braintree: 8 min late\n11:20 p.m. Alewife to Ashmont: 5 min late\n11:22 p.m. Braintree to Alewife: 5 min late\n11:25 p.m. Ashmont to Alewife: 5 min late\n11:32 p.m. Alewife to Ashmont: 4 min late / The 11:38 p.m. train from Alewife to Braint"
     },
     {
      "ok": true,
