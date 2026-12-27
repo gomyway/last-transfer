@@ -17,6 +17,7 @@ const SHORT: Record<string, string> = {
   DELN: "El Cerrito del Norte", PHIL: "Pleasant Hill", NCON: "North Concord", PITT: "Bay Point", PCTR: "Pittsburg Ctr",
   WDUB: "West Dublin", DUBL: "Dublin", SSAN: "South San Francisco", SFIA: "SF Airport", OAKL: "Oakland Airport",
   WARM: "Warm Springs", BERY: "Berryessa",
+  "place-masta": "Mass Ave", "place-tumnl": "Tufts Medical", "place-gover": "Gov't Center", "place-cenav": "Central Ave", "place-capst": "Capen St", "place-sull": "Sullivan Sq", "place-jaksn": "Jackson Sq",
 };
 export const name = (feed: Feed, station: string) => SHORT[station] ?? feed.stations[station];
 
@@ -87,9 +88,9 @@ export function anyChange(feed: Feed, date: string, trip: string): Connection {
   throw Error("This train shares no station with another train");
 }
 
-/** True when no later trip on the same line and direction leaves that stop that night. */
+/** True when no later trip of the same line leaves that station that night and reaches this train's last station. Some feeds give both directions of a line one name, so the line alone is not enough. */
 export function isLastTrain(feed: Feed, date: string, e: StopEvent): boolean {
-  const t = feed.trips[e.trip], v = visitAt(feed, e), at = feed.platforms[v[1]];
+  const t = feed.trips[e.trip], v = visitAt(feed, e), at = feed.platforms[v[1]], end = lastStation(feed, e.trip);
   return !active(feed, date).some(([id, o]) => id !== e.trip && o.route === t.route &&
-    o.visits.slice(0, -1).some(w => feed.platforms[w[1]] === at && w[3] > v[3]));
+    o.visits.some((w, i) => feed.platforms[w[1]] === at && w[3] > v[3] && o.visits.slice(i + 1).some(x => feed.platforms[x[1]] === end)));
 }

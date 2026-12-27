@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { defineConfig } from "vite";
 
 // The same policy is a response header in customHttp.yml. The meta tag keeps it when a host drops that header.
-const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.bart.gov; base-uri 'none'; form-action 'none'";
+const csp = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.bart.gov https://api-v3.mbta.com; base-uri 'none'; form-action 'none'";
 
 export default defineConfig({
   build: { target: "es2022", assetsInlineLimit: 0, sourcemap: false, rollupOptions: { input: ["index.html", "404.html"] } },

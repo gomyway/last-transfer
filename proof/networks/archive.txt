@@ -1,0 +1,8 @@
+San Francisco: 120 of 120 changes agree in every field (60 after midnight, 62 where the delay loses station pairs; 2640 fields)
+San Francisco: 80 of 80 journeys agree (planned and real arrival; 4 no longer get home)
+Boston: 117 of 120 changes agree in every field (60 after midnight, 60 where the delay loses station pairs; 2640 fields)
+2027-03-01 place-dwnxg 79951541 15 min late, change to 80151932: lost: app [94,"792078fbec236b7c"], timetable [78,"7ac45586eab06adf"]
+2027-01-13 place-dwnxg 80151931 13 min late, change to 79951542: hold 3 back: app [4,"0f19719f9a431be7"], timetable [8,"fd00c1da48d4635f"]; hold 4 back: app [4,"0f19719f9a431be7"], timetable [8,"fd00c1da48d4635f"]
+2026-12-30 place-dwnxg 79951541 15 min late, change to 80151932: lost: app [94,"792078fbec236b7c"], timetable [78,"7ac45586eab06adf"]
+  Why: the app does not count a journey that rides away and back through its own first station; the checking program does. With that rule added to it, all agree. In these cases the app is the stricter one.
+Boston: 80 of 80 journeys agree (planned and real arrival; 2 no longer get home)

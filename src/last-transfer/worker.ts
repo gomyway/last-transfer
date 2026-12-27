@@ -1,4 +1,5 @@
 import type { Feed } from "./engine.ts";
+import { fileFor, netById } from "./nets.ts";
 import { type Request, run } from "./protocol.ts";
 
 const files = new Map<string, Promise<Feed>>();
@@ -13,9 +14,10 @@ function load(url: string): Promise<Feed> {
 }
 let latest = 0;
 self.onmessage = (e: MessageEvent<Request>) => {
-  latest = e.data.id;
-  void run(e.data, {
-    feed: () => load("/data/bart-v72-evening.json"), full: () => load("/data/bart-v72.json"),
+  const { id, job, net } = e.data;
+  latest = id;
+  if (job.kind !== "ride") void run(e.data, {
+    feed: () => load(fileFor(netById(net), job.case.date)),
     reply: r => self.postMessage(r), latest: () => latest, now: () => performance.now(),
     pause: () => new Promise(done => setTimeout(done)),
   });

@@ -5,6 +5,8 @@ type Calendar = Record<string, string>;
 export type Feed = {
   stations: Record<string, string>; platforms: Record<string, string>; trips: Record<string, Trip>;
   minima: Record<string, number>; calendar: Calendar[]; exceptions: Calendar[]; sha256: string;
+  /** Where one track carries trains minutes apart: a train stays behind the one ahead of it, by this many seconds or by the planned gap if that is shorter. Left out: trains pass each other. */
+  follow?: number;
 };
 export type StopEvent = { trip: string; seq: number };
 export type Scenario = {
@@ -70,6 +72,28 @@ export function standing(feed: Feed, trips: Map<string, Trip>, late: { trip: str
   return stand;
 }
 
+type Row = { id: string; v: Visit };
+const orders = new WeakMap<Map<string, Trip>, Row[]>();
+/**
+ * What a late or held train does to the trains behind it, in seconds, by trip and stop. Trains leave each platform in the planned order.
+ * A train that is pushed back stays that late to the end of its run. The last stop is left out: trains end there on more than one track.
+ */
+export function queued(feed: Feed, trips: Map<string, Trip>, late: { trip: string; seq: number; minutes: number }, hold: StopEvent & { minutes: number }): Map<string, Map<number, number>> {
+  const push = new Map<string, Map<number, number>>(), now = new Map<string, number>(), ahead = new Map<string, { left: number; planned: number }>();
+  if (!feed.follow) return push;
+  let rows = orders.get(trips);
+  if (!rows) orders.set(trips, rows = [...trips].flatMap(([id, t]) => t.visits.slice(0, -1).map(v => ({ id, v }))).sort((a, b) => a.v[3] - b.v[3] || a.v[2] - b.v[2] || (a.id < b.id ? -1 : 1)));
+  for (const { id, v: [seq, platform, arr, dep] } of rows) {
+    const own = id === late.trip && seq >= late.seq ? late.minutes * 60 : 0, held = id === hold.trip ? hold.minutes * 60 : 0;
+    const before = ahead.get(platform), was = now.get(id) ?? 0;
+    const need = before ? before.left + Math.min(feed.follow, arr - before.planned) - (arr + own + was + (seq > hold.seq ? held : 0)) : 0, by = was + Math.max(0, need);
+    if (by) { now.set(id, by); if (!push.has(id)) push.set(id, new Map()); push.get(id)!.set(seq, by); }
+    ahead.set(platform, { left: dep + own + by + (seq >= hold.seq ? held : 0), planned: dep });
+  }
+  for (const [id, m] of push) m.set(trips.get(id)!.visits.at(-1)![0], now.get(id)!);
+  return push;
+}
+
 function walk(feed: Feed, from: string, to: string) {
   return Math.max(from === to ? 0 : 60, feed.minima[from + "/" + to] ?? 0);
 }
@@ -87,6 +111,7 @@ function firstDeparture(ids: number[], points: Point[], ready: number) {
 
 function network(feed: Feed, trips: Map<string, Trip>, s: Scenario, late: number, held: number, earliest: number) {
   const stand = standing(feed, trips, { ...s.late, minutes: late }, { ...s.hold, minutes: held }, s.wait ?? 0);
+  const push = queued(feed, trips, { ...s.late, minutes: late }, { ...s.hold, minutes: held });
   const points: Point[] = [];
   const departures = new Map<string, number[]>();
   const stationPlatforms = new Map<string, Set<string>>();
@@ -95,9 +120,9 @@ function network(feed: Feed, trips: Map<string, Trip>, s: Scenario, late: number
   let inbound: Point | undefined, outbound: Point | undefined;
   for (const [id, trip] of trips) {
     let previous = -1;
-    const stood = stand.get(id);
+    const stood = stand.get(id), pushed = push.get(id);
     for (const [seq, platform, arr, dep] of trip.visits) {
-      const delay = id === s.late.trip && seq >= s.late.seq ? late * 60 : 0;
+      const delay = (id === s.late.trip && seq >= s.late.seq ? late * 60 : 0) + (pushed?.get(seq) ?? 0);
       const waitArrival = stood && seq > stood.seq ? stood.seconds : 0, waitDeparture = stood && seq >= stood.seq ? stood.seconds : 0;
       const holdArrival = id === s.hold.trip && seq > s.hold.seq ? held * 60 : 0;
       const holdDeparture = id === s.hold.trip && seq >= s.hold.seq ? held * 60 : 0;

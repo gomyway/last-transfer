@@ -1,43 +1,43 @@
 {
- "at": "2026-12-26T06:13:09.079Z",
+ "at": "2026-12-27T03:02:17.828Z",
  "setting": "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression",
  "runs": 5,
- "bytesToFirstAnswer": 206387,
- "note": "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
+ "bytesToFirstAnswer": 262454,
+ "note": "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
  "medianMs": {
-  "firstAnswer": 1435,
-  "workerMs": 19,
-  "tapToHold3": 40,
-  "ownSearch": 322
+  "firstAnswer": 1787,
+  "trainToBeOn": 2110,
+  "tapToHold3": 56,
+  "ownSearch": 332
  },
  "allMs": {
   "firstAnswer": [
-   1402,
-   1392,
-   1435,
-   1645,
-   1598
+   2117,
+   2305,
+   1787,
+   1739,
+   1740
   ],
-  "workerMs": [
-   14,
-   17,
-   19,
-   33,
-   26
+  "trainToBeOn": [
+   2304,
+   2610,
+   2095,
+   2103,
+   2110
   ],
   "tapToHold3": [
-   38,
-   40,
-   20,
-   83,
-   52
+   138,
+   132,
+   32,
+   56,
+   29
   ],
   "ownSearch": [
-   241,
-   234,
-   322,
-   451,
-   473
+   582,
+   576,
+   332,
+   318,
+   289
   ]
  },
  "checks": [
@@ -54,7 +54,7 @@
    "ok": true
   },
   {
-   "name": "all 36 late trains open",
+   "name": "all 37 late trains open",
    "ok": true
   },
   {
@@ -67,10 +67,6 @@
   },
   {
    "name": "a copied link opens the same case",
-   "ok": true
-  },
-  {
-   "name": "whole timetable agrees",
    "ok": true
   },
   {

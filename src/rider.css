@@ -1,7 +1,7 @@
 /* The rider's side. Colours and form basics are in style.css. */
-.ride { border-top: 1px solid var(--edge); padding: 44px 0; } .ride h2 { scroll-margin-top: 20px; } .ride h2:focus { outline: none; } .stray { margin-bottom: 16px; color: var(--lamp); } .intro { margin: 6px 0 20px; color: var(--soft); }
+.ride { padding: 20px 0 36px; min-height: 690px; } .ride h1 { scroll-margin-top: 20px; } .ride h1:focus { outline: none; } .stray { margin-bottom: 16px; color: var(--lamp); } .intro { margin: 6px 0 20px; color: var(--soft); }
 .ride a, .link { color: #8fc2ff; } .link { background: none; border: 0; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
-.journey { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto minmax(0, 1.5fr); gap: 16px 18px; } .journey label { display: grid; gap: 4px; align-content: start; font-size: .92rem; font-weight: 600; }
+.journey { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 16px 18px; } .journey label { display: grid; gap: 4px; align-content: start; font-size: .92rem; font-weight: 600; }
 .journey select { width: 100%; font-weight: 400; text-overflow: ellipsis; } .journey input[type="date"] { font-weight: 400; }
 .howlate { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 420px) auto; gap: 0 28px; align-items: center; } .howlate > label, .howlate > input, .ticks { grid-column: 1; }
 .howlate > input { padding: 0; } .ticks { width: 100%; display: block; } .limit { grid-column: 2; grid-row: 3; font-weight: 500; }
@@ -16,7 +16,7 @@
 .act { padding: 16px 0 0; } .act > p { max-width: 36em; } .cando blockquote { margin: 10px 0 8px; padding: 12px 14px; background: var(--wall); border-radius: 4px; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; align-items: start; }
 .links, .who { margin-top: 20px; color: var(--soft); max-width: 44em; } .who { font-size: .92rem; }
 @media (max-width: 860px) {
-  .ride { padding: 32px 0; } .journey { grid-template-columns: minmax(0, 1fr); gap: 12px; } .howlate { display: block; } .reply { display: block; } .cando { margin-top: 26px; }
+  .ride { padding: 8px 0 26px; min-height: 960px; } .journey { grid-template-columns: minmax(0, 1fr); gap: 12px; } .howlate { display: block; } .reply { display: block; } .cando { margin-top: 26px; }
   .cando blockquote { grid-template-columns: 1fr; } .cando blockquote button { justify-self: start; }
 }
 
@@ -25,7 +25,8 @@
 .board ul { list-style: none; margin: 6px 0; padding: 0; max-width: 40em; } .board li { display: grid; grid-template-columns: minmax(0, 1.4fr) 6.5em 6.5em minmax(9.5em, auto); gap: 4px 14px; align-items: center; min-height: 48px; border-top: 1px solid var(--edge); } .board .late { color: var(--lamp); font-weight: 600; }
 @media (max-width: 860px) { .board li { grid-template-columns: 1fr auto auto; padding: 8px 0; } .board li > button { grid-column: 1 / -1; justify-self: start; } }
 
-.journey > .safehome, .journey > .tonight, .already { grid-column: 1 / -1; } .journey > .tonight { margin: 0; } .already { font-size: 1.3rem; margin-top: 18px; padding-top: 26px; border-top: 1px solid var(--edge); }
+.journey > .safehome, .journey > .tonight { grid-column: 1 / -1; } .journey > .tonight { margin: 0; } .journey > .mytrain { grid-column: 1 / -1; }
+.already { margin-top: 22px; } .already h2 { display: inline; font-size: 1.3rem; } .already > .journey { margin-top: 12px; }
 .safehome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 64px; margin-top: 18px; min-height: 345px; align-content: start; } .safehome h3 { font-size: 1.75rem; line-height: 1.15; text-wrap: balance; } .safehome h3 + p { margin-top: 10px; max-width: 34em; }
 .safehome .go { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 16px; } .safehome .nb { white-space: nowrap; } .safehome .count { grid-column: 1 / -1; color: var(--soft); max-width: 60em; font-size: .92rem; }
 .safehome ul { list-style: none; margin: 0; padding: 0; } .safehome li { padding: 9px 12px; border-top: 1px solid var(--edge); display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 0 8px; } .safehome li.best { background: var(--wall); border-radius: 4px; } .safehome .ticks { grid-column: 1 / -1; max-width: 300px; } .safehome li > span { grid-column: 1 / -1; color: var(--soft); }

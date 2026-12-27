@@ -1,6 +1,6 @@
 // One rider's side of the same calculation. The engine decides what is lost and which hold brings it back;
 // the route finder below only names the trains. A test compares the two for every station.
-import { analyze, type Feed, standing, type Trip } from "./engine.ts";
+import { analyze, type Feed, queued, standing, type Trip } from "./engine.ts";
 import { type Connection, anyChange, connections, isLastTrain, lastStation, seconds, servicesOn, stationAt } from "./timetable.ts";
 
 export type Ask = { date: string; from: string; to: string; trip?: string; minutes: number; /** Minutes the last trains may wait for each other at MacArthur. */ wait?: number };
@@ -26,13 +26,19 @@ type Run = { id: string; stops: Stop[] };
 type Late = { trip: string; seq: number; minutes: number };
 const hhmm = (s: number) => `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}`;
 
+const nights = new WeakMap<Feed, Map<string, Map<string, Trip>>>();
+function tripsOn(feed: Feed, date: string) {
+  const known = nights.get(feed) ?? nights.set(feed, new Map()).get(feed)!, on = servicesOn(feed, date);
+  if (!known.has(date)) known.set(date, new Map<string, Trip>(Object.entries(feed.trips).filter(([, t]) => on.has(t.service))));
+  return known.get(date)!;
+}
 function runs(feed: Feed, date: string, late: Late, wait = 0): Run[] {
-  const on = servicesOn(feed, date), out: Run[] = [], trips = new Map<string, Trip>(Object.entries(feed.trips).filter(([, t]) => on.has(t.service)));
+  const out: Run[] = [], trips = tripsOn(feed, date), push = queued(feed, trips, late, { trip: "", seq: 0, minutes: 0 });
   const stand = standing(feed, trips, late, { trip: "", seq: 0, minutes: 0 }, wait);
   for (const [id, t] of trips) {
-    const stood = stand.get(id), stops: Stop[] = [];
+    const stood = stand.get(id), pushed = push.get(id), stops: Stop[] = [];
     for (const [seq, platform, arr, dep] of t.visits) {
-      const by = id === late.trip && seq >= late.seq ? late.minutes * 60 : 0, d = by + (stood && seq >= stood.seq ? stood.seconds : 0), a = by + (stood && seq > stood.seq ? stood.seconds : 0), station = feed.platforms[platform], prev = stops.at(-1);
+      const by = (id === late.trip && seq >= late.seq ? late.minutes * 60 : 0) + (pushed?.get(seq) ?? 0), d = by + (stood && seq >= stood.seq ? stood.seconds : 0), a = by + (stood && seq > stood.seq ? stood.seconds : 0), station = feed.platforms[platform], prev = stops.at(-1);
       if (prev?.station === station) prev.dep = dep + d; // two rows at one station are one stop
       else stops.push({ station, platform, arr: arr + a, dep: dep + d, seq });
     }
@@ -87,6 +93,13 @@ function legs(feed: Feed, date: string, l: Label | undefined): Leg[] | undefined
   return out;
 }
 
+/** Riding away from home only to board a train that calls at this station later anyway. Such a start is no choice of its own. */
+function detour(feed: Feed, l: Label, from: string, departs: number): boolean {
+  let next: Label | undefined, x = l;
+  while (x.back) { next = x; x = x.back; }
+  return !!next && feed.trips[next.trip].visits.slice(0, -1).some(v => feed.platforms[v[1]] === from && v[3] >= departs);
+}
+
 /** Every train leaving a station at or after a time, by the timetable. */
 function departures(all: Run[], from: string, since: number): Train[] {
   return all.flatMap(r => r.stops.slice(0, -1).filter(s => s.station === from && s.dep >= since)
@@ -98,7 +111,7 @@ export function ride(feed: Feed, q: Ask): Ride | undefined {
   if (![q.from, q.to].every(s => Object.hasOwn(feed.stations, s)) || q.from === q.to) throw Error("Invalid station pair");
   if (!Number.isInteger(q.minutes) || q.minutes < 1 || q.minutes > 15) throw Error("Delay must be 1–15 whole minutes");
   const { date, from, to } = q, wait = q.wait ?? 0, sched = runs(feed, date, { trip: "", seq: 0, minutes: 0 }, wait);
-  const found = departures(sched, from, seconds(FIRST)).map(train => ({ train, on: routes(feed, sched, from, new Map([[train.trip, train.seq]])) })).filter(x => x.on.has(to));
+  const found = departures(sched, from, seconds(FIRST)).map(train => ({ train, on: routes(feed, sched, from, new Map([[train.trip, train.seq]])) })).filter(x => x.on.has(to) && !detour(feed, x.on.get(to)!, from, x.train.departs));
   if (!found.length) return;
   const i = Math.max(found.findIndex(x => x.train.trip === q.trip), -1), k = i < 0 ? found.length - 1 : i, { train, on } = found[k];
   const plan = legs(feed, date, on.get(to))!, earliest = hhmm(train.departs), late = { trip: train.trip, seq: train.seq, minutes: q.minutes };
@@ -149,7 +162,7 @@ export function marginsFrom(feed: Feed, date: string, from: string, wait = 0, to
   const none = { trip: "", seq: 0, minutes: 0 }, sched = runs(feed, date, none, wait), all = departures(sched, from, seconds(FIRST)), out = new Map<string, Margin[]>();
   for (let k = all.length - 1; k >= 0; k--) {
     const train = all[k], on = routes(feed, sched, from, new Map([[train.trip, train.seq]]));
-    const open = [...on.keys()].filter(s => s !== from && (!to || s === to) && (out.get(s)?.length ?? 0) < most), safe = new Map(open.map(s => [s, 0]));
+    const open = [...on.keys()].filter(s => s !== from && !detour(feed, on.get(s)!, from, train.departs) && (!to || s === to) && (out.get(s)?.length ?? 0) < most), safe = new Map(open.map(s => [s, 0]));
     const starts = new Map(all.filter(t => t.departs >= train.departs).map(t => [t.trip, t.seq]));
     let left = open;
     for (let m = 1; m <= 15 && left.length; m++) {

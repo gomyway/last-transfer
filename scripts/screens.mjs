@@ -8,29 +8,29 @@ const server = process.env.SITE ? { close() {} } : await preview({ preview: { po
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME ?? "/usr/bin/google-chrome", args: ["--no-sandbox"] });
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const settled = async p => { await p.waitForSelector("main:not(.busy) .outcome"); await wait(900); };
-const tab = n => async p => { await settled(p); await p.click(`nav button:nth-child(${n})`); await wait(200); await settled(p); };
-const go = async p => { await p.click(".go .primary"); await wait(200); await settled(p); };
-const own = (trip, minutes) => async p => { await tab(4)(p); await p.select(".picker .wide select", trip); await wait(200); await settled(p);
-  await p.$eval(".picker input[type=range]", (e, m) => { e.value = m; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, minutes); await wait(200); await settled(p); };
+const go = async p => { await p.click("main .go .primary"); await wait(200); await settled(p); };
+const slide = (p, m) => p.$eval(".picker input[type=range]", (e, m) => { e.value = m; e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, m);
+const own = (trip, minutes) => async p => { await settled(p); await p.select(".picker .wide select", trip); await wait(200); await settled(p); await slide(p, minutes); await wait(200); await settled(p); };
+const WRONG = "#2027-06-25/24:10/2105845/2/8/2105845/13/2106240/0/0";
 const STATES = {
   "01-loading": { block: "hang", run: () => wait(700) },
   "02-first-no-hold": { run: settled, full: true },
   "03-first-held-3": { tapped: true, run: async p => { await settled(p); await go(p); } },
   "04-first-held-4": { run: async p => { await settled(p); await go(p); await go(p); }, full: true },
-  "05-less-no-hold": { run: tab(2) },
-  "06-less-held-1": { run: async p => { await tab(2)(p); await go(p); } },
-  "07-wrong-train": { run: tab(3), full: true },
-  "08-the-train-that-helps": { run: async p => { await tab(3)(p); await go(p); await go(p); }, full: true },
-  "15-first-wait-2": { run: async p => { await settled(p); await p.select("#wait", "2"); await wait(300); await settled(p); await go(p); await wait(1500); }, full: true },
-  "16-less-wait-2": { run: async p => { await tab(2)(p); await p.select("#wait", "2"); await wait(300); await settled(p); await wait(1500); }, full: true },
-  "09-pick-your-own": { run: tab(4) },
+  "05-first-late-open": { run: async p => { await settled(p); await p.click(".already > summary"); await wait(500); }, full: true },
+  "07-wrong-train": { hash: WRONG, run: settled, full: true },
+  "08-the-train-that-helps": { hash: WRONG, run: async p => { await settled(p); await go(p); await go(p); }, full: true },
   "10-nothing-lost": { run: own("2061132", 5), full: true },
   // No night in this timetable is empty, so this state is made by taking every service off one date.
-  "11-empty-night": { block: "empty", run: async p => { await settled(p); await tab(4)(p);
-    await p.$eval('input[type="date"]', e => { e.value = "2027-02-03"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await wait(500); } },
+  "11-empty-night": { block: "empty", run: async p => { await settled(p);
+    await p.$eval('.picker input[type="date"]', e => { e.value = "2027-02-03"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await wait(500); } },
   "12-timetable-failed": { block: "abort", run: () => wait(700) },
   "13-bad-link": { hash: "#2027-01-23/24:05/999/0/7/999/1/2061280/10/0", run: () => wait(900) },
-  "14-details-open": { run: async p => { await settled(p); await go(p); await p.click(".actions button"); await wait(900); await p.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true)); }, full: true },
+  "14-waits-open": { run: async p => { await settled(p); await p.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true)); await wait(900); }, full: true },
+  "20-boston-no-hold": { hash: "#boston", run: settled, full: true },
+  "21-boston-held": { hash: "#boston", tapped: true, run: async p => { await settled(p); await go(p); } },
+  "22-boston-late-open": { hash: "#boston", run: async p => { await settled(p); await p.click(".already > summary"); await wait(500); }, full: true },
+  "23-boston-downtown": { hash: "#boston", run: own("79951543", 7), full: true },
 };
 const audit = () => {
   const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
@@ -60,9 +60,9 @@ for (const width of [390, 1280]) for (const [name, s] of Object.entries(STATES))
   if (s.block) { await p.setRequestInterception(true); p.on("request", r => !r.url().endsWith(".json") ? r.continue() : s.block === "abort" ? r.abort() : s.block === "empty" ? r.respond({ contentType: "application/json", body: emptied }) : undefined); }
   const row = { name, width };
   try { await p.goto(url + (s.hash ?? ""), { waitUntil: s.block ? "domcontentloaded" : "load" }); await s.run(p);
-    row.h1 = await p.$eval("h1", e => e.textContent); Object.assign(row, await p.evaluate(audit)); if (!s.tapped) await p.evaluate(() => scrollTo(0, 0)); await wait(100);
+    row.h1 = await p.$eval(".verdict", e => e.textContent); Object.assign(row, await p.evaluate(audit)); if (!s.tapped) await p.evaluate(() => scrollTo(0, 0)); await wait(100);
     await p.screenshot({ path: `${out}/${name}-${width}.png` });
-    if (s.full) { await p.$eval("footer", e => { e.style.position = "static"; }); await p.screenshot({ path: `${out}/${name}-${width}-full.png`, fullPage: true }); }
+    if (s.full) { await p.screenshot({ path: `${out}/${name}-${width}-full.png`, fullPage: true }); }
   } catch (e) { row.failed = e.message; }
   row.console = said; report.push(row); await context.close();
 }

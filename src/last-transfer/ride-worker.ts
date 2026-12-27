@@ -1,13 +1,13 @@
 // The rider's side has a worker file of its own, fetched only when it is needed.
 import type { Feed } from "./engine.ts";
 import type { Reply, Request } from "./protocol.ts";
-import { fileFor } from "./live.ts";
+import { fileFor, type Net, netById } from "./nets.ts";
 import { margins, more, ride } from "./rider.ts";
 
 let latest = 0;
 const feeds = new Map<string, Promise<Feed>>();
-function load(date: string): Promise<Feed> {
-  const file = fileFor(date), known = feeds.get(file);
+function load(net: Net, date: string): Promise<Feed> {
+  const file = fileFor(net, date), known = feeds.get(file);
   if (known) return known;
   const feed = fetch(file).then(r => { if (!r.ok) throw Error(`The timetable did not load (${r.status})`); return r.json() as Promise<Feed>; })
     .catch(e => { feeds.delete(file); throw e; }); // a failed load can be tried again
@@ -19,7 +19,7 @@ self.onmessage = async (e: MessageEvent<Request>) => {
   latest = id;
   if (job.kind !== "ride") return;
   try {
-    const f = await load(job.ask.date);
+    const f = await load(netById(e.data.net), job.ask.date);
     if (latest !== id) return;
     const r = ride(f, job.ask);
     reply({ id, ride: r ?? null });

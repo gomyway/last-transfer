@@ -1,24 +1,32 @@
 // The worker's jobs, kept apart from the worker itself so tests can run them.
 import type { Feed } from "./engine.ts";
 import { type Option, type Result, best, better, type Missed, missedByHold, closedOnTime, everyWait, search, solve, type WaitRow } from "./answer.ts";
-import { type Case, type Connection, anyChange } from "./timetable.ts";
+import { type Case, type Connection, anyChange, connections, servicesOn } from "./timetable.ts";
 import type { Ask, Ride } from "./rider.ts";
 
 export type Job =
-  | { kind: "solve"; case: Case; options?: boolean }
+  | { kind: "solve"; case: Case; options?: boolean; /** The case came from an address: see `meets`. */ link?: boolean }
   | { kind: "find"; case: Omit<Case, "connection"> }
-  | { kind: "verify"; case: Case }
   | { kind: "closed"; case: Case; station: string; dir: "from" | "to" }
   | { kind: "waits"; case: Case }
   | { kind: "ride"; ask: Ask };
 export type Answer = { case: Case; result: Result; ms: number; options?: { connection: Connection; minutes: number; rescued: number; newLosses: number; kind: string }[]; noConnection?: boolean; missed?: Missed[] };
-export type Request = { id: number; job: Job };
+export type Request = { id: number; job: Job; /** Which network's timetable. Left out: the first. */ net?: string };
 export type Reply = { id: number } & (
-  { ride: Ride | null } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { verified: { same: boolean; trips: number; ms: number } } | { error: string });
+  { ride: Ride | null } | { closed: string[] } | { waits: WaitRow[] } | { progress: [number, number] } | { answer: Answer } | { error: string });
 
 const listed = (o: Option) => ({ connection: o.connection, ...o.best });
 
-type Env = { feed: () => Promise<Feed>; full: () => Promise<Feed>; reply: (r: Reply) => void; latest: () => number; pause: () => Promise<void>; now: () => number };
+/** The named change is one a rider could plan: to another line, leaving within 20 minutes, with time to walk. */
+export function meets(feed: Feed, c: Case): boolean {
+  const { from, to } = c.connection, v = feed.trips[from.trip]?.visits.find(x => x[0] === from.seq), w = feed.trips[to.trip]?.visits.find(x => x[0] === to.seq);
+  const on = servicesOn(feed, c.date);
+  if (!v || !w || ![from, to, c.late].every(e => on.has(feed.trips[e.trip]?.service))) return true; // the engine names what is wrong
+  if (from.trip !== c.late.trip || !connections(feed, c.date, c.earliest, c.late).some(x => x.from.seq === from.seq && x.to.trip === to.trip && x.to.seq === to.seq)) return false;
+  return solve(feed, { ...c, wait: 0 }).scheduledTransfer.makes;
+}
+
+type Env = { feed: () => Promise<Feed>; reply: (r: Reply) => void; latest: () => number; pause: () => Promise<void>; now: () => number };
 
 /** Runs one request. It stops early, without an answer, when a newer request has arrived. */
 export async function run({ id, job }: Request, env: Env): Promise<void> {
@@ -34,7 +42,9 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
       }
       return found.sort(better);
     };
-    if (job.kind === "solve") {
+    // A link can name two trains that only share a station: the engine needs a named change even when none is left to hold.
+    // Such a pair is not a change to show ("missed by 63 min"), so the connecting trains are tried afresh.
+    if (job.kind === "solve" && !(job.link && !meets(feed, job.case))) {
       const result = solve(feed, job.case), ms = env.now() - t;
       const answer: Answer = { case: job.case, result, ms, missed: missedByHold(feed, job.case, result) };
       // "No hold helps" is said only after every connecting train has been tried.
@@ -48,12 +58,6 @@ export async function run({ id, job }: Request, env: Env): Promise<void> {
     if (job.kind === "ride") throw Error("Asked in the wrong worker"); // ride-worker.ts answers these
     if (job.kind === "closed") return env.reply({ id, closed: closedOnTime(feed, job.case, job.station, job.dir) });
     if (job.kind === "waits") return env.reply({ id, waits: everyWait(feed, job.case) });
-    if (job.kind === "verify") {
-      const full = await env.full(), t1 = env.now();
-      const same = JSON.stringify(solve(full, job.case)) === JSON.stringify(solve(feed, job.case));
-      if (env.latest() !== id) return;
-      return env.reply({ id, verified: { same, trips: Object.keys(full.trips).length, ms: env.now() - t1 } });
-    }
     // Count what the delay alone loses first: most delays lose nothing and need no search.
     const plain: Case = { ...job.case, connection: anyChange(feed, job.case.date, job.case.late.trip) };
     const alone = solve(feed, plain);

@@ -27,7 +27,6 @@ for (const width of [390, 1280]) {
   }
   check(`${width}: no sideways scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.evaluate(() => scrollTo(0, 0)); await new Promise(r => setTimeout(r, 900)); await p.screenshot({ path: `${out}/main-${width}.png` });
-  await p.click(".actions button"); check(`${width}: the whole timetable gives the same answer`, await has(p, ".actions span", "Same answer"), "no");
   check(`${width}: console is clean and nothing comes from another site`, !said.length && !other.length, [...said, ...other]);
   visits[width] = [...new Set(got)]; await context.close();
   const q = await browser.newPage(); await q.setViewport({ width, height: 800 }); const r = await q.goto(url + "no/such/page?x=1");
@@ -40,14 +39,14 @@ if (folder) for (const f of readdirSync(folder, { recursive: true, withFileTypes
   if (name === "/customHttp.yml" && r.status !== 200) { check("customHttp.yml is not served", true); continue; }
   check(`same bytes: ${name}`, r.status === 200 && createHash("sha256").update(sent).digest("hex") === createHash("sha256").update(body).digest("hex"), r.status);
 }
-for (const f of ["/", "/no/such/page", "/data/bart-v72-evening.json", ...(folder ? Object.keys(sizes).filter(n => n.startsWith("/assets/")) : [])]) {
+for (const f of ["/", "/no/such/page", "/data/bart-v72-evening.json", "/data/mbta-to-2027-03-31-evening.json", ...(folder ? Object.keys(sizes).filter(n => n.startsWith("/assets/")) : [])]) {
   const r = await fetch(url + f.slice(1)), wrong = [];
   for (const rule of rules) if (glob(rule.pattern).test(f)) for (const [k, v] of rule.headers) if ((r.status === 200 || k !== "Cache-Control") && r.headers.get(k) !== v) wrong.push(`${k}: ${r.headers.get(k)}`);
   check(`headers as in customHttp.yml: ${f}`, !wrong.length, wrong);
 }
 sizes["/"] = sizes["/index.html"];
 const total = l => l.reduce((n, f) => n + (sizes[f] ?? 0), 0), worker = Object.keys(sizes).find(n => n.includes("/worker-"));
-const answer = new Set([...visits[390].filter(f => f !== "/data/bart-v72.json"), worker]), bytes = folder ? { files: [...answer], first_answer: total([...answer]), with_whole_timetable: total([...answer, "/data/bart-v72.json"]) } : undefined;
+const answer = new Set([...visits[390], worker, Object.keys(sizes).find(n => n.includes("/ride-worker-"))]), bytes = folder ? { files: [...answer], first_answer: total([...answer]) } : undefined;
 const failed = checks.filter(c => !c.ok).length;
 writeFileSync(`${out}/live.json`, JSON.stringify({ at: new Date().toISOString(), url, passed: checks.length - failed, failed, visit_bytes_uncompressed: bytes, checks }, null, 1) + "\n");
 console.log(`${checks.length - failed} of ${checks.length} pass`, JSON.stringify(bytes)); await browser.close(); process.exit(failed ? 1 : 0);

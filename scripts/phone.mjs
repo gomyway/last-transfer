@@ -40,19 +40,20 @@ async function open(phone) {
 }
 const text = (p, s) => p.$eval(s, e => e.textContent);
 const ready = p => p.waitForSelector("main:not(.busy) .setup");
-const times = { firstAnswer: [], workerMs: [], tapToHold3: [], ownSearch: [] };
+const times = { firstAnswer: [], trainToBeOn: [], tapToHold3: [], ownSearch: [] };
 let firstBytes = 0;
 for (let i = 0; i < runs; i++) {
   const p = await open(true);
   bytes = 0;
   // Measured inside the page: from navigation start until the headline and the outcome are drawn.
   await p.evaluateOnNewDocument(() => new MutationObserver((_, o) => {
-    if (document.querySelector("main:not(.busy) .outcome")) { o.disconnect(); requestAnimationFrame(() => setTimeout(() => { window.firstAnswer = performance.now(); })); }
+    if (document.querySelector(".safehome .go") && !window.adv) { window.adv = 1; requestAnimationFrame(() => setTimeout(() => { window.firstAdvice = performance.now(); })); }
+    if (document.querySelector("main:not(.busy) .outcome") && !window.out) { window.out = 1; requestAnimationFrame(() => setTimeout(() => { window.firstAnswer = performance.now(); })); }
   }).observe(document, { childList: true, subtree: true, attributes: true }));
   await p.goto(url); await p.waitForFunction(() => window.firstAnswer);
   times.firstAnswer.push(await p.evaluate(() => window.firstAnswer)); firstBytes = bytes;
-  times.workerMs.push(+(await text(p, ".details")).match(/worked this out in (\d+) ms/)[1]);
-  if (!i) { check("first headline", (await text(p, "h1")) === "Hold the last train 3 minutes. 35 stations come back.", await text(p, "h1")); check("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
+  await p.waitForFunction(() => window.firstAdvice); times.trainToBeOn.push(await p.evaluate(() => window.firstAdvice));
+  if (!i) { check("first headline", (await text(p, ".verdict")) === "Hold the last train 3 minutes. 35 stations come back.", await text(p, ".verdict")); check("no sideways scroll", await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); }
   times.tapToHold3.push(await p.evaluate(() => new Promise(done => {
     const t = performance.now(); document.querySelectorAll(".bars input")[3].click();
     requestAnimationFrame(() => setTimeout(() => done(performance.now() - t)));
@@ -61,7 +62,7 @@ for (let i = 0; i < runs; i++) {
   // A hold scrolls the map into view. Wait until the page stands still, or the click lands beside the button.
   await p.waitForFunction(() => { const y = scrollY, still = window.lastY === y; window.stillFor = still ? (window.stillFor ?? 0) + 1 : 0; window.lastY = y; return window.stillFor >= 5; }, { polling: 100 });
   const t = performance.now();
-  await p.click("nav button:nth-child(4)"); await p.waitForSelector("main:not(.busy) .held select");
+  await p.$eval(".picker input[type=range]", e => { e.value = 9; e.dispatchEvent(new Event("change", { bubbles: true })); }); await p.waitForSelector("main:not(.busy) .held select");
   times.ownSearch.push(performance.now() - t);
   await p.browserContext().close();
 }
@@ -69,32 +70,29 @@ for (let i = 0; i < runs; i++) {
 slow = false;
 const p = await open(false);
 await p.goto(url); await ready(p);
-await p.click("nav button:nth-child(4)"); await p.waitForSelector("main:not(.busy) .held");
 // Every late train on the list, one after another, each settled.
 const trips = await p.$$eval(".picker .wide option", o => o.map(x => x.value));
-for (const t of trips) { await p.select(".picker .wide select", t); await ready(p); await p.waitForSelector("h1:not(.wait)"); if (await p.$(".error")) check(`trip ${t}`, false, await text(p, ".error")); }
+for (const t of trips) { await p.select(".picker .wide select", t); await ready(p); await p.waitForSelector(".verdict:not(.wait)"); if (await p.$(".error")) check(`trip ${t}`, false, await text(p, ".error")); }
 check(`all ${trips.length} late trains open`, trips.length > 20, trips.length);
 // Rapid changes: only the last one may show.
 for (const t of trips.slice(0, 12)) p.select(".picker .wide select", t);
 await p.select(".picker .wide select", "2049692"); await new Promise(r => setTimeout(r, 1500));
 check("rapid changes end on the last pick", (await text(p, ".setup")).startsWith("The 12:15 a.m. train from Oakland Airport") && (await p.url()).includes("/2049692/"), await text(p, ".setup"));
-await p.$eval('input[type="date"]', e => { e.value = "2027-01-24"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await new Promise(r => setTimeout(r, 1500));
-check("the date line follows the pick", (await text(p, "footer")).includes("Sunday 24 January 2027") && (await text(p, ".setup")).includes("from Oakland Airport"), await text(p, "footer"));
-const link = await p.url(), before = await text(p, "h1");
+await p.$eval('.picker input[type="date"]', e => { e.value = "2027-01-24"; e.dispatchEvent(new Event("change", { bubbles: true })); }); await new Promise(r => setTimeout(r, 1500));
+check("the date line follows the pick", p.url().includes("2027-01-24") && (await text(p, ".setup")).includes("from Oakland Airport"), p.url());
+const link = await p.url(), before = await text(p, ".verdict");
 const q = await open(false); await q.goto(link); await q.waitForSelector("main:not(.busy) .setup");
-check("a copied link opens the same case", (await text(q, "h1")) === before, await text(q, "h1"));
-await q.click(".actions button"); await q.waitForFunction(() => /trips in the timetable|different/.test(document.querySelector(".actions span")?.textContent ?? ""));
-check("whole timetable agrees", (await text(q, ".actions span")).startsWith("Same answer"), await text(q, ".actions span"));
+check("a copied link opens the same case", (await text(q, ".verdict")) === before, await text(q, ".verdict"));
 const bad = await open(false); await bad.goto(url + "#2027-01-23/24:05/999/0/7/999/1/2061280/10/0"); await bad.waitForSelector(".error");
-await bad.click("nav button:nth-child(1)"); await ready(bad); check("a broken link recovers", (await text(bad, "h1")).startsWith("Hold the last train 3"));
+await bad.click(".error .primary"); await ready(bad); check("a broken link recovers", (await text(bad, ".verdict")).startsWith("Hold the last train 3"));
 const off = await open(false); await off.setRequestInterception(true); let fail = true;
 off.on("request", r => fail && r.url().endsWith(".json") ? r.abort() : r.continue());
-await off.goto(url); await off.waitForSelector(".error"); fail = false; await off.click(".error button"); await ready(off).catch(() => {});
-check("a failed download can be retried", (await text(off, "h1")).startsWith("Hold the last train 3"), await text(off, "h1"));
+await off.goto(url); await off.waitForSelector(".error"); fail = false; await off.click(".error .primary"); await ready(off).catch(() => {});
+check("a failed download can be retried", (await text(off, ".verdict")).startsWith("Hold the last train 3"), await text(off, ".verdict"));
 
 const median = a => Math.round([...a].sort((x, y) => x - y)[a.length >> 1]);
 const out = { at: new Date().toISOString(), setting: "headless Chrome, 390x844, CPU 4x slower, 1.6 Mbit/s shared, 150 ms added to each request, empty cache, no compression", runs, bytesToFirstAnswer: firstBytes,
-  note: "The worker's CPU cannot be slowed here. Its first answer took workerMs at full speed; at a quarter of the speed it adds about three times that.",
+  note: "firstAnswer: the control desk's; trainToBeOn: the rider's advice at the top. The CPU of the workers cannot be slowed here, so a real phone takes somewhat longer.",
   medianMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, median(v)])), allMs: Object.fromEntries(Object.entries(times).map(([k, v]) => [k, v.map(Math.round)])), checks, pageErrors: errors };
 writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");
 console.log(JSON.stringify(out, null, 1));

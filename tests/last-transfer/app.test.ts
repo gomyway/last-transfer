@@ -72,7 +72,7 @@ test("replies to an old request are dropped", () => {
 });
 test("a search stops when a newer request arrives", async () => {
   let latest = 1; const out: Reply[] = [];
-  await run({ id: 1, job: { kind: "find", case: lt02 } }, { feed: async () => feed, full: async () => full, reply: r => out.push(r),
+  await run({ id: 1, job: { kind: "find", case: lt02 } }, { feed: async () => feed, reply: r => out.push(r),
     latest: () => latest, now: () => 0, pause: async () => { latest = 2; } });
   assert.ok(!out.some(r => "answer" in r));
 });

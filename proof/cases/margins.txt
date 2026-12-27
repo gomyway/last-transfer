@@ -1,9 +1,11 @@
-npm run margins, then the same with waits of 2 and 5 minutes at MacArthur
-{"nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":0,"journeys":9784,"lastFailsWithin5":2204,"lastFailsWithin10":2864,"lastFailsWithin15":4656,"saferTrainAfter2330":4372,"minutesEarlierMedian":11,"minutesEarlierMost":69}
-{"nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":2,"journeys":9784,"lastFailsWithin5":1132,"lastFailsWithin10":3032,"lastFailsWithin15":4656,"saferTrainAfter2330":4372,"minutesEarlierMedian":11,"minutesEarlierMost":69}
-{"nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":5,"journeys":9784,"lastFailsWithin5":796,"lastFailsWithin10":2456,"lastFailsWithin15":4656,"saferTrainAfter2330":4372,"minutesEarlierMedian":11,"minutesEarlierMost":69}
+npm run margins, then npm run margins -- boston, 2026-12-27; then BART with waits of 2 and 5 minutes at MacArthur
+{"network":"bart","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":0,"journeys":9784,"lastFailsWithin5":2204,"lastFailsWithin10":2864,"lastFailsWithin15":4656,"saferTrainAfter2330":4368,"minutesEarlierMedian":12,"minutesEarlierMost":69}
+{"network":"boston","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":0,"journeys":13688,"lastFailsWithin5":3968,"lastFailsWithin10":6661,"lastFailsWithin15":8312,"saferTrainAfter2330":8306,"minutesEarlierMedian":15,"minutesEarlierMost":30}
+{"network":"bart","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":2,"journeys":9784,"lastFailsWithin5":1132,"lastFailsWithin10":3032,"lastFailsWithin15":4656,"saferTrainAfter2330":4368,"minutesEarlierMedian":12,"minutesEarlierMost":69}
+{"network":"bart","nights":["2027-01-20","2027-01-22","2027-01-23","2027-01-24"],"wait":5,"journeys":9784,"lastFailsWithin5":796,"lastFailsWithin10":2456,"lastFailsWithin15":4656,"saferTrainAfter2330":4368,"minutesEarlierMedian":12,"minutesEarlierMost":69}
 
 A journey is one pair of stations on one night with a train after 11:30 p.m. Nights: 20, 22, 23 and 24 January 2027.
 lastFailsWithinN: the last train that makes the journey no longer does if it runs N minutes late or less, all other trains on time.
 saferTrainAfter2330: of those that fail within 15 minutes, how many have another train after 11:30 p.m. that still gets there at every delay from 1 to 15 minutes.
 Every journey and every delay counts the same. Real delays are not spread evenly, and riders are not counted.
+Left out: a start that rides away from home only to board a train that calls at the first station later anyway.
